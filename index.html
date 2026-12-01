@@ -552,8 +552,8 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
         <button class="chip" id="tgH2" aria-pressed="false" hidden title="The second-order locking function of two coupled cells (Wilson and Ermentrout, Phys. Rev. Lett. 123, 164101): phi' = eps [g1 + eps (g2 + g3)], from Z, I, rho, B and the coupling G(X, X') of the #@coupling lines, with eps the overall strength. With eps = 0 it shows the correction g2 + g3 alone; otherwise the composite g1 + eps (g2 + g3) beside the first order g1. Zeros are locked states, stable where the curve crosses downward (eps > 0). gamma = (g2'(0) + g3'(0))/4 is the coefficient of the fourth derivative in the Kuramoto-Sivashinsky equation.">H₂</button>
         <select id="hPart" hidden aria-label="Part of H shown" title="H itself, its even part (H(phi)+H(-phi))/2, its odd part (H(phi)-H(-phi))/2, or all three"><option value="all">H, even, odd</option><option value="H">H</option><option value="even">even part</option><option value="odd">odd part</option><option value="rate" hidden disabled>φ′/ε (as in the paper)</option></select>
         <span id="hEpsBox" hidden style="display:flex;gap:5px;align-items:center;font-size:12px" title="The overall coupling strength eps in eps G(X, X'). At 0 the second-order correction g2 + g3 is shown by itself."><span style="font-size:14px;font-weight:600">ε</span><input id="hEps" class="mini" type="number" step="any" value="0" aria-label="Coupling strength epsilon" style="width:72px"></span>
-        <button class="chip" id="tgSpec" aria-pressed="false" hidden title="Show the power spectrum of the selected variables instead of the time series">Spectrum</button>
-        <button class="chip" id="tgPanels" aria-pressed="false" hidden title="One panel for each variable shown, stacked, with a common time axis and each its own vertical scale (choose the variables in the chips under the plot). Every trajectory in the list is drawn, in its own colour, the active one thicker">Panels</button>
+        <button class="chip" id="tgPanels" aria-pressed="false" hidden title="One panel for each variable shown, stacked, with a common time (or, with Spectrum, frequency) axis and each its own vertical scale (choose the variables in the chips under the plot). Every trajectory in the list is drawn, in its own colour, the active one thicker">Panels</button>
+        <button class="chip" id="tgSpec"aria-pressed="false" hidden title="Show the power spectrum of the selected variables instead of the time series">Spectrum</button>
         <button class="chip" id="tgLog" aria-pressed="false" hidden title="Logarithmic vertical axis for the spectrum">Log</button>
         <button class="chip" id="tgST" aria-pressed="false" hidden title="Space-time plot: time against cell index, coloured by value (for models with a row of indexed variables such as v1, v2, …)">Space-time</button>
         <button class="chip" id="tgSmooth" aria-pressed="false" hidden title="Average the spectra of overlapping segments of the run (Welch's method): a smoother curve, with coarser frequency resolution. Useful for noisy and chaotic runs.">Smooth</button>
@@ -3069,6 +3069,24 @@ init x=1,y=0
 @ xlo=-2,xhi=2,ylo=-1.5,yhi=1.5
 done
 `},
+{id:'duffpoi',name:'Forced Duffing: Poincaré section (strange attractor)',text:`# Forced Duffing oscillator: Poincare section of the strange attractor
+# x'' + d x' - x + x^3 = f cos(th), th' = om (Guckenheimer and Holmes)
+# The forcing phase th is a periodic variable, and the Poincare map keeps
+# (x, y) once per forcing period, where th crosses 0: XPP's stroboscopic map.
+# Turn the map off in the Numerics tab to see the whole trajectory.
+x'=y
+y'=-d*y+x-x^3+f*cos(th)
+th'=om
+par d=0.25,f=0.3,om=1
+init x=0.1,y=0,th=0
+#@range f 0 0.5
+#@range d 0.05 0.5
+@ fold=th, tor_per=6.283185307
+@ poimap=section, poivar=th, poipln=0, poisgn=1
+@ total=6000,trans=100,dt=0.05,meth=rk4,xp=x,yp=y
+@ xlo=-1.6,xhi=1.8,ylo=-0.8,yhi=1
+done
+`},
 {id:'chain',name:'Chain of 20 FitzHugh–Nagumo cells (arrays)',text:`# A cable of 20 diffusively coupled FitzHugh-Nagumo cells, written with arrays.
 # Cell 1 is driven by i1 and fires repeatedly; each spike travels down the chain.
 # %[1..20] ... % repeats the lines for j=1..20, and [j] in a line becomes 1, 2, ...
@@ -4860,7 +4878,7 @@ function renderTC(ctx,w,h,compact){
   if(st)fr.W=Math.max(10,fr.W-78); // room on the right for the colour bar
   const hm=!compact&&S.tc.h&&S.adj&&S.adj.curves.length>0&&!!S.adj.curves[0].H&&!st&&!spec;
   const adj=!hm&&!compact&&S.tc.adj&&S.adj&&S.adj.curves.length>0&&!st&&!spec;
-  if(!compact&&S.tc.panels&&!hm&&!adj&&!st&&!spec&&!S.phTab&&tr&&vars.length)return renderTCPanels(ctx,w,h,fr,tr,vars);
+  if(!compact&&S.tc.panels&&!hm&&!adj&&!st&&!S.phTab&&tr&&vars.length)return renderTCPanels(ctx,w,h,fr,tr,vars,spec);
   let win=hm?S.tc.hwin:adj?adjWin():st?S.tc.stwin:spec?S.tc.swin:S.tc.win;
   if(compact){win=tcFitWin(tr,vars)||win;}
   const m=mapper(fr,win);
@@ -4885,29 +4903,37 @@ function renderTC(ctx,w,h,compact){
 // Panels: one plot for each variable of the time course, stacked, with a common time axis (that of the Time course
 // window, so panning and zooming in time move them all) and each its own vertical range, fitted to the variable over
 // the time shown. Every trajectory in the Trajectories list is drawn, in its own colour (as in the phase plane), the
-// active one on top and thicker. The time axis is labelled under the bottom panel only.
-function renderTCPanels(ctx,w,h,fr,act,vars){
-  const M=S.M,k=vars.length,gap=k>6?6:10,ph=Math.max(14,(fr.H-gap*(k-1))/k),xw=S.tc.win;
+// active one on top and thicker. The time axis is labelled under the bottom panel only. With Spectrum on, each panel
+// shows the power spectra of its variable instead (the frequency axis of the Spectrum window, shared; amplitude, or its
+// logarithm, fitted in each panel), with the strongest frequency of the active trajectory beside the name.
+function renderTCPanels(ctx,w,h,fr,act,vars,spec){
+  const M=S.M,k=vars.length,gap=k>6?6:10,ph=Math.max(14,(fr.H-gap*(k-1))/k),xw=spec?S.tc.swin:S.tc.win;
   const trs=[...S.trajs.filter(q=>!q.kind&&q!==act),act];   // the active trajectory last, so it is drawn on top
   ctx.fillStyle=TK.surface;ctx.fillRect(0,0,w,h);
   const xlo=xw.xlo,xhi=xw.xhi,pan=[];
+  // what a trajectory contributes to a panel: the time course, or the spectrum, of the variable
+  const curve=(tr,vi)=>{if(!spec){const c=tr.cols[vi];return c?{x:tr.t,y:c}:null;}const sp=spectrumOf(tr,vi);return sp?{x:sp.f,y:S.tc.log?specLog(sp):sp.amp,sp}:null;};
   vars.forEach((vi,j)=>{
-    const pf={L:fr.L,T:fr.T+j*(ph+gap),W:fr.W,H:ph,noBg:true};
+    const pf={L:fr.L,T:fr.T+j*(ph+gap),W:fr.W,H:ph,noBg:true},cs=trs.map(tr=>curve(tr,vi));
     let lo=Infinity,hi=-Infinity;
-    for(const tr of trs){const c=tr.cols[vi],t=tr.t;if(!c)continue;for(let q=0;q<t.length;q++){if(t[q]<xlo||t[q]>xhi)continue;const v=c[q];if(Number.isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v;}}}
+    for(const c of cs){if(!c)continue;for(let q=0;q<c.x.length;q++){if(c.x[q]<xlo||c.x[q]>xhi)continue;const v=c.y[q];if(Number.isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v;}}}
     if(!(hi>=lo)){lo=-1;hi=1;}
-    if(hi-lo<1e-9*(1+Math.abs(hi))){const d=0.5*(1e-3+Math.abs(hi)*0.05);lo-=d;hi+=d;}else{const d=0.08*(hi-lo);lo-=d;hi+=d;}
+    if(spec&&S.tc.log)lo=Math.max(lo,hi-8);   // as in the single spectrum: eight decades below the top
+    if(spec&&!S.tc.log)lo=Math.min(0,lo);
+    if(hi-lo<1e-9*(1+Math.abs(hi))){const d=0.5*(1e-3+Math.abs(hi)*0.05);lo-=d;hi+=d;}else{const d=0.08*(hi-lo);lo-=spec&&!S.tc.log?0.03*(hi-lo):d;hi+=d;}
     const win={xlo,xhi,ylo:lo,yhi:hi},m=mapper(pf,win);
-    drawAxes(ctx,pf,win,m,j===k-1?(M.discrete?'n':'t'):'','',false,{noXLabels:j<k-1});
+    drawAxes(ctx,pf,win,m,j===k-1?(spec?'frequency':M.discrete?'n':'t'):'','',false,{noXLabels:j<k-1});
     clip(ctx,pf);ctx.lineJoin='round';
-    for(const tr of trs){const c=tr.cols[vi];if(!c)continue;const col=trajColor(tr),N=tr.t.length,on=tr===act;
+    trs.forEach((tr,q)=>{const c=cs[q];if(!c)return;const col=trajColor(tr),N=c.x.length,on=tr===act;
       ctx.globalAlpha=on?1:0.8;
-      if(S.pp.points||tr.poi){ctx.fillStyle=col;drawPoints(ctx,m,tr.t,c,tr.poi?Math.max(1.4,dotR(N)):dotR(N),pf);}
-      else{ctx.strokeStyle=col;ctx.lineWidth=on?2:1.3;polyline(ctx,m,tr.t,c,0,{x:0,y:foldPer(vi),t:tr.events?tr.t:null});}}
+      if(!spec&&(S.pp.points||tr.poi)){ctx.fillStyle=col;drawPoints(ctx,m,c.x,c.y,tr.poi?Math.max(1.4,dotR(N)):dotR(N),pf);}
+      else{ctx.strokeStyle=col;ctx.lineWidth=on?2:1.3;polyline(ctx,m,c.x,c.y,0,spec?{x:0,y:0}:{x:0,y:foldPer(vi),t:tr.events?tr.t:null});}});
     ctx.globalAlpha=1;ctx.restore();
-    ctx.fillStyle=TK['ink-2'];ctx.font='600 12px "IBM Plex Mono", ui-monospace, monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(M.names[vi],pf.L+6,pf.T+4);
-    pan.push({fr:pf,win,vi});
+    const sa=spec&&cs[cs.length-1]&&cs[cs.length-1].sp,lab=M.names[vi]+(sa&&sa.fpk>0?`  f=${fmt(sa.fpk,4)}  period ${fmt(1/sa.fpk,4)}`:'');
+    ctx.fillStyle=TK['ink-2'];ctx.font='600 12px "IBM Plex Mono", ui-monospace, monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(lab,pf.L+6,pf.T+4);
+    pan.push({fr:pf,win,vi,spec:!!spec});
   });
+  if(spec&&!trs.some(tr=>vars.some(vi=>spectrumOf(tr,vi)))){ctx.fillStyle=TK.muted;ctx.font='12px "IBM Plex Sans", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('The trajectories are too short for a spectrum (or contain non-finite values).',fr.L+fr.W/2,fr.T+fr.H/2);}
   S.tcPanels=pan;
 }
 /* ---- power spectrum of a trajectory (Time course view, Spectrum toggle) ---- */
@@ -6267,6 +6293,7 @@ function updateReadout(px,py){
   }else if(S.view==='tc'&&S.tc.st)ro.textContent=stReadout(wx,wy);
   else if(S.view==='tc'&&S.tc.h&&S.adj)ro.textContent=`φ/T ${fmt(wx,4)}   ${fmt(wy,5)}`;
   else if(S.view==='tc'&&S.tc.adj&&S.adj)ro.textContent=`phase ${fmt(wx,4)}   ${adjQ().lab} ${fmt(wy,5)}`;
+  else if(S.view==='tc'&&S.tcPanels&&S.tcPanels[0]&&S.tcPanels[0].spec){const p=S.tcPanels.find(q=>Y>=q.fr.T&&Y<=q.fr.T+q.fr.H);ro.textContent=`f ${fmt(wx,5)}${wx>0?` (period ${fmt(1/wx,5)})`:''}${p?`   ${M.names[p.vi]} ${S.tc.log?'log10 amp':'amp'} ${fmt(mapper(p.fr,p.win).iy(Y),4)}`:''}`;}
   else if(S.view==='tc'&&S.tc.spec)ro.textContent=`f ${fmt(wx,5)}${wx>0?` (period ${fmt(1/wx,5)})`:''}   ${S.tc.log?'log10 amp':'amp'} ${fmt(wy,4)}`;
   else if(S.view==='tc'&&S.tcPanels){const p=S.tcPanels.find(q=>Y>=q.fr.T&&Y<=q.fr.T+q.fr.H);ro.textContent=p?`${M.discrete?'n':'t'} ${fmt(wx,5)}   ${M.names[p.vi]} ${fmt(mapper(p.fr,p.win).iy(Y),5)}`:`${M.discrete?'n':'t'} ${fmt(wx,5)}`;}
   else if(S.view==='tc')ro.textContent=`t ${fmt(wx,5)}   ${fmt(wy,5)}`;
@@ -6680,7 +6707,7 @@ function updateToolbar(){
   $('#styleToggles').hidden=!(v==='pp'||v==='p3'||v==='tc'||v==='bif'||v==='tp')||(v==='pp'&&cob);
   $('#tgPts').hidden=v==='bif'||v==='tp';$('#tgLegend').hidden=!(v==='bif'||v==='tp');$('#tgCurveCol').hidden=!(v==='bif'||v==='tp');$('#tgCurveCol').setAttribute('aria-pressed',!!S.curveCol);if(!noteKey())S.noteMode=false;$('#tgNote').hidden=!noteKey();$('#tgNote').setAttribute('aria-pressed',!!S.noteMode);$('#tgTp3').hidden=v!=='tp';$('#tgTp3').setAttribute('aria-pressed',!!S.tp.three);$('#tgLegend').setAttribute('aria-pressed',!!S.legend);
   $('#tgSpin').hidden=v!=='p3';$('#tgSpec').hidden=v!=='tc'||S.phTab;
-  $('#tgPanels').hidden=v!=='tc'||S.phTab||S.tc.spec||S.tc.st;$('#tgPanels').setAttribute('aria-pressed',!!S.tc.panels);
+  $('#tgPanels').hidden=v!=='tc'||S.phTab||S.tc.st;$('#tgPanels').setAttribute('aria-pressed',!!S.tc.panels);
   {const lv=S.adj&&S.adj.live;$('#adjFollowL').hidden=!lv;$('#adjFollow').checked=!lv||lv.follow!==false;}
   {const pa=!!(v==='tc'&&S.phTab&&S.adj),qk=S.tc.aq||'Z';$('#tgAdj').hidden=!pa;$('#tgAdj').setAttribute('aria-pressed',!!S.tc.adj&&qk==='Z');
    {const e=$('#tgU');e.hidden=!pa;e.setAttribute('aria-pressed',!!S.tc.adj&&qk==='U');}

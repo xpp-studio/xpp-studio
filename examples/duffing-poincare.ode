@@ -1,0 +1,17 @@
+# Forced Duffing oscillator: Poincare section of the strange attractor
+# x'' + d x' - x + x^3 = f cos(th), th' = om (Guckenheimer and Holmes)
+# The forcing phase th is a periodic variable, and the Poincare map keeps
+# (x, y) once per forcing period, where th crosses 0: XPP's stroboscopic map.
+# Turn the map off in the Numerics tab to see the whole trajectory.
+x'=y
+y'=-d*y+x-x^3+f*cos(th)
+th'=om
+par d=0.25,f=0.3,om=1
+init x=0.1,y=0,th=0
+#@range f 0 0.5
+#@range d 0.05 0.5
+@ fold=th, tor_per=6.283185307
+@ poimap=section, poivar=th, poipln=0, poisgn=1
+@ total=6000,trans=100,dt=0.05,meth=rk4,xp=x,yp=y
+@ xlo=-1.6,xhi=1.8,ylo=-0.8,yhi=1
+done

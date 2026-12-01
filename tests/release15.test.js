@@ -262,8 +262,13 @@ test('time course panels: one for each variable, by chip or script, and recorded
     await P.run('tcvars v');
     P.app('render()');
     assert.equal(P.app('S.tcPanels.length'), 1);
+    // with the spectrum: one spectrum panel for each variable, on a frequency axis
     await P.run('tcvars v w\nspectrum on');
-    assert.equal(P.$('#tgPanels').hidden, true);
+    assert.equal(P.$('#tgPanels').hidden, false, 'Panels stays available with the spectrum');
+    P.app('render()');
+    assert.deepEqual(J(P, 'S.tcPanels.map(p=>[S.M.names[p.vi],p.spec])'), [['v', true], ['w', true]]);
+    assert.equal(J(P, 'S.tcPanels[0].win.xhi'), J(P, 'S.tc.swin.xhi'), 'the frequency axis of the Spectrum window');
+    assert.ok(P.$('#tgPanels').compareDocumentPosition(P.$('#tgSpec')) & P.window.Node.DOCUMENT_POSITION_FOLLOWING, 'Panels comes before Spectrum');
     await P.run('spectrum off\npanels off');
     P.app('render()');
     assert.equal(P.app('S.tcPanels'), null);
@@ -274,6 +279,23 @@ test('time course panels: one for each variable, by chip or script, and recorded
     assert.match(P.$('#scrText').value, /panels on/);
     assert.deepEqual(P.errors, []);
   } finally { P.close(); }
+});
+
+test('Duffing Poincaré example: one point per forcing period, on the section, on the strange attractor', () => {
+  const ex = C.EXAMPLES.find(e => e.id === 'duffpoi');
+  const { spec, M } = C.model('duffpoi');
+  assert.equal(spec.opts.poimap, 'section');
+  const th = M.varNames.indexOf('th');
+  const r = C.integrate(M, Float64Array.from([0.1, 0, 0]), { T: 6000, trans: 100, dt: 0.05, method: 'rk4', poi: { mode: 'section', vi: th, pln: 0, sgn: 1 } });
+  // th = t, so the section is crossed at t = 2πk: one point per period after the transient
+  const want = Math.floor(6000 / (2 * Math.PI)) - Math.ceil(100 / (2 * Math.PI)) + 1;
+  assert.ok(Math.abs(r.t.length - want) <= 1, `${r.t.length} points, expected about ${want}`);
+  r.t.forEach((t, k) => { const m = t / (2 * Math.PI); assert.ok(Math.abs(m - Math.round(m)) < 1e-6, `point ${k} at t = ${t}`); });
+  for (const v of r.cols[th]) assert.ok(v < 1e-6 || v > 2 * Math.PI - 1e-6, `th = ${v} on the section`);
+  // chaotic: the points spread over both wells
+  const xs = Array.from(r.cols[0]);
+  assert.ok(Math.min(...xs) < -0.5 && Math.max(...xs) > 0.8, `x from ${Math.min(...xs)} to ${Math.max(...xs)}`);
+  assert.ok(ex.text.includes('poimap=section'));
 });
 
 test('pop-out editors move the text into a large window and back; Record keeps its width', async () => {
