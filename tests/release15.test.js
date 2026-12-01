@@ -250,12 +250,18 @@ test('time course panels: one for each variable, by chip or script, and recorded
     const [a, b] = J(P, 'S.tcPanels.slice(0,2).map(p=>[p.fr.T,p.fr.H,p.win.ylo,p.win.yhi])');
     assert.ok(b[0] > a[0] + a[1], 'stacked, one below the other');
     assert.notDeepEqual([a[2], a[3]], [b[2], b[3]], 'each with its own vertical range');
+    // every trajectory, in its own colour: the vertical range covers them all
+    await P.run('erase\ntraj v=-20 w=0.1\ntraj v=30 w=0.4\ntraj v=-60 w=0.015');
+    P.app('render()');
+    const vr = J(P, '[S.tcPanels[0].win.ylo,S.tcPanels[0].win.yhi]');
+    assert.ok(vr[0] < -60 && vr[1] > 30, `v range ${vr} covers all three trajectories`);
     await P.run('export svg panels');
     assert.match(P.files.pop().data, /<svg/);
-    // one variable, or the spectrum: a single plot
+    assert.equal(new Set(J(P, 'S.trajs.map(t=>t.ck)')).size, 3, 'three trajectory colours');
+    // one variable works too; the spectrum is a single plot
     await P.run('tcvars v');
     P.app('render()');
-    assert.equal(P.app('S.tcPanels'), null);
+    assert.equal(P.app('S.tcPanels.length'), 1);
     await P.run('tcvars v w\nspectrum on');
     assert.equal(P.$('#tgPanels').hidden, true);
     await P.run('spectrum off\npanels off');
