@@ -28,6 +28,8 @@ async function openPage() {
     beforeParse(w) {
       const noop = new Proxy(function () {}, { get: (t, k) => (k === 'measureText' ? () => ({ width: 20 }) : noop), apply: () => undefined, set: () => true });
       w.HTMLCanvasElement.prototype.getContext = () => noop;
+      // a 1 × 1 PNG, so PNG export can be checked without drawing
+      w.HTMLCanvasElement.prototype.toDataURL = () => 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
       w.ResizeObserver = class { observe() {} };
       w.matchMedia = () => ({ matches: false, addEventListener() {} });
       w.requestAnimationFrame = f => w.setTimeout(() => f(0), 0); // the window's own timer, cleared when it closes
@@ -47,8 +49,14 @@ async function openPage() {
     window: w, document: w.document, $, app, errors, files,
     status: () => $('#status').textContent,
     log: () => [...w.document.querySelectorAll('#scrLog div')].map(d => d.textContent),
-    // run a script to completion
-    run: text => app('runScript')(text),
+    // run a script to completion, then save what it exported, as the "Save all" button under the log does (a script no
+    // longer saves its files by itself); runOnly leaves them in the list
+    run: async text => {
+      await app('runScript')(text);
+      const out = app('SCRIPT.out') || [];
+      if (out.length) await app('scrDeliver')(out.map(f => ({ ...f })), true);
+    },
+    runOnly: text => app('runScript')(text),
     // choose a built-in example from the Model menu
     example: async id => { const s = $('#exSel'); s.value = id; s.dispatchEvent(new w.Event('change')); await new Promise(r => setTimeout(r, 20)); },
     close: () => w.close(),

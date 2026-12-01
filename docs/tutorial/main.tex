@@ -72,7 +72,7 @@
 \title{\XS\\[4pt]\large An introduction and tutorial}
 \author{Peter Ashwin and Bard Ermentrout\\[2pt]
   \small with Claude Opus 5.5 (Anthropic)}
-\date{Version 1.4, November 2026}
+\date{Version 1.5, December 2026}
 
 \begin{document}
 \maketitle
@@ -92,6 +92,10 @@
 \end{notebox}
 
 \begin{notebox}
+\textbf{New in version 1.5.} \textbf{Poincaré maps}, as in \XPP{}: in the Numerics tab, or with \texttt{@ poimap=section, poivar=x, poipln=0, poisgn=1}, trajectories keep only their crossings of a section, their maxima or minima (\texttt{poimap=max}), or the times between crossings (\texttt{poimap=period}), drawn as dots (Section~\ref{sec:numerics}). A \textbf{symplectic integrator}, the two-stage Gauss--Legendre method (\texttt{@ meth=symplect}), for Hamiltonian systems. \ui{Export\ldots} also makes \textbf{PNG} pictures, and asks for an optional \textbf{file name} and the \textbf{size} of the figure; in a script, \texttt{export png fig.png size=1200x800 scale=2}. A script no longer saves its exports by itself: they are listed under the log, to save one by one or together in a zip. \ui{Sweep max/min} (and \ui{Orbit diagram} for maps) is now \ui{Sweep parameter}, and shows the $L^2$ norm of each run when \ui{Show} is \ui{L2 norm}, averaged over a whole number of periods when the run has settled onto a periodic orbit, so that it agrees with the $L^2$ norm of continued orbits. The \ui{Panels} chip of the Time course view draws each variable in a panel of its own, stacked, with a common time axis, and shows every trajectory in the list in its own colour, the active one thicker (\texttt{panels on} in a script); with \ui{Spectrum} on, each panel shows the spectra of its variable. A new example, \ui{Forced Duffing: Poincaré section}, shows a Poincaré map at work (Section~\ref{sec:poincare}). Single equilibria can be hidden from the plots (\ui{Hide} in the list), and the \ui{$\to$IC} button of a trajectory in the list copies its starting point to the initial values. A script starts from the model's own noise seed. \ui{Put in .ode} keeps the script's comments (as \texttt{\#@do \#} lines) and adds a first comment naming the version of XPP Studio; \ui{Load script from .ode} (formerly \ui{Use the .ode script} in the question asked when a model changes) brings them back. The equations and the script can be popped out into a large window for editing, with the small arrow button at the right of the row of \ui{Apply}, and of \ui{Run} (\key{Esc} puts them back), and \ui{Record} has a fixed place, under \ui{Run}.
+\end{notebox}
+
+\begin{notebox}
 \textbf{New in version 1.4.} The button at the top that brings the display up to date is now called \ui{Update}, and the status line is highlighted while anything is being computed. A single \ui{Export\ldots} button offers CSV, SVG or DAT in every view (Section~\ref{sec:export}). The time series under the phase plane can show any variables and auxiliary functions (\ui{Variables}, Section~\ref{sec:tour}). The \ui{Special points} table is grouped under the values of the second parameter, with \ui{Follow} always the last button of a row. A continuation step \ui{Step ds} that you set yourself is no longer changed by zooming, and two-parameter curves have a step of their own. In the hi-slo-lo diagram the slow points fade out towards the speed threshold. In the Script tab, \ui{Load .ode script} replaces \ui{Run file script}, the list of commands is under \ui{Supported script syntax}, loading a different model asks whether to keep the script, and \ui{Last point $\to$ IC} and the \ui{Reset} buttons are recorded.
 \end{notebox}
 
@@ -101,7 +105,7 @@ For more than thirty years \XPP{} \cite{ermentrout2002} has been one of the stan
   \item \textbf{Same files.} Most \XPP{} \texttt{.ode} files load unchanged. Supported features include parameters, functions, fixed quantities, auxiliary variables, maps, Wiener noise, Markov variables, tables, periodic (folded) variables, arrays, Volterra integrals, delays, global flags and boundary conditions (Section~\ref{sec:language}).
   \item \textbf{Live analysis.} Dragging a parameter slider immediately recomputes trajectories, nullclines and equilibria. For large systems, or when you want to change several things before anything is recomputed, the \ui{Auto-update} box can be unticked (Section~\ref{sec:autorun}).
   \item \textbf{Built-in continuation.} Equilibria, periodic orbits and their bifurcations can be continued in one or two parameters without leaving the program. Detected points include folds, Hopf, period-doubling, torus, fold-of-cycles and codimension-two points.
-  \item \textbf{Publication output.} Every view can be exported as a vector SVG figure, and its data as CSV or as plain DAT columns, from one \ui{Export\ldots} button.
+  \item \textbf{Publication output.} Every view can be exported as a vector SVG figure or a PNG picture, at a size you choose, and its data as CSV or as plain DAT columns, from one \ui{Export\ldots} button.
 \end{itemize}
 
 \noindent The program is a single web page. To use it, open
@@ -148,7 +152,7 @@ The window (Figure~\ref{fig:overview}) has three columns.
 
 \paragraph{The status line} at the bottom of the window reports what the last action did, and is highlighted, with a pulsing dot, while anything is being computed (a run, a continuation, a sweep, a grid or a script): how many points a trajectory has, why a branch stopped, where a special point was found. \ui{History}, at its right-hand end, lists every message since the page was opened, each with its time, so that a report that has scrolled away can be read again. Progress reports during a long computation are kept as one line, the last one. \ui{Download} saves the list as a text file, \ui{Copy} copies it and \ui{Clear} empties it; in a script, \texttt{history save} does the same (Section~\ref{sec:script}).
 
-In every view you drag to pan and scroll to zoom. \ui{Fit} rescales to the data, and \ui{Window} sets the axis limits by hand (they then stay fixed until you press \ui{Fit}). \ui{Points} draws trajectories as dots instead of lines, which is the default for maps. \ui{Export\ldots} asks what to save: \emph{CSV}, the data behind the view as a table; \emph{SVG}, the view as a vector figure; or \emph{DAT}, the data as plain columns of numbers (Figure~\ref{fig:export}, Section~\ref{sec:export}).
+In every view you drag to pan and scroll to zoom. \ui{Fit} rescales to the data, and \ui{Window} sets the axis limits by hand (they then stay fixed until you press \ui{Fit}). \ui{Points} draws trajectories as dots instead of lines, which is the default for maps. \ui{Export\ldots} asks what to save: \emph{CSV}, the data behind the view as a table; \emph{SVG}, the view as a vector figure; \emph{PNG}, the view as a picture; or \emph{DAT}, the data as plain columns of numbers (Figure~\ref{fig:export}, Section~\ref{sec:export}). At the top of the menu you can give a \ui{File name} (left empty, a name is made from the model, the view and its axes), the \ui{Size} of a figure in pixels (left empty, the size of the plot on screen) and the \ui{PNG scale}, the number of pixels of the PNG for each pixel of the size.
 
 \begin{figure}[!htbp]
   \centering
@@ -402,7 +406,7 @@ Press \key{4} for the Bifurcation view. The inspector shows the continuation con
   \label{fig:mlperiod}
 \end{figure}
 
-\noindent \ui{Sweep max/min} provides a brute-force alternative. It integrates at a grid of parameter values, carrying the end state forward. The grid has the same step, the range divided by \ui{Sweep samples}, in both directions from the current value, so the whole range is covered evenly wherever the sweep starts. It plots every local maximum and minimum after the transient. This is the right tool for chaotic or stochastic regimes, where continuation does not apply (Tutorial~4).
+\noindent \ui{Sweep parameter} provides a brute-force alternative. It integrates at a grid of parameter values, carrying the end state forward. The grid has the same step, the range divided by \ui{Sweep samples}, in both directions from the current value, so the whole range is covered evenly wherever the sweep starts. It plots every local maximum and minimum after the transient. This is the right tool for chaotic or stochastic regimes, where continuation does not apply (Tutorial~4).
 
 \begin{figure}[!htbp]
   \centering
@@ -509,7 +513,7 @@ Any special point in the table with a \ui{Follow} button can be continued in a s
   \begin{minipage}[t]{0.5\textwidth}\centering
     \includegraphics[width=\textwidth]{rossler-sweep.pdf}
   \end{minipage}
-  \caption{Rössler system at $a=b=0.2$. Left: the chaotic attractor at $c=5.7$ in the 3D view. Right: \ui{Sweep max/min} in $c$, showing the local maxima and minima of $x$ and the period-doubling route to chaos.}
+  \caption{Rössler system at $a=b=0.2$. Left: the chaotic attractor at $c=5.7$ in the 3D view. Right: \ui{Sweep parameter} in $c$, showing the local maxima and minima of $x$ and the period-doubling route to chaos.}
   \label{fig:rossler}
 \end{figure}
 
@@ -517,7 +521,7 @@ Load \ui{Rössler system} \cite{rossler1976} and press \key{2}. Drag to rotate t
 
 \begin{tryit}
 \begin{enumerate}
-  \item In the Bifurcation view choose $c$ and press \ui{Sweep max/min} (Figure~\ref{fig:rossler}, right). The number of parameter values is set by \ui{Sweep samples} in the Numerics tab.
+  \item In the Bifurcation view choose $c$ and press \ui{Sweep parameter} (Figure~\ref{fig:rossler}, right). The number of parameter values is set by \ui{Sweep samples} in the Numerics tab.
   \item For a continuation version, set $c=2.5$, integrate onto the stable cycle and press \ui{Limit cycle}. Period doublings are found at $c\approx 2.8324$, $3.8374$, $4.1242$ and $4.1870$. Pressing \ui{Double} at each in turn follows the cascade.
   \item \ui{Follow} on a PD point traces its curve in $(c,a)$.
 \end{enumerate}
@@ -534,11 +538,11 @@ Load \ui{Rössler system} \cite{rossler1976} and press \key{2}. Drag to rotate t
   \begin{minipage}[t]{0.5\textwidth}\centering
     \includegraphics[width=\textwidth]{logistic-orbit.pdf}
   \end{minipage}
-  \caption{Logistic map $x\mapsto rx(1-x)$. Left: cobweb diagram at $r=3.7$. Right: orbit diagram from \ui{Sweep max/min} (purple dots), with the continued fixed point and its period doubling PD1 at $r=3$.}
+  \caption{Logistic map $x\mapsto rx(1-x)$. Left: cobweb diagram at $r=3.7$. Right: orbit diagram from \ui{Sweep parameter} (purple dots), with the continued fixed point and its period doubling PD1 at $r=3$.}
   \label{fig:logistic}
 \end{figure}
 
-A model is a map when its equations are written \texttt{x(t+1)=\ldots}. Trajectories are then drawn as points, and for a one-variable map the phase plane becomes a cobweb diagram (Figure~\ref{fig:logistic}). For maps, \ui{Sweep max/min} keeps up to 250 iterates after the transient, which gives the familiar orbit diagram. Continuation finds folds, period doublings and Neimark--Sacker points of fixed points. The \ui{Hénon map} example shows a fold at $a\approx-0.1225$ and a PD at $a\approx0.3675$, and the \ui{Delayed logistic map} an NS bifurcation at $a=2$.
+A model is a map when its equations are written \texttt{x(t+1)=\ldots}. Trajectories are then drawn as points, and for a one-variable map the phase plane becomes a cobweb diagram (Figure~\ref{fig:logistic}). For maps, \ui{Sweep parameter} keeps up to 250 iterates after the transient, which gives the familiar orbit diagram. Continuation finds folds, period doublings and Neimark--Sacker points of fixed points. The \ui{Hénon map} example shows a fold at $a\approx-0.1225$ and a PD at $a\approx0.3675$, and the \ui{Delayed logistic map} an NS bifurcation at $a=2$.
 
 \begin{figure}[!htbp]
   \centering
@@ -559,7 +563,7 @@ An orbit of period $N$ of a map $f$ is a fixed point of the $N$-th iterate $f^N$
 \begin{enumerate}
   \item Load \ui{Logistic map}, open the Bifurcation view and press \ui{Continue fixed points}. The fixed point $x=1-1/r$ loses stability at PD1, $r=3$.
   \item Press \ui{Double} on PD1 in the table of special points. The orbits of period 2 are continued, and each is drawn at both of its points, so the branch splits into two. A new period doubling PD2 is found at $r\approx3.4495$, and the \ui{Period} column of the table gives the period of the orbit it creates, here 4.
-  \item Press \ui{Double} on PD2, then on PD3 and PD4. The doublings come at $r\approx3.5441$ and $3.5644$, closer and closer together, with ratios of successive gaps approaching Feigenbaum's constant $4.669\ldots$ \cite{feigenbaum1978}. Press \ui{Orbit diagram} to compare with the attractor (Figure~\ref{fig:cascade}, left). Where a continued orbit is drawn dotted, it is momentarily an orbit of lower period.
+  \item Press \ui{Double} on PD2, then on PD3 and PD4. The doublings come at $r\approx3.5441$ and $3.5644$, closer and closer together, with ratios of successive gaps approaching Feigenbaum's constant $4.669\ldots$ \cite{feigenbaum1978}. Press \ui{Sweep parameter} to compare with the attractor (Figure~\ref{fig:cascade}, left). Where a continued orbit is drawn dotted, it is momentarily an orbit of lower period.
   \item Orbits that are not born in a period doubling can be followed directly. Set \ui{Period} to 3 in the Continuation panel, set $r=3.84$ and $x=0.15$, and press \ui{Continue fixed points}. The period-3 window opens at a fold, LP1 at $r=1+\sqrt8\approx3.8284$, and its stable orbit doubles at $r\approx3.8415$. A starting point is found by Newton's method from the initial condition, which may land on an orbit of lower period (a fixed point, say). Tick \ui{minimal period only}, under \ui{Period}, to look only for orbits whose least period is the one asked for: \XS{} then also tries the points of the orbit through the initial condition and a grid over the phase-plane window, and draws the branch only where its orbits keep that least period (the script command is \texttt{period 3 minimal}).
   \item \ui{Follow} on a period doubling traces its curve in two parameters, for any period. In the \ui{Hénon map} example, continue the fixed point in $a$, press \ui{Double} on PD1 and PD2, set the second parameter to $b$, and follow PD1, PD2 and PD3 (Figure~\ref{fig:cascade}, right). For the fixed point the curve is $a=\tfrac34(1-b)^2$.
   \item \ui{Chirikov--Taylor map (area-preserving twist map)} is a map of the torus, $p\mapsto p+\frac{K}{2\pi}\sin q$, $q\mapsto q+p$ with the new $p$, both taken modulo $2\pi$ (\texttt{@ fold=}). Press \key{G}, then click in the phase plane to start more orbits. With the kick written as $K/2\pi$, $K=6$ is close to the value at which the last invariant circles running round the torus break up: chains of islands and chaotic layers lie side by side. Smaller $K$ (try 3) gives more invariant circles, larger $K$ (try 12) mostly chaos.
@@ -660,7 +664,7 @@ x'=r*x*(1-int{t*exp(-t/tau)/tau^2#x})
 par r=1,tau=2.5
 @ total=200,dt=0.05,vmaxpts=1000
 \end{lstlisting}
-The kernel $K(s)=s\,e^{-s/\tau}/\tau^2$ has mean delay $2\tau$. Linearising about $x=1$ gives $\lambda(1+\lambda\tau)^2+r=0$, so the equilibrium loses stability in a Hopf bifurcation at $r\tau=2$. Sweeping $\tau$ with \ui{Sweep max/min} shows the oscillation appear.
+The kernel $K(s)=s\,e^{-s/\tau}/\tau^2$ has mean delay $2\tau$. Linearising about $x=1$ gives $\lambda(1+\lambda\tau)^2+r=0$, so the equilibrium loses stability in a Hopf bifurcation at $r\tau=2$. Sweeping $\tau$ with \ui{Sweep parameter} shows the oscillation appear.
 
 Integro-differential equations are solved by a fixed-step method: the trapezoid rule for the differential part and product-trapezoid quadrature \cite{linz1985} for the integrals. The quadrature weights are exact for the $(t-t')^{-\mu}$ factor, and the implicit terms are found by fixed-point iteration. The error falls as $dt^2$, or as $dt^{2-\mu}$ with a singular kernel. The method reproduces $u(t)=e^t$ for $u=1+\int_0^t u$, and the solution $e^{\pi t}\operatorname{erfc}(\sqrt{\pi t})$ of the Abel equation \texttt{u(t)=1-int[.5]\{1\#u\}}. It also agrees with the equivalent three-variable ODE for the gamma kernel. Only the last \texttt{vmaxpts} steps are remembered (default 4000). Because the state of such a system is its whole history, equilibria, nullclines and continuation are switched off for these models. Trajectories and sweeps work normally.
 
@@ -681,7 +685,7 @@ Integro-differential equations are solved by a fixed-step method: the trapezoid 
   \begin{minipage}[t]{0.48\textwidth}\centering
     \includegraphics[width=\textwidth]{hutch-bif.pdf}
   \end{minipage}
-  \caption{Hutchinson's delayed logistic equation with $r=1.8$. Left: $x(t-\tau)$ against $x(t)$ for $\tau=1$, starting from the history $0.5+0.2\cos 3t$ and settling onto a periodic orbit. Right: bifurcation diagram in $\tau$. The equilibrium $x=1$ (black) loses stability at the Hopf point HB1, $\tau\approx0.874$, close to the exact value $\pi/(2r)=0.873$. The purple dots, from \ui{Sweep max/min}, show the oscillation that grows from it.}
+  \caption{Hutchinson's delayed logistic equation with $r=1.8$. Left: $x(t-\tau)$ against $x(t)$ for $\tau=1$, starting from the history $0.5+0.2\cos 3t$ and settling onto a periodic orbit. Right: bifurcation diagram in $\tau$. The equilibrium $x=1$ (black) loses stability at the Hopf point HB1, $\tau\approx0.874$, close to the exact value $\pi/(2r)=0.873$. The purple dots, from \ui{Sweep parameter}, show the oscillation that grows from it.}
   \label{fig:hutch}
 \end{figure}
 
@@ -714,7 +718,7 @@ where $A_0$ and $B_k$ are the derivatives with respect to the current and the de
 \begin{enumerate}
   \item Load \ui{Delayed logistic equation} and press \key{G}. With $r\tau=1.8>\pi/2$ the solution settles onto a periodic orbit (Figure~\ref{fig:hutch}, left). Change the history formula in the Initial tab and integrate again.
   \item The inspector lists two equilibria. $x=0$ has the single root $\lambda=r$. $x=1$ has a complex pair $\lambda\approx0.097\pm1.63i$ in the right half-plane.
-  \item In the Bifurcation view choose \texttt{tau}, a range of $0.2$ to $1.5$ and \ui{Step ds} $0.02$, then press \ui{Continue equilibria}. A Hopf point HB1 is found at $\tau\approx0.874$, against $\pi/(2r)=0.8727$. \ui{Sweep max/min} adds the oscillation amplitude (Figure~\ref{fig:hutch}, right).
+  \item In the Bifurcation view choose \texttt{tau}, a range of $0.2$ to $1.5$ and \ui{Step ds} $0.02$, then press \ui{Continue equilibria}. A Hopf point HB1 is found at $\tau\approx0.874$, against $\pi/(2r)=0.8727$. \ui{Sweep parameter} adds the oscillation amplitude (Figure~\ref{fig:hutch}, right).
   \item Load \ui{Mackey--Glass equation} \cite{mackey1977} (Figure~\ref{fig:mg}). With $\tau=17$ the solution is chaotic; the file uses \texttt{@ trans=300} to drop the transient. Continuation in $\tau$ finds Hopf points at $\tau\approx4.71$ and $20.98$. Linearising by hand gives $\lambda=-0.1-0.4\,e^{-\lambda\tau}$, with Hopf points at $\tau=4.708$ and $20.93$.
 \end{enumerate}
 \end{tryit}
@@ -778,7 +782,7 @@ global 1 v-1 {v=0;w=w+b}
   \label{fig:lif}
 \end{figure}
 
-\noindent Equilibria, nullclines and equilibrium continuation ignore flags. Periodic-orbit continuation is switched off for models with flags; use \ui{Sweep max/min} for the long-term behaviour instead.
+\noindent Equilibria, nullclines and equilibrium continuation ignore flags. Periodic-orbit continuation is switched off for models with flags; use \ui{Sweep parameter} for the long-term behaviour instead.
 
 % ==================================================================
 \section{Tutorial 11: boundary value problems}\label{sec:bvp}
@@ -846,10 +850,10 @@ view tp
 fit
 export svg ml-twopar.svg
 \end{lstlisting}
-  \item Press \ui{Run} (or \key{Ctrl}+\key{Enter} in the script). The Morris--Lecar model is loaded, a $10\times10$ grid of trajectories is drawn, the equilibria are continued in $i$, the periodic orbits are followed from HB1, the Hopf curve and a curve of constant period are followed in $(i,\phi)$, and five files are saved together in one zip (Figure~\ref{fig:script-out}). It takes about 15 seconds.
+  \item Press \ui{Run} (or \key{Ctrl}+\key{Enter} in the script). The Morris--Lecar model is loaded, a $10\times10$ grid of trajectories is drawn, the equilibria are continued in $i$, the periodic orbits are followed from HB1, the Hopf curve and a curve of constant period are followed in $(i,\phi)$, and five files are made (Figure~\ref{fig:script-out}). It takes about 15 seconds. The files are listed under the log: \ui{Save all} saves them together in one zip, and the \ui{Save} button of each saves that file alone.
   \item Change \texttt{phi=0.04} to \texttt{phi=0.06} and run it again: all five files are remade for the new value.
   \item While a script runs, the command being carried out is marked by a blue bar in the script, and \ui{Run} becomes \ui{Stop}.
-  \item \ui{Step} (or \key{Ctrl}+\key{Shift}+\key{Enter} in the script) runs one command and stops. The next command is marked with a dashed bar, and the files the command exports are saved straight away. If a command fails, correct the line and press \ui{Step} again: the script can be edited between steps, and stepping carries on from the same line. \ui{Run to end} runs the rest, and \ui{Restart} goes back to the first line.
+  \item \ui{Step} (or \key{Ctrl}+\key{Shift}+\key{Enter} in the script) runs one command and stops. The next command is marked with a dashed bar, and the files the command exports are added to the list under the log. If a command fails, correct the line and press \ui{Step} again: the script can be edited between steps, and stepping carries on from the same line. \ui{Run to end} runs the rest, and \ui{Restart} goes back to the first line.
 \end{enumerate}
 \end{tryit}
 
@@ -951,8 +955,10 @@ go
 
 If the script box already holds commands when you press \ui{Record}, you are asked whether to clear them or to keep them and start a new block, marked by a dated comment line. A script belongs to a model. When you load a different model while the box holds a script, you are asked whether to keep it or clear it (and, if the new file carries a script of its own, whether to use that one instead); \ui{Restore old script} brings back a script that was cleared.
 
-\paragraph{Scripts inside \texttt{.ode} files.} \ui{Put in .ode} copies the script into the equations as lines starting \texttt{\#@do}, just before \texttt{done}:
+\paragraph{Scripts inside \texttt{.ode} files.} \ui{Put in .ode} copies the script into the equations as lines starting \texttt{\#@do}, just before \texttt{done}. Comments are kept, as \texttt{\#@do \#} lines, and the first line names the version of XPP Studio and the date:
 \begin{lstlisting}
+#@do # script saved by XPP Studio v1.5, 2026-12-01
+#@do # the bifurcation diagram in i
 #@do par i=60
 #@do bifpar i 0 300
 #@do continue
@@ -961,7 +967,9 @@ If the script box already holds commands when you press \ui{Record}, you are ask
 #@do export svg bifurcation.svg
 done
 \end{lstlisting}
-\XPP{} reads these as comments. When the equations hold \texttt{\#@do} lines, a \ui{Load .ode script} button appears in the Script tab. It puts them into the script box, after an \texttt{apply} line that reloads the model, ready to \ui{Run} or \ui{Step}, so a single \texttt{.ode} file can carry both a model and the figures made from it.
+\XPP{} reads these as comments. When the equations hold \texttt{\#@do} lines, a \ui{Load script from .ode} button appears in the Script tab. It puts them into the script box, comments included, after an \texttt{apply} line that reloads the model, ready to \ui{Run} or \ui{Step}, so a single \texttt{.ode} file can carry both a model and the figures made from it. Saving the script again replaces the \texttt{\#@do} lines, so the version line and the \texttt{apply} line are not repeated.
+
+\paragraph{File names and sizes.} \texttt{export svg|png|csv|dat [FILE] [size=WxH] [scale=K]} names the file (when one command makes several \texttt{.dat} files, \texttt{FILE} goes in front of each name), sets the size of a figure in pixels (otherwise that of the plot on screen), and for a PNG the number of pixels for each pixel of the size (1 to 4, default 2). The same choices are at the top of the \ui{Export\ldots} menu. Before the first command, the noise seed goes back to the model's own (its \texttt{@ seed}, or a new one for each run), so that a seed typed earlier in the Numerics tab does not change what the script makes; \texttt{num seed=7} in the script fixes one.
 
 % ==================================================================
 \section{Tutorial 13: a forced oscillator and Arnold tongues}\label{sec:torus}
@@ -1552,8 +1560,20 @@ The \ui{Numerics} tab (Figure~\ref{fig:numerics}) collects the integration and c
   \item[Direction] Forward, backward or both ways in time (also next to \ui{Integrate} in the Initial tab).
   \item[Start time] The start time $t_0$ of each run (\texttt{@ t0=}).
   \item[Nullcline grid] Sets the resolution of the nullclines.
-  \item[Sweep samples] Sets the number of parameter values in \ui{Sweep max/min}.
+  \item[Sweep samples] Sets the number of parameter values in \ui{Sweep parameter}.
 \end{description}
+
+\paragraph{Symplectic integration.} \ui{Gauss--Legendre 4, symplectic} (\texttt{@ meth=symplect}) is the implicit two-stage Gauss--Legendre Runge--Kutta method, of order 4 with the fixed step dt. For a Hamiltonian system written in canonical variables (positions and their conjugate momenta) it is symplectic, so the energy error stays small and bounded over very long runs instead of drifting as it does with \ui{Runge--Kutta 4}; quadratic invariants, such as the energy of a linear oscillator, are kept exactly. Unlike \XPP{}'s own \texttt{symplect}, it does not need the equations in the form $x'=v$, $v'=f(x)$. Each step solves the implicit stage equations by fixed-point iteration, and by Newton's method when that does not converge.
+
+\paragraph{Poincaré map.}\label{sec:poincare} As in \XPP{}'s \ui{Numerics} $\rightarrow$ \ui{Poincare map}, a trajectory can keep only some of its points, drawn as dots. Choose the kind, the \ui{Variable}, the \ui{Section} (its value on the plane) and the \ui{Direction}:
+\begin{description}[font=\sffamily\bfseries]
+  \item[Section] the points where the variable crosses the section value: upwards (direction $+1$), downwards ($-1$) or both ($0$). For the Rössler system, \texttt{y} and section $0$ with direction $-1$ give the classical section through the attractor.
+  \item[Max/min] the local maxima (direction $+1$), minima ($-1$) or both of the variable.
+  \item[Period] the crossings of the section, each with the time since the one before in place of $t$, so a time course of the result shows how the return time varies.
+  \item[Stop on section] ends each run at its first point.
+\end{description}
+\noindent The example \ui{Forced Duffing: Poincaré section} (\texttt{examples/duffing-poincare.ode}) writes the forcing phase as a periodic variable, $\theta'=\omega$ with \texttt{@ fold=th}, and takes the section $\theta=0$: one point per forcing period, the stroboscopic map. With $\delta=0.25$, $f=0.3$ and $\omega=1$ the points trace out the strange attractor of Guckenheimer and Holmes; dragging $f$ shows it break up into periodic points and back.
+\noindent Each point is located on the cubic interpolant of the step in which it falls, so it is accurate to about the integration error, whatever the step. The map applies to the trajectories you start (by clicking, \ui{Integrate}, grids and scripts), not to sweeps, continuation or manifolds. In the file it is \texttt{@ poimap=section, poivar=y, poipln=0, poisgn=-1, poistop=0} (\texttt{poimap} is \texttt{section}, \texttt{max} or \texttt{period}), which \ui{Write state} also writes, and in a script \texttt{num poimap=section poivar=y poipln=0 poisgn=-1}.
 
 \paragraph{Auto-update, Update and long computations.}\label{sec:autorun} By default, changing a parameter, an initial value or an integration setting runs the trajectories again at once, so that the figure always matches the values shown. That is what makes sliders so useful, but it is a nuisance in two situations: when you want to change three parameters and not wait for a run after the first, and when the system is large enough for a run to take seconds. Unticking the \ui{Auto-update} box at the top of the window turns it off.
 \begin{itemize}

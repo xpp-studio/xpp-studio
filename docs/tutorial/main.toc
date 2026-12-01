@@ -1,0 +1,81 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}% 
+\contentsline {paragraph}{How this document is organised.}{4}{section*.2}% 
+\contentsline {section}{\numberline {2}A tour of the interface}{4}{section.2}% 
+\contentsline {paragraph}{Left: the model.}{4}{section*.4}% 
+\contentsline {paragraph}{Centre: the plot.}{5}{section*.5}% 
+\contentsline {paragraph}{Across the top,}{6}{section*.6}% 
+\contentsline {paragraph}{The status line}{6}{section*.7}% 
+\contentsline {paragraph}{Labelling a plot.}{7}{section*.9}% 
+\contentsline {paragraph}{Right: the inspector.}{7}{section*.10}% 
+\contentsline {section}{\numberline {3}The model language}{8}{section.3}% 
+\contentsline {paragraph}{Sets.}{8}{section*.13}% 
+\contentsline {section}{\numberline {4}Tutorial 1: phase-plane analysis}{10}{section.4}% 
+\contentsline {paragraph}{Direction.}{11}{section*.17}% 
+\contentsline {paragraph}{Several initial conditions.}{11}{section*.18}% 
+\contentsline {section}{\numberline {5}Tutorial 2: one-parameter bifurcation diagrams}{12}{section.5}% 
+\contentsline {section}{\numberline {6}Tutorial 3: two-parameter continuation}{16}{section.6}% 
+\contentsline {paragraph}{Legends, slices and a third parameter.}{19}{section*.28}% 
+\contentsline {section}{\numberline {7}Tutorial 4: chaos in three dimensions}{20}{section.7}% 
+\contentsline {section}{\numberline {8}Tutorial 5: maps}{21}{section.8}% 
+\contentsline {section}{\numberline {9}Tutorial 6: noise and random switching}{23}{section.9}% 
+\contentsline {paragraph}{Wiener noise.}{23}{section*.35}% 
+\contentsline {paragraph}{Markov variables.}{23}{section*.36}% 
+\contentsline {paragraph}{Seeds.}{23}{section*.37}% 
+\contentsline {section}{\numberline {10}Tutorial 7: stiff systems}{23}{section.10}% 
+\contentsline {section}{\numberline {11}Tutorial 8: arrays and Volterra equations}{24}{section.11}% 
+\contentsline {paragraph}{Arrays.}{24}{section*.39}% 
+\contentsline {paragraph}{Sums and convolutions.}{24}{section*.40}% 
+\contentsline {paragraph}{Space-time plots.}{25}{section*.41}% 
+\contentsline {paragraph}{Spectra.}{25}{section*.43}% 
+\contentsline {paragraph}{Volterra integrals.}{25}{section*.44}% 
+\contentsline {paragraph}{Periodic variables and tables.}{26}{section*.45}% 
+\contentsline {section}{\numberline {12}Tutorial 9: delay equations}{26}{section.12}% 
+\contentsline {paragraph}{History.}{26}{section*.47}% 
+\contentsline {paragraph}{Integration.}{27}{section*.49}% 
+\contentsline {paragraph}{Stability and continuation.}{27}{section*.50}% 
+\contentsline {section}{\numberline {13}Tutorial 10: events and global flags}{28}{section.13}% 
+\contentsline {paragraph}{How events are located.}{29}{section*.53}% 
+\contentsline {section}{\numberline {14}Tutorial 11: boundary value problems}{30}{section.14}% 
+\contentsline {section}{\numberline {15}Tutorial 12: scripts for reproducible figures}{31}{section.15}% 
+\contentsline {paragraph}{The commands.}{32}{section*.58}% 
+\contentsline {paragraph}{Sets in scripts.}{34}{section*.59}% 
+\contentsline {paragraph}{Recording.}{34}{section*.60}% 
+\contentsline {paragraph}{Scripts inside \texttt {.ode} files.}{35}{section*.61}% 
+\contentsline {paragraph}{File names and sizes.}{36}{section*.62}% 
+\contentsline {section}{\numberline {16}Tutorial 13: a forced oscillator and Arnold tongues}{36}{section.16}% 
+\contentsline {section}{\numberline {17}Tutorial 14: homoclinic and heteroclinic orbits}{37}{section.17}% 
+\contentsline {paragraph}{How the orbit is found.}{38}{section*.66}% 
+\contentsline {paragraph}{The controls}{38}{section*.67}% 
+\contentsline {paragraph}{Homoclinic orbit or SNIC?}{40}{section*.69}% 
+\contentsline {paragraph}{When to run time backwards.}{40}{section*.71}% 
+\contentsline {paragraph}{Limits.}{40}{section*.72}% 
+\contentsline {section}{\numberline {18}Tutorial 15: phase reduction of a periodic orbit}{41}{section.18}% 
+\contentsline {paragraph}{How it is computed.}{42}{section*.76}% 
+\contentsline {paragraph}{Accuracy.}{43}{section*.77}% 
+\contentsline {paragraph}{Choosing the orbits.}{44}{section*.78}% 
+\contentsline {paragraph}{Where phase 0 is.}{44}{section*.79}% 
+\contentsline {paragraph}{The orbit itself.}{44}{section*.80}% 
+\contentsline {paragraph}{How they are computed.}{45}{section*.82}% 
+\contentsline {paragraph}{Conventions.}{45}{section*.83}% 
+\contentsline {paragraph}{The form of the coupling.}{47}{section*.86}% 
+\contentsline {paragraph}{The $H_2$ chip.}{49}{section*.89}% 
+\contentsline {paragraph}{The coefficient $\gamma $.}{49}{section*.90}% 
+\contentsline {paragraph}{Fourier coefficients, for networks.}{50}{section*.91}% 
+\contentsline {paragraph}{How far to trust it.}{50}{section*.92}% 
+\contentsline {paragraph}{The exact answers.}{51}{section*.94}% 
+\contentsline {paragraph}{First order.}{54}{section*.99}% 
+\contentsline {paragraph}{Isostable functions.}{55}{section*.100}% 
+\contentsline {paragraph}{Second order.}{55}{section*.101}% 
+\contentsline {section}{\numberline {19}Tutorial 16: animating a model}{56}{section.19}% 
+\contentsline {paragraph}{Using an existing \texttt {.ani} file.}{57}{section*.104}% 
+\contentsline {paragraph}{Saving the animation.}{57}{section*.105}% 
+\contentsline {section}{\numberline {20}Numerical settings}{58}{section.20}% 
+\contentsline {paragraph}{Integration.}{58}{section*.107}% 
+\contentsline {paragraph}{Symplectic integration.}{59}{section*.108}% 
+\contentsline {paragraph}{Poincar\IeC {\'e} map.}{59}{section*.109}% 
+\contentsline {paragraph}{Auto-update, Update and long computations.}{59}{section*.110}% 
+\contentsline {paragraph}{Continuation.}{60}{section*.111}% 
+\contentsline {paragraph}{Continuation tolerances.}{60}{section*.112}% 
+\contentsline {section}{\numberline {21}Saving and exporting results}{61}{section.21}% 
+\contentsline {section}{\numberline {22}Differences from \textsf {XPPAUT}{}}{62}{section.22}% 
+\contentsline {section}{\numberline {23}Credits and licence}{63}{section.23}% 

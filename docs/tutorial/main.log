@@ -1,0 +1,1980 @@
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (MiKTeX 2.9.7140 64-bit) (preloaded format=pdflatex 2023.1.18)  1 DEC 2026 15:45
+entering extended mode
+**./main.tex
+(main.tex
+LaTeX2e <2018-12-01>
+("C:\Program Files\MiKTeX 2.9\tex/latex/base\article.cls"
+Document Class: article 2018/09/03 v1.4i Standard LaTeX document class
+("C:\Program Files\MiKTeX 2.9\tex/latex/base\size11.clo"
+File: size11.clo 2018/09/03 v1.4i Standard LaTeX file (size option)
+)
+\c@part=\count80
+\c@section=\count81
+\c@subsection=\count82
+\c@subsubsection=\count83
+\c@paragraph=\count84
+\c@subparagraph=\count85
+\c@figure=\count86
+\c@table=\count87
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/base\inputenc.sty"
+Package: inputenc 2018/08/11 v1.3c Input encoding file
+\inpenc@prehook=\toks14
+\inpenc@posthook=\toks15
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/base\fontenc.sty"
+Package: fontenc 2018/08/11 v2.0j Standard LaTeX package
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/base\t1enc.def"
+File: t1enc.def 2018/08/11 v2.0j Standard LaTeX file
+LaTeX Font Info:    Redeclaring font encoding T1 on input line 48.
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\lmodern.sty"
+Package: lmodern 2009/10/30 v1.6 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\microtype.sty"
+Package: microtype 2019/02/28 v2.7b Micro-typographical refinements (RS)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics\keyval.sty"
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+)
+\MT@toks=\toks17
+\MT@count=\count88
+LaTeX Info: Redefining \textls on input line 790.
+\MT@outer@kern=\dimen103
+LaTeX Info: Redefining \textmicrotypecontext on input line 1336.
+\MT@listname@count=\count89
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\microtype-pdftex.def"
+File: microtype-pdftex.def 2019/02/28 v2.7b Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 914.
+LaTeX Info: Redefining \lslig on input line 914.
+\MT@outer@space=\skip43
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\microtype.cfg"
+File: microtype.cfg 2019/02/28 v2.7b microtype main configuration file (RS)
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/geometry\geometry.sty"
+Package: geometry 2018/04/16 v5.8 Page Geometry
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\ifpdf.sty"
+Package: ifpdf 2018/09/07 v3.3 Provides the ifpdf switch
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\ifvtex.sty"
+Package: ifvtex 2016/05/16 v1.6 Detect VTeX and its facilities (HO)
+Package ifvtex Info: VTeX not detected.
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/ifxetex\ifxetex.sty"
+Package: ifxetex 2010/09/12 v0.6 Provides ifxetex conditional
+)
+\Gm@cnth=\count90
+\Gm@cntv=\count91
+\c@Gm@tempcnt=\count92
+\Gm@bindingoffset=\dimen104
+\Gm@wd@mp=\dimen105
+\Gm@odd@mp=\dimen106
+\Gm@even@mp=\dimen107
+\Gm@layoutwidth=\dimen108
+\Gm@layoutheight=\dimen109
+\Gm@layouthoffset=\dimen110
+\Gm@layoutvoffset=\dimen111
+\Gm@dimlist=\toks18
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/geometry\geometry.cfg"))
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsmath\amsmath.sty"
+Package: amsmath 2018/12/01 v2.17b AMS math features
+\@mathmargin=\skip44
+
+For additional information on amsmath, use the `?' option.
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsmath\amstext.sty"
+Package: amstext 2000/06/29 v2.01 AMS text
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsmath\amsgen.sty"
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen112
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsmath\amsbsy.sty"
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen113
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsmath\amsopn.sty"
+Package: amsopn 2016/03/08 v2.02 operator names
+)
+\inf@bad=\count93
+LaTeX Info: Redefining \frac on input line 223.
+\uproot@=\count94
+\leftroot@=\count95
+LaTeX Info: Redefining \overline on input line 385.
+\classnum@=\count96
+\DOTSCASE@=\count97
+LaTeX Info: Redefining \ldots on input line 482.
+LaTeX Info: Redefining \dots on input line 485.
+LaTeX Info: Redefining \cdots on input line 606.
+\Mathstrutbox@=\box27
+\strutbox@=\box28
+\big@size=\dimen114
+LaTeX Font Info:    Redeclaring font encoding OML on input line 729.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 730.
+\macc@depth=\count98
+\c@MaxMatrixCols=\count99
+\dotsspace@=\muskip10
+\c@parentequation=\count100
+\dspbrk@lvl=\count101
+\tag@help=\toks20
+\row@=\count102
+\column@=\count103
+\maxfields@=\count104
+\andhelp@=\toks21
+\eqnshift@=\dimen115
+\alignsep@=\dimen116
+\tagshift@=\dimen117
+\tagwidth@=\dimen118
+\totwidth@=\dimen119
+\lineht@=\dimen120
+\@envbody=\toks22
+\multlinegap=\skip45
+\multlinetaggap=\skip46
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2844.
+LaTeX Info: Redefining \] on input line 2845.
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsfonts\amssymb.sty"
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsfonts\amsfonts.sty"
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics\graphicx.sty"
+Package: graphicx 2017/06/01 v1.1a Enhanced LaTeX Graphics (DPC,SPQR)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics\graphics.sty"
+Package: graphics 2017/06/25 v1.2c Standard LaTeX Graphics (DPC,SPQR)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics\trig.sty"
+Package: trig 2016/01/03 v1.10 sin cos tan (DPC)
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics-cfg\graphics.cfg"
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 99.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics-def\pdftex.def"
+File: pdftex.def 2018/01/08 v1.0l Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen121
+\Gin@req@width=\dimen122
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/booktabs\booktabs.sty"
+Package: booktabs 2005/04/14 v1.61803 publication quality tables
+\heavyrulewidth=\dimen123
+\lightrulewidth=\dimen124
+\cmidrulewidth=\dimen125
+\belowrulesep=\dimen126
+\belowbottomsep=\dimen127
+\aboverulesep=\dimen128
+\abovetopsep=\dimen129
+\cmidrulesep=\dimen130
+\cmidrulekern=\dimen131
+\defaultaddspace=\dimen132
+\@cmidla=\count105
+\@cmidlb=\count106
+\@aboverulesep=\dimen133
+\@belowrulesep=\dimen134
+\@thisruleclass=\count107
+\@lastruleclass=\count108
+\@thisrulewidth=\dimen135
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/tools\longtable.sty"
+Package: longtable 2014/10/28 v4.11 Multi-page Table package (DPC)+ FMi change
+\LTleft=\skip47
+\LTright=\skip48
+\LTpre=\skip49
+\LTpost=\skip50
+\LTchunksize=\count109
+\LTcapwidth=\dimen136
+\LT@head=\box29
+\LT@firsthead=\box30
+\LT@foot=\box31
+\LT@lastfoot=\box32
+\LT@cols=\count110
+\LT@rows=\count111
+\c@LT@tables=\count112
+\c@LT@chunks=\count113
+\LT@p@ftn=\toks24
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/tools\tabularx.sty"
+Package: tabularx 2016/02/03 v2.11b `tabularx' package (DPC)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/tools\array.sty"
+Package: array 2018/12/30 v2.4k Tabular extension package (FMi)
+\col@sep=\dimen137
+\ar@mcellbox=\box33
+\extrarowheight=\dimen138
+\NC@list=\toks25
+\extratabsurround=\skip51
+\backup@length=\skip52
+\ar@cellbox=\box34
+)
+\TX@col@width=\dimen139
+\TX@old@table=\dimen140
+\TX@old@col=\dimen141
+\TX@target=\dimen142
+\TX@delta=\dimen143
+\TX@cols=\count114
+\TX@ftn=\toks26
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/xcolor\xcolor.sty"
+Package: xcolor 2016/05/11 v2.12 LaTeX color extensions (UK)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/graphics-cfg\color.cfg"
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 225.
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1348.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1352.
+Package xcolor Info: Model `RGB' extended on input line 1364.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1366.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1367.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1370.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1371.
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/frontendlayer\tikz.sty"
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/basiclayer\pgf.sty"
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/utilities\pgfrcs.sty"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfutil-common.tex"
+\pgfutil@everybye=\toks27
+\pgfutil@tempdima=\dimen144
+\pgfutil@tempdimb=\dimen145
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfutil-common-lists.te
+x")) ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfutil-latex.def"
+\pgfutil@abb=\box35
+("C:\Program Files\MiKTeX 2.9\tex/latex/ms\everyshi.sty"
+Package: everyshi 2001/05/15 v3.00 EveryShipout Package (MS)
+))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfrcs.code.tex"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf\pgf.revision.tex")
+Package: pgfrcs 2019/08/03 v3.1.4b (3.1.4b)
+))
+Package: pgf 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/basiclayer\pgfcore.sty"
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/systemlayer\pgfsys.sty"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgfsys.code.tex"
+Package: pgfsys 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfkeys.code.tex"
+\pgfkeys@pathtoks=\toks28
+\pgfkeys@temptoks=\toks29
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfkeysfiltered.code.te
+x"
+\pgfkeys@tmptoks=\toks30
+))
+\pgf@x=\dimen146
+\pgf@y=\dimen147
+\pgf@xa=\dimen148
+\pgf@ya=\dimen149
+\pgf@xb=\dimen150
+\pgf@yb=\dimen151
+\pgf@xc=\dimen152
+\pgf@yc=\dimen153
+\pgf@xd=\dimen154
+\pgf@yd=\dimen155
+\w@pgf@writea=\write3
+\r@pgf@reada=\read1
+\c@pgf@counta=\count115
+\c@pgf@countb=\count116
+\c@pgf@countc=\count117
+\c@pgf@countd=\count118
+\t@pgf@toka=\toks31
+\t@pgf@tokb=\toks32
+\t@pgf@tokc=\toks33
+\pgf@sys@id@count=\count119
+ ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgf.cfg"
+File: pgf.cfg 2019/08/03 v3.1.4b (3.1.4b)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgfsys-pdftex.def"
+File: pgfsys-pdftex.def 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+"
+File: pgfsys-common-pdf.def 2019/08/03 v3.1.4b (3.1.4b)
+)))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.t
+ex"
+File: pgfsyssoftpath.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfsyssoftpath@smallbuffer@items=\count120
+\pgfsyssoftpath@bigbuffer@items=\count121
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/systemlayer\pgfsysprotocol.code.t
+ex"
+File: pgfsysprotocol.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)) ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcore.code.tex"
+Package: pgfcore 2019/08/03 v3.1.4b (3.1.4b)
+ ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmath.code.tex"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathcalc.code.tex"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathutil.code.tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathparser.code.tex"
+\pgfmath@dimen=\dimen156
+\pgfmath@count=\count122
+\pgfmath@box=\box36
+\pgfmath@toks=\toks34
+\pgfmath@stack@operand=\toks35
+\pgfmath@stack@operation=\toks36
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.code.tex"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.basic.code.
+tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.trigonometr
+ic.code.tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.random.code
+.tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.comparison.
+code.tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.base.code.t
+ex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.round.code.
+tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.misc.code.t
+ex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfunctions.integerarit
+hmetics.code.tex")))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmathfloat.code.tex"
+\c@pgfmathroundto@lastzeros=\count123
+))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfint.code.tex")
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+"
+File: pgfcorepoints.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@picminx=\dimen157
+\pgf@picmaxx=\dimen158
+\pgf@picminy=\dimen159
+\pgf@picmaxy=\dimen160
+\pgf@pathminx=\dimen161
+\pgf@pathmaxx=\dimen162
+\pgf@pathminy=\dimen163
+\pgf@pathmaxy=\dimen164
+\pgf@xx=\dimen165
+\pgf@xy=\dimen166
+\pgf@yx=\dimen167
+\pgf@yy=\dimen168
+\pgf@zx=\dimen169
+\pgf@zy=\dimen170
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorepathconstruct.c
+ode.tex"
+File: pgfcorepathconstruct.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@path@lastx=\dimen171
+\pgf@path@lasty=\dimen172
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorepathusage.code.
+tex"
+File: pgfcorepathusage.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@shorten@end@additional=\dimen173
+\pgf@shorten@start@additional=\dimen174
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+"
+File: pgfcorescopes.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfpic=\box37
+\pgf@hbox=\box38
+\pgf@layerbox@main=\box39
+\pgf@picture@serial@count=\count124
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoregraphicstate.co
+de.tex"
+File: pgfcoregraphicstate.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgflinewidth=\dimen175
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoretransformations
+.code.tex"
+File: pgfcoretransformations.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@pt@x=\dimen176
+\pgf@pt@y=\dimen177
+\pgf@pt@temp=\dimen178
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorequick.code.tex"
+File: pgfcorequick.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoreobjects.code.te
+x"
+File: pgfcoreobjects.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorepathprocessing.
+code.tex"
+File: pgfcorepathprocessing.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+"
+File: pgfcorearrows.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfarrowsep=\dimen179
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex"
+File: pgfcoreshade.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@max=\dimen180
+\pgf@sys@shading@range@num=\count125
+\pgf@shadingcount=\count126
+) ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoreimage.code.te
+x"
+File: pgfcoreimage.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoreexternal.code.t
+ex"
+File: pgfcoreexternal.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfexternal@startupbox=\box40
+))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+"
+File: pgfcorelayers.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcoretransparency.co
+de.tex"
+File: pgfcoretransparency.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorepatterns.code.t
+ex"
+File: pgfcorepatterns.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex"
+File: pgfcorerdf.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+))) ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/modules\pgfmoduleshapes.code.
+tex"
+File: pgfmoduleshapes.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfnodeparttextbox=\box41
+) ("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/modules\pgfmoduleplot.code.tex"
+File: pgfmoduleplot.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/compatibility\pgfcomp-version-0-65.
+sty"
+Package: pgfcomp-version-0-65 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@nodesepstart=\dimen181
+\pgf@nodesepend=\dimen182
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/compatibility\pgfcomp-version-1-18.
+sty"
+Package: pgfcomp-version-1-18 2019/08/03 v3.1.4b (3.1.4b)
+)) ("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/utilities\pgffor.sty"
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/utilities\pgfkeys.sty"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgfkeys.code.tex"))
+("C:\Program Files\MiKTeX 2.9\tex/latex/pgf/math\pgfmath.sty"
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmath.code.tex"))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/utilities\pgffor.code.tex"
+Package: pgffor 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/math\pgfmath.code.tex")
+\pgffor@iter=\dimen183
+\pgffor@skip=\dimen184
+\pgffor@stack=\toks37
+\pgffor@toks=\toks38
+))
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex"
+Package: tikz 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/libraries\pgflibraryplothandlers.
+code.tex"
+File: pgflibraryplothandlers.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgf@plot@mark@count=\count127
+\pgfplotmarksize=\dimen185
+)
+\tikz@lastx=\dimen186
+\tikz@lasty=\dimen187
+\tikz@lastxsaved=\dimen188
+\tikz@lastysaved=\dimen189
+\tikz@lastmovetox=\dimen190
+\tikz@lastmovetoy=\dimen191
+\tikzleveldistance=\dimen192
+\tikzsiblingdistance=\dimen193
+\tikz@figbox=\box42
+\tikz@figbox@bg=\box43
+\tikz@tempbox=\box44
+\tikz@tempbox@bg=\box45
+\tikztreelevel=\count128
+\tikznumberofchildren=\count129
+\tikznumberofcurrentchild=\count130
+\tikz@fig@count=\count131
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/modules\pgfmodulematrix.code.tex"
+File: pgfmodulematrix.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+\pgfmatrixcurrentrow=\count132
+\pgfmatrixcurrentcolumn=\count133
+\pgf@matrix@numberofcolumns=\count134
+)
+\tikz@expandcount=\count135
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/frontendlayer/tikz/libraries\tikz
+librarytopaths.code.tex"
+File: tikzlibrarytopaths.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+)))
+("C:\Program Files\MiKTeX 2.9\tex/latex/listings\listings.sty"
+\lst@mode=\count136
+\lst@gtempboxa=\box46
+\lst@token=\toks39
+\lst@length=\count137
+\lst@currlwidth=\dimen194
+\lst@column=\count138
+\lst@pos=\count139
+\lst@lostspace=\dimen195
+\lst@width=\dimen196
+\lst@newlines=\count140
+\lst@lineno=\count141
+\lst@maxwidth=\dimen197
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/listings\lstmisc.sty"
+File: lstmisc.sty 2019/02/27 1.8b (Carsten Heinz)
+\c@lstnumber=\count142
+\lst@skipnumbers=\count143
+\lst@framebox=\box47
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/listings\listings.cfg"
+File: listings.cfg 2019/02/27 1.8b listings configuration
+))
+Package: listings 2019/02/27 1.8b (Carsten Heinz)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcolorbox.sty"
+Package: tcolorbox 2019/03/02 version 4.20 text color boxes
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/tools\verbatim.sty"
+Package: verbatim 2014/10/28 v1.5q LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks40
+\verbatim@line=\toks41
+\verbatim@in@stream=\read2
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/environ\environ.sty"
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/trimspaces\trimspaces.sty"
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/etoolbox\etoolbox.sty"
+Package: etoolbox 2018/08/19 v2.5f e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count144
+)
+\tcb@titlebox=\box48
+\tcb@upperbox=\box49
+\tcb@lowerbox=\box50
+\tcb@phantombox=\box51
+\c@tcbbreakpart=\count145
+\c@tcblayer=\count146
+\tcolorbox@number=\count147
+\tcb@temp=\box52
+\tcb@temp=\box53
+\tcb@temp=\box54
+\tcb@temp=\box55
+\tcb@out=\write4
+\tcb@record@out=\write5
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbraster.code.tex"
+Library (tcolorbox): 'tcbraster.code.tex' version '4.20'
+\c@tcbrastercolumn=\count148
+\c@tcbrasterrow=\count149
+\c@tcbraster=\count150
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbskins.code.tex"
+Library (tcolorbox): 'tcbskins.code.tex' version '4.20'
+\tcb@waterbox=\box56
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbskinsjigsaw.code.tex"
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '4.20'
+)) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbbreakable.code.tex"
+Library (tcolorbox): 'tcbbreakable.code.tex' version '4.20'
+\tcb@testbox=\box57
+\tcb@totalupperbox=\box58
+\tcb@totallowerbox=\box59
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbhooks.code.tex"
+Library (tcolorbox): 'tcbhooks.code.tex' version '4.20'
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbtheorems.code.tex"
+Library (tcolorbox): 'tcbtheorems.code.tex' version '4.20'
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbfitting.code.tex"
+Library (tcolorbox): 'tcbfitting.code.tex' version '4.20'
+\tcbfitdim=\dimen198
+\tcb@lowerfitdim=\dimen199
+\tcb@upperfitdim=\dimen256
+\tcb@cur@hbadness=\count151
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbxparse.code.tex"
+Library (tcolorbox): 'tcbxparse.code.tex' version '4.20'
+("C:\Program Files\MiKTeX 2.9\tex/latex/l3packages/xparse\xparse.sty"
+("C:\Program Files\MiKTeX 2.9\tex/latex/l3kernel\expl3.sty"
+Package: expl3 2019-08-14 L3 programming layer (loader) 
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/l3kernel\expl3-code.tex"
+Package: expl3 2019-08-14 L3 programming layer (code)
+\c_max_int=\count152
+\l_tmpa_int=\count153
+\l_tmpb_int=\count154
+\g_tmpa_int=\count155
+\g_tmpb_int=\count156
+\g__kernel_prg_map_int=\count157
+\c__ior_term_noprompt_ior=\count158
+\c_log_iow=\count159
+\l_iow_line_count_int=\count160
+\l__iow_line_target_int=\count161
+\l__iow_one_indent_int=\count162
+\l__iow_indent_int=\count163
+\c_zero_dim=\dimen257
+\c_max_dim=\dimen258
+\l_tmpa_dim=\dimen259
+\l_tmpb_dim=\dimen260
+\g_tmpa_dim=\dimen261
+\g_tmpb_dim=\dimen262
+\c_zero_skip=\skip53
+\c_max_skip=\skip54
+\l_tmpa_skip=\skip55
+\l_tmpb_skip=\skip56
+\g_tmpa_skip=\skip57
+\g_tmpb_skip=\skip58
+\c_zero_muskip=\muskip11
+\c_max_muskip=\muskip12
+\l_tmpa_muskip=\muskip13
+\l_tmpb_muskip=\muskip14
+\g_tmpa_muskip=\muskip15
+\g_tmpb_muskip=\muskip16
+\l_keys_choice_int=\count164
+\l__intarray_loop_int=\count165
+\c__intarray_sp_dim=\dimen263
+\g__intarray_font_int=\count166
+\c__fp_leading_shift_int=\count167
+\c__fp_middle_shift_int=\count168
+\c__fp_trailing_shift_int=\count169
+\c__fp_big_leading_shift_int=\count170
+\c__fp_big_middle_shift_int=\count171
+\c__fp_big_trailing_shift_int=\count172
+\c__fp_Bigg_leading_shift_int=\count173
+\c__fp_Bigg_middle_shift_int=\count174
+\c__fp_Bigg_trailing_shift_int=\count175
+\c__kernel_randint_max_int=\count176
+\g__fp_array_int=\count177
+\l__fp_array_loop_int=\count178
+\l__sort_length_int=\count179
+\l__sort_min_int=\count180
+\l__sort_top_int=\count181
+\l__sort_max_int=\count182
+\l__sort_true_max_int=\count183
+\l__sort_block_int=\count184
+\l__sort_begin_int=\count185
+\l__sort_end_int=\count186
+\l__sort_A_int=\count187
+\l__sort_B_int=\count188
+\l__sort_C_int=\count189
+\l__str_internal_int=\count190
+\c__str_replacement_char_int=\count191
+\l__tl_analysis_normal_int=\count192
+\l__tl_analysis_index_int=\count193
+\l__tl_analysis_nesting_int=\count194
+\l__tl_analysis_type_int=\count195
+\l__regex_internal_a_int=\count196
+\l__regex_internal_b_int=\count197
+\l__regex_internal_c_int=\count198
+\l__regex_balance_int=\count199
+\l__regex_group_level_int=\count266
+\l__regex_mode_int=\count267
+\c__regex_cs_in_class_mode_int=\count268
+\c__regex_cs_mode_int=\count269
+\l__regex_catcodes_int=\count270
+\l__regex_default_catcodes_int=\count271
+\c__regex_catcode_D_int=\count272
+\c__regex_catcode_S_int=\count273
+\c__regex_catcode_L_int=\count274
+\c__regex_catcode_O_int=\count275
+\c__regex_catcode_A_int=\count276
+\c__regex_all_catcodes_int=\count277
+\l__regex_show_lines_int=\count278
+\l__regex_min_state_int=\count279
+\l__regex_max_state_int=\count280
+\l__regex_left_state_int=\count281
+\l__regex_right_state_int=\count282
+\l__regex_capturing_group_int=\count283
+\l__regex_min_pos_int=\count284
+\l__regex_max_pos_int=\count285
+\l__regex_curr_pos_int=\count286
+\l__regex_start_pos_int=\count287
+\l__regex_success_pos_int=\count288
+\l__regex_curr_char_int=\count289
+\l__regex_curr_catcode_int=\count290
+\l__regex_last_char_int=\count291
+\l__regex_case_changed_char_int=\count292
+\l__regex_curr_state_int=\count293
+\l__regex_step_int=\count294
+\l__regex_min_active_int=\count295
+\l__regex_max_active_int=\count296
+\l__regex_replacement_csnames_int=\count297
+\l__regex_match_count_int=\count298
+\l__regex_min_submatch_int=\count299
+\l__regex_submatch_int=\count300
+\l__regex_zeroth_submatch_int=\count301
+\g__regex_trace_regex_int=\count302
+\c_empty_box=\box60
+\l_tmpa_box=\box61
+\l_tmpb_box=\box62
+\g_tmpa_box=\box63
+\g_tmpb_box=\box64
+\l__box_top_dim=\dimen264
+\l__box_bottom_dim=\dimen265
+\l__box_left_dim=\dimen266
+\l__box_right_dim=\dimen267
+\l__box_top_new_dim=\dimen268
+\l__box_bottom_new_dim=\dimen269
+\l__box_left_new_dim=\dimen270
+\l__box_right_new_dim=\dimen271
+\l__box_internal_box=\box65
+\l__coffin_internal_box=\box66
+\l__coffin_internal_dim=\dimen272
+\l__coffin_offset_x_dim=\dimen273
+\l__coffin_offset_y_dim=\dimen274
+\l__coffin_x_dim=\dimen275
+\l__coffin_y_dim=\dimen276
+\l__coffin_x_prime_dim=\dimen277
+\l__coffin_y_prime_dim=\dimen278
+\c_empty_coffin=\box67
+\l__coffin_aligned_coffin=\box68
+\l__coffin_aligned_internal_coffin=\box69
+\l_tmpa_coffin=\box70
+\l_tmpb_coffin=\box71
+\g_tmpa_coffin=\box72
+\g_tmpb_coffin=\box73
+\l__coffin_bounding_shift_dim=\dimen279
+\l__coffin_left_corner_dim=\dimen280
+\l__coffin_right_corner_dim=\dimen281
+\l__coffin_bottom_corner_dim=\dimen282
+\l__coffin_top_corner_dim=\dimen283
+\l__coffin_scaled_total_height_dim=\dimen284
+\l__coffin_scaled_width_dim=\dimen285
+\c__coffin_empty_coffin=\box74
+\l__coffin_display_coffin=\box75
+\l__coffin_display_coord_coffin=\box76
+\l__coffin_display_pole_coffin=\box77
+\l__coffin_display_offset_dim=\dimen286
+\l__coffin_display_x_dim=\dimen287
+\l__coffin_display_y_dim=\dimen288
+\g__file_internal_ior=\read3
+\l__seq_internal_a_int=\count303
+\l__seq_internal_b_int=\count304
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/l3backend\l3backend-pdfmode.def"
+File: l3backend-pdfmode.def 2019-04-06 v L3 Experimental backend support: PDF m
+ode
+\l__kernel_color_stack_int=\count305
+\l__pdf_internal_box=\box78
+))
+Package: xparse 2019-05-28 L3 Experimental document command parser
+\l__xparse_current_arg_int=\count306
+\g__xparse_grabber_int=\count307
+\l__xparse_m_args_int=\count308
+\l__xparse_v_nesting_int=\count309
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcblistingsutf8.code.tex"
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '4.20'
+("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\listingsutf8.sty"
+Package: listingsutf8 2016/05/16 v1.3 Allow UTF-8 in listings input (HO)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\pdftexcmds.sty"
+Package: pdftexcmds 2019/07/25 v0.30 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\infwarerr.sty"
+Package: infwarerr 2016/05/16 v1.4 Providing info/warning/error messages (HO)
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\ifluatex.sty"
+Package: ifluatex 2016/05/16 v1.4 Provides the ifluatex switch (HO)
+Package ifluatex Info: LuaTeX not detected.
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\ltxcmds.sty"
+Package: ltxcmds 2016/05/16 v1.23 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: LuaTeX not detected.
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\stringenc.sty"
+Package: stringenc 2016/05/16 v1.11 Convert strings between diff. encodings (HO
+)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\pdfescape.sty"
+Package: pdfescape 2016/05/16 v1.14 Implements pdfTeX's escape features (HO)
+)))
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcblistings.code.tex"
+Library (tcolorbox): 'tcblistings.code.tex' version '4.20'
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcblistingscore.code.tex"
+Library (tcolorbox): 'tcblistingscore.code.tex' version '4.20'
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbprocessing.code.tex"
+Library (tcolorbox): 'tcbprocessing.code.tex' version '4.20'
+("C:\Program Files\MiKTeX 2.9\tex/latex/tools\shellesc.sty"
+Package: shellesc 2016/06/07 v0.02a unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 69.
+))
+\c@tcblisting=\count310
+)))
+("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbexternal.code.tex"
+Library (tcolorbox): 'tcbexternal.code.tex' version '4.20'
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbmagazine.code.tex"
+Library (tcolorbox): 'tcbmagazine.code.tex' version '4.20'
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbvignette.code.tex"
+Library (tcolorbox): 'tcbvignette.code.tex' version '4.20'
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/frontendlayer/tikz/libraries\tikz
+libraryfadings.code.tex"
+File: tikzlibraryfadings.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/pgf/libraries\pgflibraryfadings.code.
+tex"
+File: pgflibraryfadings.code.tex 2019/08/03 v3.1.4b (3.1.4b)
+))) ("C:\Program Files\MiKTeX 2.9\tex/latex/tcolorbox\tcbposter.code.tex"
+Library (tcolorbox): 'tcbposter.code.tex' version '4.20'
+)) ("C:\Program Files\MiKTeX 2.9\tex/latex/enumitem\enumitem.sty"
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip59
+\enit@outerparindent=\dimen289
+\enit@toks=\toks42
+\enit@inbox=\box79
+\enit@count@id=\count311
+\enitdp@description=\count312
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/caption\caption.sty"
+Package: caption 2018/10/06 v3.3-154 Customizing captions (AR)
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/caption\caption3.sty"
+Package: caption3 2018/09/12 v1.8c caption3 kernel (AR)
+Package caption3 Info: TeX engine: e-TeX on input line 64.
+\captionmargin=\dimen290
+\captionmargin@=\dimen291
+\captionwidth=\dimen292
+\caption@tempdima=\dimen293
+\caption@indent=\dimen294
+\caption@parindent=\dimen295
+\caption@hangindent=\dimen296
+)
+\c@caption@flags=\count313
+\c@ContinuedFloat=\count314
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/caption\ltcaption.sty"
+Package: ltcaption 2018/08/26 v1.4-95 longtable captions (AR)
+))
+("C:\Program Files\MiKTeX 2.9\tex/latex/placeins\placeins.sty"
+Package: placeins 2005/04/18  v 2.2
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/hyperref\hyperref.sty"
+Package: hyperref 2019/06/12 v6.88h Hypertext links for LaTeX
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\hobsub-hyperref.sty"
+Package: hobsub-hyperref 2016/05/16 v1.14 Bundle oberdiek, subset hyperref (HO)
+
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\hobsub-generic.sty"
+Package: hobsub-generic 2016/05/16 v1.14 Bundle oberdiek, subset generic (HO)
+Package: hobsub 2016/05/16 v1.14 Construct package bundles (HO)
+Package hobsub Info: Skipping package `infwarerr' (already loaded).
+Package hobsub Info: Skipping package `ltxcmds' (already loaded).
+Package hobsub Info: Skipping package `ifluatex' (already loaded).
+Package hobsub Info: Skipping package `ifvtex' (already loaded).
+Package: intcalc 2016/05/16 v1.2 Expandable calculations with integers (HO)
+Package hobsub Info: Skipping package `ifpdf' (already loaded).
+Package: etexcmds 2016/05/16 v1.6 Avoid name clashes with e-TeX commands (HO)
+Package: kvsetkeys 2016/05/16 v1.17 Key value parser (HO)
+Package: kvdefinekeys 2016/05/16 v1.4 Define keys (HO)
+Package hobsub Info: Skipping package `pdftexcmds' (already loaded).
+Package hobsub Info: Skipping package `pdfescape' (already loaded).
+Package: bigintcalc 2016/05/16 v1.4 Expandable calculations on big integers (HO
+)
+Package: bitset 2016/05/16 v1.2 Handle bit-vector datatype (HO)
+Package: uniquecounter 2016/05/16 v1.3 Provide unlimited unique counter (HO)
+)
+Package hobsub Info: Skipping package `hobsub' (already loaded).
+Package: letltxmacro 2016/05/16 v1.5 Let assignment for LaTeX macros (HO)
+Package: hopatch 2016/05/16 v1.3 Wrapper for package hooks (HO)
+Package: xcolor-patch 2016/05/16 xcolor patch
+Package: atveryend 2016/05/16 v1.9 Hooks at the very end of document (HO)
+Package: atbegshi 2016/06/09 v1.18 At begin shipout hook (HO)
+Package: refcount 2016/05/16 v3.5 Data extraction from label references (HO)
+Package: hycolor 2016/05/16 v1.8 Color options for hyperref/bookmark (HO)
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\auxhook.sty"
+Package: auxhook 2016/05/16 v1.4 Hooks for auxiliary files (HO)
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\kvoptions.sty"
+Package: kvoptions 2016/05/16 v3.12 Key value format for package options (HO)
+)
+\@linkdim=\dimen297
+\Hy@linkcounter=\count315
+\Hy@pagecounter=\count316
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/hyperref\pd1enc.def"
+File: pd1enc.def 2019/06/12 v6.88h Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+\Hy@SavedSpaceFactor=\count317
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/00miktex\hyperref.cfg"
+File: hyperref.cfg 2002/06/06 v1.2 hyperref configuration of TeXLive
+)
+Package hyperref Info: Hyper figures OFF on input line 4550.
+Package hyperref Info: Link nesting OFF on input line 4555.
+Package hyperref Info: Hyper index ON on input line 4558.
+Package hyperref Info: Plain pages OFF on input line 4565.
+Package hyperref Info: Backreferencing OFF on input line 4570.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4803.
+\c@Hy@tempcnt=\count318
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/url\url.sty"
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 5156.
+\XeTeXLinkMargin=\dimen298
+\Fld@menulength=\count319
+\Field@Width=\dimen299
+\Fld@charsize=\dimen300
+Package hyperref Info: Hyper figures OFF on input line 6411.
+Package hyperref Info: Link nesting OFF on input line 6416.
+Package hyperref Info: Hyper index ON on input line 6419.
+Package hyperref Info: backreferencing OFF on input line 6426.
+Package hyperref Info: Link coloring OFF on input line 6431.
+Package hyperref Info: Link coloring with OCG OFF on input line 6436.
+Package hyperref Info: PDF/A mode OFF on input line 6441.
+LaTeX Info: Redefining \ref on input line 6481.
+LaTeX Info: Redefining \pageref on input line 6485.
+\Hy@abspage=\count320
+\c@Item=\count321
+\c@Hfootnote=\count322
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/hyperref\hpdftex.def"
+File: hpdftex.def 2019/06/12 v6.88h Hyperref driver for pdfTeX
+\Fld@listcount=\count323
+\c@bookmark@seq@number=\count324
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\rerunfilecheck.sty"
+Package: rerunfilecheck 2016/05/16 v1.8 Rerun checks for auxiliary files (HO)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+82.
+)
+\Hy@SectionHShift=\skip60
+)
+(main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 77.
+LaTeX Font Info:    ... okay on input line 77.
+LaTeX Font Info:    Try loading font information for T1+lmr on input line 77.
+ ("C:\Program Files\MiKTeX 2.9\tex/latex/lm\t1lmr.fd"
+File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Info: Redefining \microtypecontext on input line 77.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `basictext'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\mt-cmr.cfg"
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(71.13188pt, 455.24411pt, 71.13188pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=-1.1381pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-38.1381pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=50.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+("C:\Program Files\MiKTeX 2.9\tex/context/base/mkii\supp-pdf.mkii"
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count325
+\scratchdimen=\dimen301
+\scratchbox=\box80
+\nofMPsegments=\count326
+\nofMParguments=\count327
+\everyMPshowfont=\toks43
+\MPscratchCnt=\count328
+\MPscratchDim=\dimen302
+\MPnumerator=\count329
+\makeMPintoPDFobject=\count330
+\everyMPtoPDFconversion=\toks44
+) ("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\epstopdf-base.sty"
+Package: epstopdf-base 2016/05/15 v2.6 Base part for package epstopdf
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/oberdiek\grfext.sty"
+Package: grfext 2016/05/16 v1.2 Manage graphics extensions (HO)
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+38.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 456.
+)
+ABD: EveryShipout initializing macros
+\c@lstlisting=\count331
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\AtBeginShipoutBox=\box81
+Package hyperref Info: Link coloring OFF on input line 77.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/hyperref\nameref.sty"
+Package: nameref 2016/05/21 v2.44 Cross-referencing by name of section
+
+("C:\Program Files\MiKTeX 2.9\tex/generic/oberdiek\gettitlestring.sty"
+Package: gettitlestring 2016/05/16 v1.5 Cleanup title references (HO)
+)
+\c@section@level=\count332
+)
+LaTeX Info: Redefining \ref on input line 77.
+LaTeX Info: Redefining \pageref on input line 77.
+LaTeX Info: Redefining \nameref on input line 77.
+
+(main.out) (main.out)
+\@outlinefile=\write6
+\openout6 = `main.out'.
+
+LaTeX Font Info:    Try loading font information for T1+lmss on input line 79.
+ ("C:\Program Files\MiKTeX 2.9\tex/latex/lm\t1lmss.fd"
+File: t1lmss.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmss' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Try loading font information for OT1+lmr on input line 79.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\ot1lmr.fd"
+File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Font Info:    Try loading font information for OML+lmm on input line 79.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\omllmm.fd"
+File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Font Info:    Try loading font information for OMS+lmsy on input line 79.
+
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\omslmsy.fd"
+File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Font Info:    Try loading font information for OMX+lmex on input line 79.
+
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\omxlmex.fd"
+File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 79.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 79.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 79.
+LaTeX Font Info:    Try loading font information for U+msa on input line 79.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsfonts\umsa.fd"
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\mt-msa.cfg"
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Try loading font information for U+msb on input line 79.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/amsfonts\umsb.fd"
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+("C:\Program Files\MiKTeX 2.9\tex/latex/microtype\mt-msb.cfg"
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Try loading font information for T1+lmtt on input line 81.
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\t1lmtt.fd"
+File: t1lmtt.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ (main.toc [1
+
+{C:/Users/pashwin/AppData/Local/MiKTeX/2.9/pdftex/config/pdftex.map}])
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+ [2]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 95.
+ [3]
+LaTeX Font Info:    Try loading font information for OMS+lmr on input line 105.
+
+
+("C:\Program Files\MiKTeX 2.9\tex/latex/lm\omslmr.fd"
+File: omslmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+LaTeX Font Info:    Font shape `OMS/lmr/m/n' in size <10.95> not available
+(Font)              Font shape `OMS/lmsy/m/n' tried instead on input line 105.
+<figures/ui-overview.png, id=204, 2810.5pt x 1726.45pt>
+File: figures/ui-overview.png Graphic file (type png)
+<use figures/ui-overview.png>
+Package pdftex.def Info: figures/ui-overview.png  used on input line 124.
+(pdftex.def)             Requested size: 455.24411pt x 279.63596pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 125.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 125.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 125.
+ [4] [5 <./figures/ui-overview.png (PNG copy)>]
+<figures/ui-export.png, id=236, 614.295pt x 515.9275pt>
+File: figures/ui-export.png Graphic file (type png)
+<use figures/ui-export.png>
+Package pdftex.def Info: figures/ui-export.png  used on input line 160.
+(pdftex.def)             Requested size: 163.88815pt x 137.6412pt.
+<figures/ui-stripvars.png, id=237, 873.2625pt x 652.4375pt>
+File: figures/ui-stripvars.png Graphic file (type png)
+<use figures/ui-stripvars.png>
+Package pdftex.def Info: figures/ui-stripvars.png  used on input line 163.
+(pdftex.def)             Requested size: 264.0424pt x 197.26588pt.
+ [6]
+Overfull \hbox (4.19995pt too wide) in paragraph at lines 180--194
+ [][] 
+ []
+
+[7 <./figures/ui-export.png (PNG copy)> <./figures/ui-stripvars.png (PNG copy)>
+]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 209.
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\T1/lmtt/m/n/10 markov z 2  {0} {kon}  {koff}
+ []
+
+
+Overfull \hbox (12.15457pt too wide) in paragraph at lines 270--270
+[]|\T1/lmtt/m/n/10 special bob=conv(periodic,50,10,w,u0)| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\T1/lmtt/m/n/10 @ total, t0, trans, dt, meth,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\T1/lmtt/m/n/10 @ xp, yp, zp, axes=3, xlo, xhi,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\T1/lmtt/m/n/10 @ ds, dsmin, dsmax, nmax, ntst,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 270--270
+[]|\T1/lmr/m/n/10 (+20) Functions: \T1/lmtt/m/n/10 sin cos tan exp ln log sqrt 
+abs heav sign max min mod atan2 sinh cosh tanh\T1/lmr/m/n/10 (+20) ,
+ []
+
+
+LaTeX Warning: Float too large for page by 59.24306pt on input line 273.
+
+[8] [9]
+<figures/ml-phaseplane.pdf, id=312, 527.08919pt x 348.34138pt>
+File: figures/ml-phaseplane.pdf Graphic file (type pdf)
+<use figures/ml-phaseplane.pdf>
+Package pdftex.def Info: figures/ml-phaseplane.pdf  used on input line 305.
+(pdftex.def)             Requested size: 282.24911pt x 186.53885pt.
+ [10 <./figures/ml-phaseplane.pdf>]
+<figures/toggle-grid.pdf, id=352, 504.92638pt x 345.20969pt>
+File: figures/toggle-grid.pdf Graphic file (type pdf)
+<use figures/toggle-grid.pdf>
+Package pdftex.def Info: figures/toggle-grid.pdf  used on input line 330.
+(pdftex.def)             Requested size: 218.51521pt x 149.39594pt.
+<figures/fhn-flow.pdf, id=353, 504.92638pt x 345.20969pt>
+File: figures/fhn-flow.pdf Graphic file (type pdf)
+<use figures/fhn-flow.pdf>
+Package pdftex.def Info: figures/fhn-flow.pdf  used on input line 333.
+(pdftex.def)             Requested size: 218.51521pt x 149.39594pt.
+ [11 <./figures/toggle-grid.pdf> <./figures/fhn-flow.pdf>]
+<figures/ui-grid.png, id=565, 610.28pt x 562.1pt>
+File: figures/ui-grid.png Graphic file (type png)
+<use figures/ui-grid.png>
+Package pdftex.def Info: figures/ui-grid.png  used on input line 347.
+(pdftex.def)             Requested size: 218.51521pt x 201.26657pt.
+<figures/ml-bifurcation.pdf, id=566, 527.08919pt x 488.78609pt>
+File: figures/ml-bifurcation.pdf Graphic file (type pdf)
+<use figures/ml-bifurcation.pdf>
+Package pdftex.def Info: figures/ml-bifurcation.pdf  used on input line 357.
+(pdftex.def)             Requested size: 273.14923pt x 253.30505pt.
+ [12 <./figures/ui-grid.png (PNG copy)>] [13 <./figures/ml-bifurcation.pdf>]
+<figures/ml-bif-orbits.pdf, id=624, 504.92638pt x 488.78609pt>
+File: figures/ml-bif-orbits.pdf Graphic file (type pdf)
+<use figures/ml-bif-orbits.pdf>
+Package pdftex.def Info: figures/ml-bif-orbits.pdf  used on input line 381.
+(pdftex.def)             Requested size: 227.62206pt x 220.34698pt.
+<figures/ui-special-or.png, id=625, 610.28pt x 837.1275pt>
+File: figures/ui-special-or.png Graphic file (type png)
+<use figures/ui-special-or.png>
+Package pdftex.def Info: figures/ui-special-or.png  used on input line 384.
+(pdftex.def)             Requested size: 150.7793pt x 206.82884pt.
+<figures/ml-bif-l2.pdf, id=626, 580.08719pt x 487.8225pt>
+File: figures/ml-bif-l2.pdf Graphic file (type pdf)
+<use figures/ml-bif-l2.pdf>
+Package pdftex.def Info: figures/ml-bif-l2.pdf  used on input line 393.
+(pdftex.def)             Requested size: 218.51521pt x 183.75922pt.
+<figures/ui-select.png, id=627, 2053.6725pt x 1405.25pt>
+File: figures/ui-select.png Graphic file (type png)
+<use figures/ui-select.png>
+Package pdftex.def Info: figures/ui-select.png  used on input line 396.
+(pdftex.def)             Requested size: 227.62206pt x 155.73586pt.
+<figures/ml-bif-period.pdf, id=628, 504.92638pt x 488.78609pt>
+File: figures/ml-bif-period.pdf Graphic file (type pdf)
+<use figures/ml-bif-period.pdf>
+Package pdftex.def Info: figures/ml-bif-period.pdf  used on input line 404.
+(pdftex.def)             Requested size: 218.51521pt x 211.53131pt.
+ [14 <./figures/ml-bif-orbits.pdf> <./figures/ui-special-or.png (PNG copy)>]
+<figures/ui-special.png, id=667, 610.28pt x 321.2pt>
+File: figures/ui-special.png Graphic file (type png)
+<use figures/ui-special.png>
+Package pdftex.def Info: figures/ui-special.png  used on input line 413.
+(pdftex.def)             Requested size: 182.09486pt x 95.84122pt.
+LaTeX Font Info:    Try loading font information for OT1+lmss on input line 423
+.
+ ("C:\Program Files\MiKTeX 2.9\tex/latex/lm\ot1lmss.fd"
+File: ot1lmss.fd 2009/10/30 v1.6 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+[15 <./figures/ml-bif-l2.pdf> <./figures/ui-select.png (PNG copy)> <./figures/m
+l-bif-period.pdf>]
+<figures/ml-twopar.pdf, id=721, 527.08919pt x 488.78609pt>
+File: figures/ml-twopar.pdf Graphic file (type pdf)
+<use figures/ml-twopar.pdf>
+Package pdftex.def Info: figures/ml-twopar.pdf  used on input line 436.
+(pdftex.def)             Requested size: 254.93558pt x 236.4121pt.
+<figures/ui-twopar.png, id=722, 582.175pt x 1124.2pt>
+File: figures/ui-twopar.png Graphic file (type png)
+<use figures/ui-twopar.png>
+Package pdftex.def Info: figures/ui-twopar.png  used on input line 439.
+(pdftex.def)             Requested size: 186.65175pt x 360.42035pt.
+ [16 <./figures/ui-special.png (PNG copy)>] [17 <./figures/ml-twopar.pdf> <./fi
+gures/ui-twopar.png (PNG copy)>]
+<figures/ml-cper.pdf, id=771, 504.92638pt x 488.78609pt>
+File: figures/ml-cper.pdf Graphic file (type pdf)
+<use figures/ml-cper.pdf>
+Package pdftex.def Info: figures/ml-cper.pdf  used on input line 462.
+(pdftex.def)             Requested size: 227.62206pt x 220.34698pt.
+<figures/ml-slices.pdf, id=772, 504.92638pt x 488.78609pt>
+File: figures/ml-slices.pdf Graphic file (type pdf)
+<use figures/ml-slices.pdf>
+Package pdftex.def Info: figures/ml-slices.pdf  used on input line 471.
+(pdftex.def)             Requested size: 236.72888pt x 229.16266pt.
+ [18 <./figures/ml-cper.pdf> <./figures/ml-slices.pdf>]
+<figures/snics-stack.pdf, id=851, 580.08719pt x 487.8225pt>
+File: figures/snics-stack.pdf Graphic file (type pdf)
+<use figures/snics-stack.pdf>
+Package pdftex.def Info: figures/snics-stack.pdf  used on input line 486.
+(pdftex.def)             Requested size: 273.14923pt x 229.70833pt.
+ [19]
+<figures/rossler-3d.pdf, id=863, 527.08919pt x 345.20969pt>
+File: figures/rossler-3d.pdf Graphic file (type pdf)
+<use figures/rossler-3d.pdf>
+Package pdftex.def Info: figures/rossler-3d.pdf  used on input line 511.
+(pdftex.def)             Requested size: 213.96529pt x 140.13573pt.
+<figures/rossler-sweep.pdf, id=864, 527.08919pt x 488.78609pt>
+File: figures/rossler-sweep.pdf Graphic file (type pdf)
+<use figures/rossler-sweep.pdf>
+Package pdftex.def Info: figures/rossler-sweep.pdf  used on input line 514.
+(pdftex.def)             Requested size: 227.62206pt x 211.08382pt.
+ [20 <./figures/snics-stack.pdf> <./figures/rossler-3d.pdf> <./figures/rossler-
+sweep.pdf>]
+<figures/logistic-cobweb.pdf, id=1055, 527.08919pt x 376.52669pt>
+File: figures/logistic-cobweb.pdf Graphic file (type pdf)
+<use figures/logistic-cobweb.pdf>
+Package pdftex.def Info: figures/logistic-cobweb.pdf  used on input line 536.
+(pdftex.def)             Requested size: 213.96529pt x 152.84868pt.
+<figures/logistic-orbit.pdf, id=1056, 527.08919pt x 488.78609pt>
+File: figures/logistic-orbit.pdf Graphic file (type pdf)
+<use figures/logistic-orbit.pdf>
+Package pdftex.def Info: figures/logistic-orbit.pdf  used on input line 539.
+(pdftex.def)             Requested size: 227.62206pt x 211.08382pt.
+<figures/logistic-cascade.png, id=1058, 2417.03pt x 2162.0775pt>
+File: figures/logistic-cascade.png Graphic file (type png)
+<use figures/logistic-cascade.png>
+Package pdftex.def Info: figures/logistic-cascade.png  used on input line 550.
+(pdftex.def)             Requested size: 227.62206pt x 203.585pt.
+<figures/henon-pd.pdf, id=1059, 504.92638pt x 488.78609pt>
+File: figures/henon-pd.pdf Graphic file (type pdf)
+<use figures/henon-pd.pdf>
+Package pdftex.def Info: figures/henon-pd.pdf  used on input line 553.
+(pdftex.def)             Requested size: 213.96529pt x 207.12347pt.
+ [21 <./figures/logistic-cobweb.pdf> <./figures/logistic-orbit.pdf>]
+<figures/nfhn-timecourse.pdf, id=1420, 527.08919pt x 488.78609pt>
+File: figures/nfhn-timecourse.pdf Graphic file (type pdf)
+<use figures/nfhn-timecourse.pdf>
+Package pdftex.def Info: figures/nfhn-timecourse.pdf  used on input line 579.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+<figures/tfhn-timecourse.pdf, id=1421, 527.08919pt x 488.78609pt>
+File: figures/tfhn-timecourse.pdf Graphic file (type pdf)
+<use figures/tfhn-timecourse.pdf>
+Package pdftex.def Info: figures/tfhn-timecourse.pdf  used on input line 582.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+ [22 <./figures/logistic-cascade.png> <./figures/henon-pd.pdf>]
+<figures/chain-timecourse.pdf, id=1450, 527.08919pt x 488.78609pt>
+File: figures/chain-timecourse.pdf Graphic file (type pdf)
+<use figures/chain-timecourse.pdf>
+Package pdftex.def Info: figures/chain-timecourse.pdf  used on input line 611.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+<figures/dlogv-timecourse.pdf, id=1451, 527.08919pt x 488.78609pt>
+File: figures/dlogv-timecourse.pdf Graphic file (type pdf)
+<use figures/dlogv-timecourse.pdf>
+Package pdftex.def Info: figures/dlogv-timecourse.pdf  used on input line 614.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+ [23 <./figures/nfhn-timecourse.pdf> <./figures/tfhn-timecourse.pdf>]
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.623 v[j]'=v
+             [j]-v[j]^3/3-w[j]+i1*heav(1.5-[j])+d*(v[j+1]-2*v[j]+v[j-1])
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.625 w[1..20]'=e
+                 ps*(v[j]+a-b*w[j])
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (42.6715pt too wide) in paragraph at lines 633--634
+\T1/lmtt/m/n/10.95 i' \T1/lmr/m/n/10.95 (-20) in the ex-pres-sion, and \T1/lmtt
+/m/n/10.95 shift(u0,k) \T1/lmr/m/n/10.95 (-20) is the vari-able $\OML/lmm/m/it/
+10.95 k$ \T1/lmr/m/n/10.95 (-20) places af-ter \T1/lmtt/m/n/10.95 u0\T1/lmr/m/n
+/10.95 (-20) . So \T1/lmtt/m/n/10.95 s=sum(0,49)of(shift(u0,i'))
+ []
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.639 u[0..49]'=-
+                 u[j]+g*tanh(bob([j]))
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[24 <./figures/chain-timecourse.pdf> <./figures/dlogv-timecourse.pdf>]
+<figures/chain-spacetime.pdf, id=1565, 504.92638pt x 433.62pt>
+File: figures/chain-spacetime.pdf Graphic file (type pdf)
+<use figures/chain-spacetime.pdf>
+Package pdftex.def Info: figures/chain-spacetime.pdf  used on input line 647.
+(pdftex.def)             Requested size: 236.72888pt x 203.29857pt.
+ [25 <./figures/chain-spacetime.pdf>]
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.663 x'=r
+          *x*(1-int{t*exp(-t/tau)/tau^2#x})
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/hutch-pp.pdf, id=1588, 527.08919pt x 348.34138pt>
+File: figures/hutch-pp.pdf Graphic file (type pdf)
+<use figures/hutch-pp.pdf>
+Package pdftex.def Info: figures/hutch-pp.pdf  used on input line 683.
+(pdftex.def)             Requested size: 218.51521pt x 144.41014pt.
+<figures/hutch-bif.pdf, id=1589, 527.08919pt x 488.78609pt>
+File: figures/hutch-bif.pdf Graphic file (type pdf)
+<use figures/hutch-bif.pdf>
+Package pdftex.def Info: figures/hutch-bif.pdf  used on input line 686.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.694 x'=r
+          *x*(1-delay(x,tau))
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/ui-history.png, id=1593, 682.55pt x 843.15pt>
+File: figures/ui-history.png Graphic file (type png)
+<use figures/ui-history.png>
+Package pdftex.def Info: figures/ui-history.png  used on input line 704.
+(pdftex.def)             Requested size: 163.88815pt x 202.45018pt.
+[26] [27 <./figures/hutch-pp.pdf> <./figures/hutch-bif.pdf> <./figures/ui-histo
+ry.png (PNG copy)>]
+<figures/mg-pp.pdf, id=1783, 527.08919pt x 348.34138pt>
+File: figures/mg-pp.pdf Graphic file (type pdf)
+<use figures/mg-pp.pdf>
+Package pdftex.def Info: figures/mg-pp.pdf  used on input line 728.
+(pdftex.def)             Requested size: 227.62206pt x 150.43233pt.
+<figures/ball-pp.pdf, id=1784, 527.08919pt x 345.20969pt>
+File: figures/ball-pp.pdf Graphic file (type pdf)
+<use figures/ball-pp.pdf>
+Package pdftex.def Info: figures/ball-pp.pdf  used on input line 741.
+(pdftex.def)             Requested size: 218.51521pt x 143.11185pt.
+<figures/ball-tc.pdf, id=1785, 527.08919pt x 488.78609pt>
+File: figures/ball-tc.pdf Graphic file (type pdf)
+<use figures/ball-tc.pdf>
+Package pdftex.def Info: figures/ball-tc.pdf  used on input line 744.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+ [28 <./figures/mg-pp.pdf>]
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.762 x'=v
+          
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.763 v'=-
+          g
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.769 v'=(-
+           v+i-w)/tau
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.770 w'=-
+          w/tauw
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/lif-tc.pdf, id=1816, 527.08919pt x 488.78609pt>
+File: figures/lif-tc.pdf Graphic file (type pdf)
+<use figures/lif-tc.pdf>
+Package pdftex.def Info: figures/lif-tc.pdf  used on input line 780.
+(pdftex.def)             Requested size: 218.51521pt x 202.6336pt.
+[29 <./figures/ball-pp.pdf> <./figures/ball-tc.pdf>]
+<figures/bratu-bif.pdf, id=1876, 504.92638pt x 488.78609pt>
+File: figures/bratu-bif.pdf Graphic file (type pdf)
+<use figures/bratu-bif.pdf>
+Package pdftex.def Info: figures/bratu-bif.pdf  used on input line 792.
+(pdftex.def)             Requested size: 218.51521pt x 211.53131pt.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.803 u'=u
+          p
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.804 up'=-
+           lam*exp(u)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.806 b u'
+          
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[30 <./figures/lif-tc.pdf> <./figures/bratu-bif.pdf>]
+<figures/ui-script.png, id=1922, 2288.55pt x 1585.925pt>
+File: figures/ui-script.png Graphic file (type png)
+<use figures/ui-script.png>
+Package pdftex.def Info: figures/ui-script.png  used on input line 819.
+(pdftex.def)             Requested size: 355.08984pt x 246.05783pt.
+ [31 <./figures/ui-script.png (PNG copy)>]
+
+pdfTeX warning: pdflatex.exe (file ./figures/script-ml-pp.pdf): PDF inclusion: 
+found PDF version <1.7>, but at most version <1.5> allowed
+<figures/script-ml-pp.pdf, id=1938, 677.53125pt x 451.6875pt>
+File: figures/script-ml-pp.pdf Graphic file (type pdf)
+<use figures/script-ml-pp.pdf>
+Package pdftex.def Info: figures/script-ml-pp.pdf  used on input line 862.
+(pdftex.def)             Requested size: 218.51521pt x 145.67326pt.
+
+
+pdfTeX warning: pdflatex.exe (file ./figures/script-ml-l2.pdf): PDF inclusion: 
+found PDF version <1.7>, but at most version <1.5> allowed
+<figures/script-ml-l2.pdf, id=1939, 677.53125pt x 451.6875pt>
+File: figures/script-ml-l2.pdf Graphic file (type pdf)
+<use figures/script-ml-l2.pdf>
+Package pdftex.def Info: figures/script-ml-l2.pdf  used on input line 863.
+(pdftex.def)             Requested size: 218.51521pt x 145.67326pt.
+
+Underfull \hbox (badness 7047) in paragraph at lines 913--914
+[]|\T1/lmr/m/n/10 (+20) maps: con-tinue period-3 or-bits (also \T1/lmtt/m/n/10 
+bifpar ...
+ []
+
+[32]
+Underfull \hbox (badness 10000) in paragraph at lines 929--929
+[]|\T1/lmtt/m/n/10 history save [file]\T1/lmr/m/n/10 (+20) , \T1/lmtt/m/n/10 hi
+story
+ []
+
+[33] [34]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 958.
+ [35 <./figures/script-ml-pp.pdf> <./figures/script-ml-l2.pdf
+
+pdfTeX warning: pdflatex.exe (file ./figures/script-ml-l2.pdf): PDF inclusion: 
+multiple pdfs with page group included in a single page
+>]
+<figures/torus-locked.pdf, id=2049, 580.08719pt x 375.32219pt>
+File: figures/torus-locked.pdf Graphic file (type pdf)
+<use figures/torus-locked.pdf>
+Package pdftex.def Info: figures/torus-locked.pdf  used on input line 980.
+(pdftex.def)             Requested size: 218.51521pt x 141.38116pt.
+<figures/torus-unlocked.pdf, id=2050, 580.08719pt x 375.32219pt>
+File: figures/torus-unlocked.pdf Graphic file (type pdf)
+<use figures/torus-unlocked.pdf>
+Package pdftex.def Info: figures/torus-unlocked.pdf  used on input line 983.
+(pdftex.def)             Requested size: 218.51521pt x 141.38116pt.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.992 x'=1+b
+            *p(x)*cos(y)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.993 y'=o
+          m
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[36 <./figures/torus-locked.pdf> <./figures/torus-unlocked.pdf>]
+<figures/tongues.pdf, id=2109, 580.08719pt x 518.89856pt>
+File: figures/tongues.pdf Graphic file (type pdf)
+<use figures/tongues.pdf>
+Package pdftex.def Info: figures/tongues.pdf  used on input line 1010.
+(pdftex.def)             Requested size: 273.14923pt x 244.34157pt.
+<figures/nagumo-front.pdf, id=2110, 580.08719pt x 376.52669pt>
+File: figures/nagumo-front.pdf Graphic file (type pdf)
+<use figures/nagumo-front.pdf>
+Package pdftex.def Info: figures/nagumo-front.pdf  used on input line 1023.
+(pdftex.def)             Requested size: 218.51521pt x 141.83488pt.
+<figures/nagumo-curve.pdf, id=2111, 580.08719pt x 519.86218pt>
+File: figures/nagumo-curve.pdf Graphic file (type pdf)
+<use figures/nagumo-curve.pdf>
+Package pdftex.def Info: figures/nagumo-curve.pdf  used on input line 1026.
+(pdftex.def)             Requested size: 218.51521pt x 195.82834pt.
+ [37 <./figures/tongues.pdf>] [38 <./figures/nagumo-front.pdf> <./figures/nagum
+o-curve.pdf>]
+<figures/ml-homoclinic.pdf, id=2235, 580.08719pt x 376.52669pt>
+File: figures/ml-homoclinic.pdf Graphic file (type pdf)
+<use figures/ml-homoclinic.pdf>
+Package pdftex.def Info: figures/ml-homoclinic.pdf  used on input line 1051.
+(pdftex.def)             Requested size: 218.51521pt x 141.83488pt.
+<figures/ml-hom-curve.pdf, id=2236, 580.08719pt x 519.86218pt>
+File: figures/ml-hom-curve.pdf Graphic file (type pdf)
+<use figures/ml-hom-curve.pdf>
+Package pdftex.def Info: figures/ml-hom-curve.pdf  used on input line 1054.
+(pdftex.def)             Requested size: 218.51521pt x 195.82834pt.
+
+[39 <./figures/ml-homoclinic.pdf> <./figures/ml-hom-curve.pdf>]
+<figures/ui-connect.png, id=2283, 1505.625pt x 903.375pt>
+File: figures/ui-connect.png Graphic file (type png)
+<use figures/ui-connect.png>
+Package pdftex.def Info: figures/ui-connect.png  used on input line 1076.
+(pdftex.def)             Requested size: 455.24411pt x 273.15117pt.
+ [40]
+<figures/ui-phase.png, id=2294, 2810.5pt x 1706.375pt>
+File: figures/ui-phase.png Graphic file (type png)
+<use figures/ui-phase.png>
+Package pdftex.def Info: figures/ui-phase.png  used on input line 1097.
+(pdftex.def)             Requested size: 455.24411pt x 276.38437pt.
+ [41 <./figures/ui-connect.png (PNG copy)>]
+<figures/ml-adjoint.pdf, id=2309, 504.92638pt x 413.62529pt>
+File: figures/ml-adjoint.pdf Graphic file (type pdf)
+<use figures/ml-adjoint.pdf>
+Package pdftex.def Info: figures/ml-adjoint.pdf  used on input line 1113.
+(pdftex.def)             Requested size: 282.24911pt x 231.21834pt.
+ [42 <./figures/ui-phase.png (PNG copy)>]
+[43 <./figures/ml-adjoint.pdf>] [44]
+<figures/ml-iso-Z.pdf, id=2379, 504.92638pt x 454.57831pt>
+File: figures/ml-iso-Z.pdf Graphic file (type pdf)
+<use figures/ml-iso-Z.pdf>
+Package pdftex.def Info: figures/ml-iso-Z.pdf  used on input line 1190.
+(pdftex.def)             Requested size: 218.51521pt x 196.72726pt.
+<figures/ml-iso-I.pdf, id=2380, 504.92638pt x 454.57831pt>
+File: figures/ml-iso-I.pdf Graphic file (type pdf)
+<use figures/ml-iso-I.pdf>
+Package pdftex.def Info: figures/ml-iso-I.pdf  used on input line 1193.
+(pdftex.def)             Requested size: 218.51521pt x 196.72726pt.
+<figures/ml-iso-rho.pdf, id=2381, 504.92638pt x 454.57831pt>
+File: figures/ml-iso-rho.pdf Graphic file (type pdf)
+<use figures/ml-iso-rho.pdf>
+Package pdftex.def Info: figures/ml-iso-rho.pdf  used on input line 1196.
+(pdftex.def)             Requested size: 218.51521pt x 196.72726pt.
+<figures/ml-iso-B.pdf, id=2382, 504.92638pt x 454.57831pt>
+File: figures/ml-iso-B.pdf Graphic file (type pdf)
+<use figures/ml-iso-B.pdf>
+Package pdftex.def Info: figures/ml-iso-B.pdf  used on input line 1199.
+(pdftex.def)             Requested size: 218.51521pt x 196.72726pt.
+ [45] [46 <./figures/ml-iso-Z.pdf> <./figures/ml-iso-I.pdf> <./figures/ml-iso-r
+ho.pdf> <./figures/ml-iso-B.pdf>]
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1242 #@coupling v: v'-
+                        v
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1243 #@coupling ca: dcs*(ca'-
+                               ca)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[47]
+<figures/ml-h-single.pdf, id=2503, 504.92638pt x 413.62529pt>
+File: figures/ml-h-single.pdf Graphic file (type pdf)
+<use figures/ml-h-single.pdf>
+Package pdftex.def Info: figures/ml-h-single.pdf  used on input line 1260.
+(pdftex.def)             Requested size: 218.51521pt x 179.00407pt.
+<figures/ml-h-family.pdf, id=2504, 504.92638pt x 413.62529pt>
+File: figures/ml-h-family.pdf Graphic file (type pdf)
+<use figures/ml-h-family.pdf>
+Package pdftex.def Info: figures/ml-h-family.pdf  used on input line 1261.
+(pdftex.def)             Requested size: 218.51521pt x 179.00407pt.
+ [48 <./figures/ml-h-single.pdf> <./figures/ml-h-family.pdf>] [49] [50]
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1343 x'=x
+           *(1-x^2-y^2)-q*(x^2+y^2)*y
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1344 y'=y
+           *(1-x^2-y^2)+q*(x^2+y^2)*x
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1347 #@coupling x: (x'-
+                         x)-d*(y'-y)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1347 #@coupling x: (x'-x)-d*(y'-
+                                  y)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1348 #@coupling y: (y'-
+                         y)+d*(x'-x)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1348 #@coupling y: (y'-y)+d*(x'-
+                                  x)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/cgl-g23.pdf, id=2589, 504.92638pt x 427.5975pt>
+File: figures/cgl-g23.pdf Graphic file (type pdf)
+<use figures/cgl-g23.pdf>
+Package pdftex.def Info: figures/cgl-g23.pdf  used on input line 1377.
+(pdftex.def)             Requested size: 218.51521pt x 185.05081pt.
+<figures/cgl-comp.pdf, id=2590, 504.92638pt x 427.5975pt>
+File: figures/cgl-comp.pdf Graphic file (type pdf)
+<use figures/cgl-comp.pdf>
+Package pdftex.def Info: figures/cgl-comp.pdf  used on input line 1378.
+(pdftex.def)             Requested size: 218.51521pt x 185.05081pt.
+[51] [52 <./figures/cgl-g23.pdf> <./figures/cgl-comp.pdf>]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1425.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1427 #@coupling v: g*(v'-
+                           v)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+<figures/hh-h.pdf, id=2674, 504.92638pt x 413.62529pt>
+File: figures/hh-h.pdf Graphic file (type pdf)
+<use figures/hh-h.pdf>
+Package pdftex.def Info: figures/hh-h.pdf  used on input line 1434.
+(pdftex.def)             Requested size: 236.72888pt x 193.92424pt.
+[53] [54 <./figures/hh-h.pdf>] [55]
+<figures/ui-animate.png, id=2749, 2264.46pt x 1596.96625pt>
+File: figures/ui-animate.png Graphic file (type png)
+<use figures/ui-animate.png>
+Package pdftex.def Info: figures/ui-animate.png  used on input line 1493.
+(pdftex.def)             Requested size: 364.19667pt x 256.83568pt.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1503 th'=v
+            
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+\lst@um'@ ->\lst@ifupquote \textquotesingle 
+                                            \else \char 39\relax \fi 
+l.1504 v'=-
+           mu*v-sin(th)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[56 <./figures/ui-animate.png (PNG copy)>] [57]
+<figures/ui-numerics.png, id=2785, 682.55pt x 1485.55pt>
+File: figures/ui-numerics.png Graphic file (type png)
+<use figures/ui-numerics.png>
+Package pdftex.def Info: figures/ui-numerics.png  used on input line 1545.
+(pdftex.def)             Requested size: 136.57462pt x 297.24074pt.
+ [58 <./figures/ui-numerics.png (PNG copy)>] [59] [60] [61] [62] [63] [64]
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 1712.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 1712.
+ (main.aux)
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 1712.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 1712.
+
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 6B0979DBCA67E3A2FCE9C08726A2525B;1590.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 38497 strings out of 492891
+ 752877 string characters out of 3133342
+ 891432 words of memory out of 3000000
+ 40893 multiletter control sequences out of 15000+200000
+ 683302 words of font info for 299 fonts, out of 3000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 63i,15n,101p,2110b,1829s stack positions out of 5000i,500n,10000p,200000b,50000s
+{C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/lm/lm-ec.enc}{C:/Program Files/M
+iKTeX 2.9/fonts/enc/dvips/lm/lm-rm.enc}{C:/Program Files/MiKTeX 2.9/fonts/enc/d
+vips/lm/lm-mathit.enc}{C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/lm/lm-mathsy
+.enc}{C:/Program Files/MiKTeX 2.9/fonts/enc/dvips/lm/lm-mathex.enc}<C:/Program 
+Files/MiKTeX 2.9/fonts/type1/public/lm/lmbx10.pfb><C:/Program Files/MiKTeX 2.9/
+fonts/type1/public/lm/lmbx12.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/publi
+c/lm/lmex10.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmmi10.pfb><
+C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmmi12.pfb><C:/Program Files/
+MiKTeX 2.9/fonts/type1/public/lm/lmmi6.pfb><C:/Program Files/MiKTeX 2.9/fonts/t
+ype1/public/lm/lmmi7.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmm
+i8.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmr10.pfb><C:/Program
+ Files/MiKTeX 2.9/fonts/type1/public/lm/lmr12.pfb><C:/Program Files/MiKTeX 2.9/
+fonts/type1/public/lm/lmr6.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/
+lm/lmr7.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmr8.pfb><C:/Pro
+gram Files/MiKTeX 2.9/fonts/type1/public/lm/lmri10.pfb><C:/Program Files/MiKTeX
+ 2.9/fonts/type1/public/lm/lmss10.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/
+public/lm/lmss17.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmss8.p
+fb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmssbx10.pfb><C:/Program 
+Files/MiKTeX 2.9/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX 2.9/
+fonts/type1/public/lm/lmsy7.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public
+/lm/lmsy8.pfb><C:/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmtk10.pfb><C:
+/Program Files/MiKTeX 2.9/fonts/type1/public/lm/lmtt10.pfb><C:/Program Files/Mi
+KTeX 2.9/fonts/type1/public/lm/lmtt9.pfb><C:/Program Files/MiKTeX 2.9/fonts/typ
+e1/public/lm/lmtti10.pfb>
+Output written on main.pdf (64 pages, 8112784 bytes).
+PDF statistics:
+ 3046 PDF objects out of 3580 (max. 8388607)
+ 542 named destinations out of 1000 (max. 500000)
+ 46731 words of extra memory for PDF output out of 51595 (max. 10000000)
+

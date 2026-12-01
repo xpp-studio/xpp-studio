@@ -1,4 +1,4 @@
-# XPP Studio 1.4
+# XPP Studio 1.5
 
 A browser workbench for differential equations, maps and stochastic models that reads [XPPAUT](https://sites.pitt.edu/~phase/bard/bardware/xpp/xpp.html) `.ode` files. Everything runs in a single web page, with nothing to install, and no data leaves your browser.
 
@@ -8,7 +8,8 @@ A browser workbench for differential equations, maps and stochastic models that 
 
 ## Features
 
-- **Phase planes and plots:** phase planes with nullclines, direction fields, equilibria and separatrices (recomputed as parameters change); trajectories forward, backward or both ways, grids of initial conditions (by default 10 × 10 over the phase-plane window); 3D views; time courses with power spectra and space-time plots; equal-axes option.
+- **Phase planes and plots:** phase planes with nullclines, direction fields, equilibria (any of which can be hidden) and separatrices (recomputed as parameters change); trajectories forward, backward or both ways, grids of initial conditions (by default 10 × 10 over the phase-plane window), and any stored trajectory's starting point copied back to the initial values; 3D views; time courses with power spectra, space-time plots, and an option of one panel for each variable (time courses or spectra, every trajectory in its own colour); equal-axes option.
+- **Poincaré maps:** as in XPPAUT, trajectories can keep only their crossings of a section, their maxima or minima, or the times between crossings (`@ poimap=…` or the Numerics tab). The example *Forced Duffing: Poincaré section* (`examples/duffing-poincare.ode`) shows the stroboscopic section of its strange attractor.
 - **Live parameters:** parameter sliders update trajectories, nullclines and equilibria as you drag.
 - **One-parameter continuation:** equilibria and periodic orbits (multiple shooting with Floquet multipliers), plotted as hi-lo, L2 norm, period or frequency; single curves can be selected and deleted. Detects:
   - folds, Hopf points (sub- or supercritical, from the first Lyapunov coefficient) and branch points;
@@ -19,17 +20,17 @@ A browser workbench for differential equations, maps and stochastic models that 
 - **Model types:**
   - maps, with cobweb and orbit diagrams, continuation of orbits of any period, and period-doubling cascades followed by branch switching;
   - Wiener noise (SDEs) and Markov variables;
-  - stiff solver (Rosenbrock 2(3));
+  - stiff solver (Rosenbrock 2(3)) and a symplectic solver (two-stage Gauss–Legendre) for Hamiltonian systems;
   - periodic variables and tables;
   - arrays and Volterra integral equations;
   - delay equations, with stability from the characteristic roots;
   - global flags (events);
   - boundary value problems by shooting, with continuation round folds.
-- **Scripts:** a small command language in the Script tab replays the steps behind a set of figures and saves them together in one zip, or runs them one step at a time. A recorder writes commands as you work, including mouse clicks, panning and zooming, and scripts can be stored in `.ode` files as `#@do` lines (see `examples/morris-lecar-figures.ode`).
+- **Scripts:** a small command language in the Script tab replays the steps behind a set of figures, or runs them one step at a time; the files it exports are listed when it stops, to save one by one or together in a zip. A recorder writes commands as you work, including mouse clicks, panning and zooming, and scripts, with their comments and the version of XPP Studio that saved them, can be stored in `.ode` files as `#@do` lines (see `examples/morris-lecar-figures.ode`). The equations and the script can each be popped out into a large editing window.
 - **Numerics:** integration settings, and continuation step sizes, point limits and tolerances, all also settable in the `.ode` file.
 - **Status history:** every message of the status line, with its time, can be viewed and downloaded.
 - **Labels:** text notes on any plot, a movable legend and per-curve colours.
-- **Export:** every view as SVG, and trajectories, bifurcation branches and two-parameter curves as CSV or .dat. **Write state** writes the current parameters, initial conditions and settings back into the `.ode` file.
+- **Export:** every view as SVG or PNG, at the size of the plot on screen or a size you choose, and trajectories, bifurcation branches and two-parameter curves as CSV or .dat, with automatic file names or names you give (in the Export menu, or `export png fig.png size=1200x800` in a script). **Write state** writes the current parameters, initial conditions and settings back into the `.ode` file.
 
 ## Using it
 
@@ -54,7 +55,7 @@ The app itself needs no build step: `index.html` is the whole program.
 
 XPP Studio is inspired by, and reads the model files of, XPPAUT by G. Bard Ermentrout (University of Pittsburgh). Its continuation methods follow the ideas of AUTO (E. J. Doedel and colleagues) and MatCont. No XPPAUT or AUTO source code is included.
 
-This version (November 2026) was created by Peter Ashwin and Bard Ermentrout in collaboration with Claude Opus 5.5 (Anthropic).
+This version (1.5, December 2026) was created by Peter Ashwin and Bard Ermentrout in collaboration with Claude Opus 5.5 (Anthropic).
 
 ## Licence
 
