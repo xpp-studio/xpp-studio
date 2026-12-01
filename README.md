@@ -8,7 +8,7 @@ A browser workbench for differential equations, maps and stochastic models that 
 
 ## Features
 
-- **Phase planes and plots:** phase planes with nullclines, direction fields, equilibria (any of which can be hidden) and separatrices (recomputed as parameters change); trajectories forward, backward or both ways, grids of initial conditions (by default 10 × 10 over the phase-plane window), and any stored trajectory's starting point copied back to the initial values; 3D views; time courses with power spectra and space-time plots; equal-axes option.
+- **Phase planes and plots:** phase planes with nullclines, direction fields, equilibria (any of which can be hidden) and separatrices (recomputed as parameters change); trajectories forward, backward or both ways, grids of initial conditions (by default 10 × 10 over the phase-plane window), and any stored trajectory's starting point copied back to the initial values; 3D views; time courses with power spectra, space-time plots, and an option of one panel for each variable; equal-axes option.
 - **Poincaré maps:** as in XPPAUT, trajectories can keep only their crossings of a section, their maxima or minima, or the times between crossings (`@ poimap=…` or the Numerics tab).
 - **Live parameters:** parameter sliders update trajectories, nullclines and equilibria as you drag.
 - **One-parameter continuation:** equilibria and periodic orbits (multiple shooting with Floquet multipliers), plotted as hi-lo, L2 norm, period or frequency; single curves can be selected and deleted. Detects:

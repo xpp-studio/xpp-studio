@@ -213,6 +213,63 @@ test('Put in .ode keeps comments and the version; Load script from .ode brings t
   } finally { P.close(); }
 });
 
+test('sweep L2: over whole periods, it matches the L2 norm of the periodic orbit', async () => {
+  const P = await openPage();
+  try {
+    await P.run('example ml\npar i=150\nnum total=1500 dt=0.05');
+    // the L2 norm over exactly one period, from a point on the cycle, with a fine step (as for continued orbits)
+    const [sw, ref, half] = J(P, `(()=>{const M=S.M,n=M.n,r=integrate(M,S.ic,{...numOpts(false),T:1500});
+      const L=r.t.length,s0=Math.floor(L/2),per=estPeriod(r.t,r.cols,n,s0),y=Float64Array.from(r.cols.slice(0,n).map(c=>c[L-1]));
+      const q=integrate(M,y,{T:per,dt:per/20000,method:'rk4',trans:0,maxPts:30000});let a=0;
+      for(let k=0;k+1<q.t.length;k++){let s=0;for(let i=0;i<n;i++)s+=q.cols[i][k]**2+q.cols[i][k+1]**2;a+=0.5*s*(q.t[k+1]-q.t[k]);}
+      let b=0,sp=0;for(let j=s0;j+1<L;j++){let s=0;for(let i=0;i<n;i++)s+=r.cols[i][j]**2+r.cols[i][j+1]**2;b+=0.5*s*(r.t[j+1]-r.t[j]);sp+=r.t[j+1]-r.t[j];}
+      return[sweepL2(r,n,s0,per,false),Math.sqrt(a/per),Math.sqrt(b/sp)];})()`);
+    const err = Math.abs(sw - ref) / ref, old = Math.abs(half - ref) / ref;
+    assert.ok(err < 1e-6, `sweep L2 ${sw} against ${ref} (relative error ${err})`);
+    assert.ok(err <= old, `no worse than the mean over the second half (${old})`);
+    // a steady state: the norm of the equilibrium
+    await P.run('par i=60');
+    const [s2, e2] = J(P, `(()=>{const M=S.M,n=M.n,r=integrate(M,S.ic,{...numOpts(false),T:1500});const L=r.t.length;let e=0;for(let i=0;i<n;i++)e+=r.cols[i][L-1]**2;return[sweepL2(r,n,Math.floor(L/2),null,false),Math.sqrt(e)];})()`);
+    assert.ok(Math.abs(s2 - e2) / e2 < 1e-6, `${s2} against ${e2}`);
+    // a map on a period-2 orbit: the mean over whole periods
+    await P.run('example logistic\npar r=3.2');
+    const [m2, w2] = J(P, `(()=>{const M=S.M,r=integrate(M,Float64Array.from([0.3]),{...numOpts(false),T:301});const L=r.t.length,a=r.cols[0][L-1],b=r.cols[0][L-2];return[sweepL2(r,1,Math.floor(L/2),null,true),Math.sqrt((a*a+b*b)/2)];})()`);
+    assert.ok(Math.abs(m2 - w2) < 1e-9, `${m2} against ${w2}`);
+    assert.deepEqual(P.errors, []);
+  } finally { P.close(); }
+});
+
+test('time course panels: one for each variable, by chip or script, and recorded', async () => {
+  const P = await openPage();
+  try {
+    await P.run('example ml\nview tc\ntcvars v w ica\npanels on');
+    assert.equal(P.$('#tgPanels').hidden, false);
+    assert.equal(P.$('#tgPanels').getAttribute('aria-pressed'), 'true');
+    P.app('render()');
+    assert.deepEqual(J(P, 'S.tcPanels.map(p=>S.M.names[p.vi])'), ['v', 'w', 'ica']);
+    const [a, b] = J(P, 'S.tcPanels.slice(0,2).map(p=>[p.fr.T,p.fr.H,p.win.ylo,p.win.yhi])');
+    assert.ok(b[0] > a[0] + a[1], 'stacked, one below the other');
+    assert.notDeepEqual([a[2], a[3]], [b[2], b[3]], 'each with its own vertical range');
+    await P.run('export svg panels');
+    assert.match(P.files.pop().data, /<svg/);
+    // one variable, or the spectrum: a single plot
+    await P.run('tcvars v');
+    P.app('render()');
+    assert.equal(P.app('S.tcPanels'), null);
+    await P.run('tcvars v w\nspectrum on');
+    assert.equal(P.$('#tgPanels').hidden, true);
+    await P.run('spectrum off\npanels off');
+    P.app('render()');
+    assert.equal(P.app('S.tcPanels'), null);
+    // recording
+    P.$('#scrText').value = ''; P.$('#scrRec').click(); await new Promise(r => setTimeout(r, 20));
+    P.$('#tgPanels').click();
+    P.$('#scrRec').click(); await new Promise(r => setTimeout(r, 20));
+    assert.match(P.$('#scrText').value, /panels on/);
+    assert.deepEqual(P.errors, []);
+  } finally { P.close(); }
+});
+
 test('pop-out editors move the text into a large window and back; Record keeps its width', async () => {
   const P = await openPage();
   try {

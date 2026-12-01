@@ -553,6 +553,7 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
         <select id="hPart" hidden aria-label="Part of H shown" title="H itself, its even part (H(phi)+H(-phi))/2, its odd part (H(phi)-H(-phi))/2, or all three"><option value="all">H, even, odd</option><option value="H">H</option><option value="even">even part</option><option value="odd">odd part</option><option value="rate" hidden disabled>φ′/ε (as in the paper)</option></select>
         <span id="hEpsBox" hidden style="display:flex;gap:5px;align-items:center;font-size:12px" title="The overall coupling strength eps in eps G(X, X'). At 0 the second-order correction g2 + g3 is shown by itself."><span style="font-size:14px;font-weight:600">ε</span><input id="hEps" class="mini" type="number" step="any" value="0" aria-label="Coupling strength epsilon" style="width:72px"></span>
         <button class="chip" id="tgSpec" aria-pressed="false" hidden title="Show the power spectrum of the selected variables instead of the time series">Spectrum</button>
+        <button class="chip" id="tgPanels" aria-pressed="false" hidden title="One panel for each variable shown, stacked, with a common time axis and each its own vertical scale (choose the variables in the chips under the plot)">Panels</button>
         <button class="chip" id="tgLog" aria-pressed="false" hidden title="Logarithmic vertical axis for the spectrum">Log</button>
         <button class="chip" id="tgST" aria-pressed="false" hidden title="Space-time plot: time against cell index, coloured by value (for models with a row of indexed variables such as v1, v2, …)">Space-time</button>
         <button class="chip" id="tgSmooth" aria-pressed="false" hidden title="Average the spectra of overlapping segments of the run (Welch's method): a smoother curve, with coarser frequency resolution. Useful for noisy and chaotic runs.">Smooth</button>
@@ -4717,7 +4718,7 @@ function ticks(lo,hi,target){
 }
 const tickLabel=(v,dec)=>{const a=Math.abs(v);let s=(a>=1e5||(a<1e-3&&a>0))?v.toExponential(1):v.toFixed(Math.min(dec,6));return s.replace('-','−');};
 function drawAxes(ctx,fr,win,m,xl,yl,compact,opts){
-  const noY=!!(opts&&opts.noY);
+  const noY=!!(opts&&opts.noY),noXL=!!(opts&&opts.noXLabels);
   if(!fr.noBg){ctx.fillStyle=TK.surface;ctx.fillRect(0,0,fr.L+fr.W+40,fr.T+fr.H+60);}
   const tx=ticks(win.xlo,win.xhi,Math.max(3,fr.W/(compact?90:100))),ty=ticks(win.ylo,win.yhi,Math.max(2,fr.H/(compact?40:70)));
   ctx.lineWidth=1;ctx.strokeStyle=TK.grid;ctx.beginPath();
@@ -4728,7 +4729,7 @@ function drawAxes(ctx,fr,win,m,xl,yl,compact,opts){
   ctx.strokeStyle=TK.line;ctx.strokeRect(fr.L+.5,fr.T+.5,fr.W-1,fr.H-1);
   ctx.fillStyle=TK.muted;ctx.font=`${compact?10.5:11}px "IBM Plex Mono", ui-monospace, monospace`;
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(const v of tx.vals){const x=m.X(v);if(x<fr.L-1||x>fr.L+fr.W+1)continue;ctx.fillText(tickLabel(v,tx.dec),x,fr.T+fr.H+4);}
+  if(!noXL)for(const v of tx.vals){const x=m.X(v);if(x<fr.L-1||x>fr.L+fr.W+1)continue;ctx.fillText(tickLabel(v,tx.dec),x,fr.T+fr.H+4);}
   ctx.textAlign='right';ctx.textBaseline='middle';
   if(!noY)for(const v of ty.vals){const y=m.Y(v);if(y<fr.T-1||y>fr.T+fr.H+1)continue;ctx.fillText(tickLabel(v,ty.dec),fr.L-6,y);}
   ctx.fillStyle=TK['ink-2'];ctx.font=`600 ${compact?11:12}px "IBM Plex Mono", ui-monospace, monospace`;
@@ -4854,11 +4855,12 @@ function arrowAt(ctx,m,xs,ys,k,col,rev){
   ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(X+ux*5,Y+uy*5);ctx.lineTo(X-ux*4-uy*4,Y-uy*4+ux*4);ctx.lineTo(X-ux*4+uy*4,Y-uy*4-ux*4);ctx.closePath();ctx.fill();
 }
 function renderTC(ctx,w,h,compact){
-  const fr=frameOf(w,h,compact);if(!compact)S.lastFrame=fr;
+  const fr=frameOf(w,h,compact);if(!compact){S.lastFrame=fr;S.tcPanels=null;}
   const tr=activeTraj();const vars=[...S.tc.vars],st=!compact&&S.tc.st&&(S.tc.fams||[]).length>0,spec=!compact&&S.tc.spec&&!st;
   if(st)fr.W=Math.max(10,fr.W-78); // room on the right for the colour bar
   const hm=!compact&&S.tc.h&&S.adj&&S.adj.curves.length>0&&!!S.adj.curves[0].H&&!st&&!spec;
   const adj=!hm&&!compact&&S.tc.adj&&S.adj&&S.adj.curves.length>0&&!st&&!spec;
+  if(!compact&&S.tc.panels&&!hm&&!adj&&!st&&!spec&&!S.phTab&&tr&&vars.length>1)return renderTCPanels(ctx,w,h,fr,tr,vars);
   let win=hm?S.tc.hwin:adj?adjWin():st?S.tc.stwin:spec?S.tc.swin:S.tc.win;
   if(compact){win=tcFitWin(tr,vars)||win;}
   const m=mapper(fr,win);
@@ -4879,6 +4881,29 @@ function renderTC(ctx,w,h,compact){
   ctx.font='11px "IBM Plex Mono", ui-monospace, monospace';ctx.textBaseline='middle';ctx.textAlign='left';
   let x=fr.L+(compact?8:10);const y=fr.T+(compact?10:14);
   vars.forEach(vi=>{const lab=S.M.names[vi];ctx.fillStyle=TK[PAL[vi%PAL.length]];ctx.fillRect(x,y-1.5,14,3);ctx.fillStyle=TK['ink-2'];ctx.fillText(lab,x+18,y);x+=ctx.measureText(lab).width+32;});
+}
+// Panels: one plot for each variable of the time course, stacked, with a common time axis (that of the Time course
+// window, so panning and zooming in time move them all) and each its own vertical range, fitted to the variable over
+// the time shown. The time axis is labelled under the bottom panel only.
+function renderTCPanels(ctx,w,h,fr,tr,vars){
+  const M=S.M,k=vars.length,gap=k>6?6:10,ph=Math.max(14,(fr.H-gap*(k-1))/k),xw=S.tc.win,t=tr.t,N=t.length;
+  ctx.fillStyle=TK.surface;ctx.fillRect(0,0,w,h);
+  const xlo=xw.xlo,xhi=xw.xhi,pan=[];
+  vars.forEach((vi,j)=>{
+    const pf={L:fr.L,T:fr.T+j*(ph+gap),W:fr.W,H:ph,noBg:true},c=tr.cols[vi];
+    let lo=Infinity,hi=-Infinity;if(c)for(let q=0;q<N;q++){if(t[q]<xlo||t[q]>xhi)continue;const v=c[q];if(Number.isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v;}}
+    if(!(hi>=lo)){lo=-1;hi=1;}
+    if(hi-lo<1e-9*(1+Math.abs(hi))){const d=0.5*(1e-3+Math.abs(hi)*0.05);lo-=d;hi+=d;}else{const d=0.08*(hi-lo);lo-=d;hi+=d;}
+    const win={xlo,xhi,ylo:lo,yhi:hi},m=mapper(pf,win),col=TK[PAL[vi%PAL.length]];
+    drawAxes(ctx,pf,win,m,j===k-1?(M.discrete?'n':'t'):'','',false,{noXLabels:j<k-1});
+    ctx.fillStyle=col;ctx.font='600 12px "IBM Plex Mono", ui-monospace, monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(M.names[vi],pf.L+6,pf.T+4);
+    if(c){clip(ctx,pf);ctx.lineJoin='round';
+      if(S.pp.points||tr.poi){ctx.fillStyle=col;drawPoints(ctx,m,t,c,tr.poi?Math.max(1.4,dotR(N)):dotR(N),pf);}
+      else{ctx.strokeStyle=col;ctx.lineWidth=1.6;polyline(ctx,m,t,c,0,{x:0,y:foldPer(vi)});}
+      ctx.restore();}
+    pan.push({fr:pf,win,vi});
+  });
+  S.tcPanels=pan;
 }
 /* ---- power spectrum of a trajectory (Time course view, Spectrum toggle) ---- */
 function fftInPlace(re,im){
@@ -6238,6 +6263,7 @@ function updateReadout(px,py){
   else if(S.view==='tc'&&S.tc.h&&S.adj)ro.textContent=`φ/T ${fmt(wx,4)}   ${fmt(wy,5)}`;
   else if(S.view==='tc'&&S.tc.adj&&S.adj)ro.textContent=`phase ${fmt(wx,4)}   ${adjQ().lab} ${fmt(wy,5)}`;
   else if(S.view==='tc'&&S.tc.spec)ro.textContent=`f ${fmt(wx,5)}${wx>0?` (period ${fmt(1/wx,5)})`:''}   ${S.tc.log?'log10 amp':'amp'} ${fmt(wy,4)}`;
+  else if(S.view==='tc'&&S.tcPanels){const p=S.tcPanels.find(q=>Y>=q.fr.T&&Y<=q.fr.T+q.fr.H);ro.textContent=p?`${M.discrete?'n':'t'} ${fmt(wx,5)}   ${M.names[p.vi]} ${fmt(mapper(p.fr,p.win).iy(Y),5)}`:`${M.discrete?'n':'t'} ${fmt(wx,5)}`;}
   else if(S.view==='tc')ro.textContent=`t ${fmt(wx,5)}   ${fmt(wy,5)}`;
   else if(S.view==='tp')ro.textContent=`${M.parNames[S.bif.pi]} ${fmt(wx,5)}   ${M.parNames[S.tp.p2i]} ${fmt(wy,5)}`;
   else ro.textContent=`${M.parNames[S.bif.pi]} ${fmt(wx,5)}   ${S.bif.mode==='T'?'period':S.bif.mode==='f'?'freq':M.varNames[S.bif.vi]} ${fmt(wy,5)}${pan?`   (${M.parNames[bifSec()]} = ${fmt(pan.v,6)})`:''}`;
@@ -6649,6 +6675,7 @@ function updateToolbar(){
   $('#styleToggles').hidden=!(v==='pp'||v==='p3'||v==='tc'||v==='bif'||v==='tp')||(v==='pp'&&cob);
   $('#tgPts').hidden=v==='bif'||v==='tp';$('#tgLegend').hidden=!(v==='bif'||v==='tp');$('#tgCurveCol').hidden=!(v==='bif'||v==='tp');$('#tgCurveCol').setAttribute('aria-pressed',!!S.curveCol);if(!noteKey())S.noteMode=false;$('#tgNote').hidden=!noteKey();$('#tgNote').setAttribute('aria-pressed',!!S.noteMode);$('#tgTp3').hidden=v!=='tp';$('#tgTp3').setAttribute('aria-pressed',!!S.tp.three);$('#tgLegend').setAttribute('aria-pressed',!!S.legend);
   $('#tgSpin').hidden=v!=='p3';$('#tgSpec').hidden=v!=='tc'||S.phTab;
+  $('#tgPanels').hidden=v!=='tc'||S.phTab||S.tc.spec||S.tc.st;$('#tgPanels').setAttribute('aria-pressed',!!S.tc.panels);
   {const lv=S.adj&&S.adj.live;$('#adjFollowL').hidden=!lv;$('#adjFollow').checked=!lv||lv.follow!==false;}
   {const pa=!!(v==='tc'&&S.phTab&&S.adj),qk=S.tc.aq||'Z';$('#tgAdj').hidden=!pa;$('#tgAdj').setAttribute('aria-pressed',!!S.tc.adj&&qk==='Z');
    {const e=$('#tgU');e.hidden=!pa;e.setAttribute('aria-pressed',!!S.tc.adj&&qk==='U');}
@@ -7197,6 +7224,31 @@ function estPeriod(t,cols,n,s0){
   for(let k=1;k<pk.length;k++)if(Math.abs(pk[k]-pk[k-1]-T)>0.05*T)return null;
   return T>0?T:null;
 }
+// L2 norm of the whole solution after the transient, as for periodic orbits: sqrt(Σ_i (1/T)∫x_i² dt). For a run that has
+// settled onto a periodic orbit (period per), the mean is taken over a whole number of periods ending at the end of the
+// run, so that no part-period biases it; otherwise over the second half of the run. The integral uses Simpson's rule on
+// each pair of stored steps of equal length (the trapezoid rule elsewhere), starting at an interpolated point. For a map,
+// the mean over the iterates (a whole number of periods when the orbit is periodic).
+function sweepL2(r,n,s0,per,disc){
+  const t=r.t,L=t.length,sq=j=>{let q=0;for(let i=0;i<n;i++)q+=r.cols[i][j]**2;return q;};
+  if(L<2||L-s0<1)return NaN;
+  if(disc){let k0=s0;
+    // the least period p ≤ 64 of the last iterates, if there is one: then a multiple of p iterates
+    const last=L-1,tolv=j=>1e-7*(1+Math.abs(r.cols[0][j]));
+    for(let p=1;p<=64&&last-2*p>=s0;p++){let ok=true;for(let j=last;j>last-2*p&&ok;j--)for(let i=0;i<n&&ok;i++)if(Math.abs(r.cols[i][j]-r.cols[i][j-p])>tolv(j))ok=false;if(ok){k0=L-p*Math.floor((L-s0)/p);break;}}
+    let a=0;for(let j=k0;j<L;j++)a+=sq(j);return Math.sqrt(a/(L-k0));}
+  const tE=t[L-1];let tS=t[s0];
+  if(per>0){const m=Math.floor(Math.abs(tE-tS)/per);if(m>=1)tS=tE-m*per*Math.sign(tE-t[0]||1);}
+  // first stored point at or after tS, and the value at tS by linear interpolation
+  let j0=s0;while(j0<L-1&&(t[j0]-tS)*(tE-t[0])<0)j0++;
+  let a=0,span=Math.abs(tE-tS);
+  if(j0>0&&t[j0]!==tS){const u=(tS-t[j0-1])/(t[j0]-t[j0-1]),dt=Math.abs(t[j0]-tS);let q0=0;for(let i=0;i<n;i++){const v=r.cols[i][j0-1]+u*(r.cols[i][j0]-r.cols[i][j0-1]);q0+=v*v;}a+=0.5*(q0+sq(j0))*dt;}
+  let j=j0;
+  while(j+1<L){const h1=Math.abs(t[j+1]-t[j]);
+    if(j+2<L&&Math.abs(Math.abs(t[j+2]-t[j+1])-h1)<=1e-9*h1){a+=h1/3*(sq(j)+4*sq(j+1)+sq(j+2));j+=2;}
+    else{a+=0.5*h1*(sq(j)+sq(j+1));j++;}}
+  return span>0?Math.sqrt(a/span):Math.sqrt(sq(L-1));
+}
 async function runSweep(){
   const M=S.M;if(!M.parNames.length||S.bif.busy)return;readBifInputs();
   const pi=S.bif.pi,N=Math.max(10,Math.min(600,S.num.sweepN|0)),p0=M.getParam(pi),n=M.n;
@@ -7219,11 +7271,7 @@ async function runSweep(){
           if(sw.disc){if(j>=L-250)P.push(v);}else if(j>s0&&j<L-1){if(c[j-1]<v&&v>=c[j+1]&&P.length<400)P.push(v);else if(c[j-1]>v&&v<=c[j+1]&&Q.length<400)Q.push(v);}}
         const amp=mx[i]-mn[i];const osc=sw.disc||amp>1e-4*(1+Math.abs(mx[i]));pk.push(osc?Float64Array.from(P):null);tr.push(osc?Float64Array.from(Q):null);}
       const per=sw.disc?null:estPeriod(r.t,r.cols,n,s0);
-      // L2 norm of the whole solution over the second half of the run, as for periodic orbits: sqrt(Σ_i mean of x_i²),
-      // the mean over time (trapezoid rule) for a flow, over the iterates for a map
-      let l2=0;{let a=0,span=0;if(sw.disc||L-s0<2){for(let j=s0;j<L;j++)for(let i=0;i<n;i++)a+=r.cols[i][j]**2;span=Math.max(1,L-s0);}
-        else{for(let j=s0;j+1<L;j++){const dt=Math.abs(r.t[j+1]-r.t[j]);let q=0;for(let i=0;i<n;i++)q+=r.cols[i][j]**2+r.cols[i][j+1]**2;a+=0.5*q*dt;span+=dt;}}
-        l2=span>0?Math.sqrt(a/span):NaN;}
+      const l2=sweepL2(r,n,s0,per,sw.disc);
       if(!r.diverged&&mx.every(Number.isFinite))sw.rows.push({p,max:mx,min:mn,pk,tr,per,l2});
       y=r.diverged?Float64Array.from(S.ic):Float64Array.from(r.cols.slice(0,n).map(c=>c[L-1]));
       for(let i=0;i<n;i++)y[i]+=1e-4*(1+Math.abs(y[i]))*(Math.random()-.5);
@@ -7234,7 +7282,7 @@ async function runSweep(){
   const stopped=S.bif.poStop;setPOBusy(false);S.bif.poStop=false;
   if(S.M!==M)return;
   fitBif();requestRender();
-  status((stopped?'Stopped. ':'')+(S.bif.mode==='N'?`Swept ${sw.rows.length} values of ${M.parNames[pi]}; dots show the L2 norm of the solution over the second half of each run`:sw.disc?`Swept ${sw.rows.length} values of ${M.parNames[pi]} (orbit diagram); dots show up to 250 iterates after the transient`:`Swept ${sw.rows.length} values of ${M.parNames[pi]}; dots show every local max and min over the second half of each run`));
+  status((stopped?'Stopped. ':'')+(S.bif.mode==='N'?`Swept ${sw.rows.length} values of ${M.parNames[pi]}; dots show the L2 norm of the solution after the transient (over whole periods where the run is periodic)`:sw.disc?`Swept ${sw.rows.length} values of ${M.parNames[pi]} (orbit diagram); dots show up to 250 iterates after the transient`:`Swept ${sw.rows.length} values of ${M.parNames[pi]}; dots show every local max and min over the second half of each run`));
 }
 
 /* ======================= views & tabs ======================= */
@@ -7990,6 +8038,7 @@ const CMDS={
   separatrices:{help:'separatrices [k] — separatrices of saddle k (default: the first saddle)',run:a=>{const sd=S.eqs.filter(e=>e.kind==='saddle');const k=a[0]?scrNum(a[0],'k')-1:0;if(!sd[k])throw new Error(`there ${sd.length===1?'is 1 saddle':`are ${sd.length} saddles`} in view`);separatrices(sd[k]);}},
   tcvars:{help:'tcvars x y … — variables shown in the time course (or in the space-time plot when it is on)',run:a=>{if(!a.length)throw new Error('give at least one variable');const v=new Set(a.map(n=>varIndex(n,true)));if(S.tc.st)S.tc.stVars=v;else S.tc.vars=v;buildChips();fitTC();requestRender();}},
   spectrum:{help:'spectrum on|off — power spectra in the time course',run:a=>{if(onoff(a[0],S.tc.spec)!==S.tc.spec)$('#tgSpec').click();}},
+  panels:{help:'panels on|off — in the time course, one panel for each variable (see tcvars), stacked with a common time axis',run:a=>{if(onoff(a[0],!!S.tc.panels)!==!!S.tc.panels)$('#tgPanels').click();}},
   spacetime:{help:'spacetime on|off — space-time plot in the time course',run:a=>{if(onoff(a[0],S.tc.st)!==S.tc.st)$('#tgST').click();}},
   logscale:{help:'logscale on|off — logarithmic spectra',run:a=>{if(onoff(a[0],S.tc.log)!==S.tc.log)$('#tgLog').click();}},
   smooth:{help:'smooth on|off — smoothed spectra',run:a=>{if(onoff(a[0],S.tc.smooth)!==S.tc.smooth)$('#tgSmooth').click();}},
@@ -8105,9 +8154,9 @@ async function scrExec(L){
 async function scrDeliver(files,quiet){
   if(!files||!files.length)return;
   const dupe=new Map();for(const f of files){const k=dupe.get(f.name)||0;dupe.set(f.name,k+1);if(k)f.name=f.name.replace(/(\.\w+)?$/,`-${k+1}$1`);}
-  if(files.length===1&&/\.(svg|csv|txt)$/i.test(files[0].name))await deliverFile(files[0].data,files[0].name);
+  if(files.length===1)await deliverFile(files[0].data,files[0].name);
   else{const zipName=files.length===1?files[0].name.replace(/\.\w+$/,'')+'.zip':`${fileBase()}-script.zip`;await deliverFile(makeZip(files),zipName);}
-  if(!quiet)scrLog(`Saved ${files.length} file${files.length>1?'s':''}${files.length>1||!/\.(svg|csv|txt)$/i.test(files[0].name)?' in a zip':''}: ${files.map(f=>f.name).join(', ')}`,'o');
+  if(!quiet)scrLog(`Saved ${files.length} file${files.length>1?'s':''}${files.length>1?' in a zip':''}:${files.map(f=>f.name).join(', ')}`,'o');
 }
 // the files a script exported are not saved by themselves: they are listed under the log, with a button to save them all
 // (one file as it is, several in one zip) and one for each. A new Run starts a new list; steps and Run to end add to it.
@@ -8349,7 +8398,7 @@ function scriptInit(){
   $('#tab-ic').addEventListener('change',e=>{const m=/^ic-(\d+)$/.exec(e.target.id||'');if(m){const i=+m[1];rec(`init ${S.M.varNames[i]}=${recNum(S.ic[i])}`,'init:'+i);}});
   $('#icDir').addEventListener('change',e=>rec(`num dir=${e.target.value==='fb'?'both':e.target.value==='b'?'backward':'forward'}`,'num:dir'));
   for(const id of['#xSel','#ySel'])$(id).addEventListener('change',()=>rec(`axes ${S.M.names[S.pp.xi]} ${S.M.names[S.pp.yi]}`,'axes'));
-  for(const[id,nm,get]of[['#tgNc','nullclines',()=>S.pp.nc],['#tgField','field',()=>S.pp.field],['#tgEq','equilibria',()=>S.pp.eq],['#tgPts','points',()=>S.pp.points],['#tgEqual','equal',()=>S.pp.equal],['#tgLegend','legend',()=>S.legend],['#tgCurveCol','colours',()=>S.curveCol],['#tgTp3','tp3d',()=>S.tp.three],['#tgSpec','spectrum',()=>S.tc.spec],['#tgST','spacetime',()=>S.tc.st],['#tgLog','logscale',()=>S.tc.log],['#tgSmooth','smooth',()=>S.tc.smooth],['#tgBVP','solvebvp',()=>!!S.bvp]])$(id).addEventListener('click',()=>rec(`${nm} ${get()?'on':'off'}`));
+  for(const[id,nm,get]of[['#tgNc','nullclines',()=>S.pp.nc],['#tgField','field',()=>S.pp.field],['#tgEq','equilibria',()=>S.pp.eq],['#tgPts','points',()=>S.pp.points],['#tgEqual','equal',()=>S.pp.equal],['#tgLegend','legend',()=>S.legend],['#tgCurveCol','colours',()=>S.curveCol],['#tgTp3','tp3d',()=>S.tp.three],['#tgSpec','spectrum',()=>S.tc.spec],['#tgPanels','panels',()=>!!S.tc.panels],['#tgST','spacetime',()=>S.tc.st],['#tgLog','logscale',()=>S.tc.log],['#tgSmooth','smooth',()=>S.tc.smooth],['#tgBVP','solvebvp',()=>!!S.bvp]])$(id).addEventListener('click',()=>rec(`${nm} ${get()?'on':'off'}`));
   $('#varChips').addEventListener('click',e=>{if(!e.target.closest('button'))return;const set=S.view==='tc'&&S.tc.st?S.tc.stVars:S.tc.vars;if(set.size)rec(`tcvars ${[...set].sort((a,b)=>a-b).map(i=>S.M.names[i]).join(' ')}`,'tcvars');});
   for(const id of['#x3Sel','#y3Sel','#z3Sel'])$(id).addEventListener('change',()=>{const n=i=>i<0?'t':S.M.names[i];rec(`axes ${n(S.p3.xi)} ${n(S.p3.yi)} ${n(S.p3.zi)}`,'axes3');});
   $('#bPer').addEventListener('change',()=>rec(`period ${S.bif.period}${S.bif.minPer&&S.bif.period>1?' minimal':''}`,'period'));
@@ -8495,6 +8544,8 @@ function init(){
   $('#stAll').addEventListener('click',()=>{S.tc.stVars=new Set(S.M.names.map((_,i)=>i));stSelChanged();});
   $('#stNone').addEventListener('click',()=>{S.tc.stVars=new Set();stSelChanged();});
   $('#tgLog').addEventListener('click',()=>{S.tc.log=!S.tc.log;specChange();});
+  $('#tgPanels').addEventListener('click',()=>{S.tc.panels=!S.tc.panels;updateToolbar();requestRender();
+    status(S.tc.panels?(S.tc.vars.size>1?'Panels: one for each variable, with a common time axis':'Panels: choose two or more variables in the chips under the plot'):'Panels off: all the variables on one plot');});
   $('#tgSmooth').addEventListener('click',()=>{S.tc.smooth=!S.tc.smooth;specChange();});
   const tog=(id,key)=>$(id).addEventListener('click',()=>{S.pp[key]=!S.pp[key];$(id).setAttribute('aria-pressed',S.pp[key]);requestRender();});
   tog('#tgNc','nc');tog('#tgField','field');tog('#tgEq','eq');
