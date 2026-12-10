@@ -32,7 +32,7 @@ A browser workbench for differential equations, maps and stochastic models that 
 - **Numerics:** integration settings, and continuation step sizes, point limits and tolerances, all also settable in the `.ode` file.
 - **Status history:** every message of the status line, with its time, can be viewed and downloaded.
 - **Labels:** text notes on any plot, a movable legend and per-curve colours.
-- **Export:** every view as SVG or PNG, at the size of the plot on screen or a size you choose, and trajectories, bifurcation branches and two-parameter curves as CSV or .dat (a full CSV adds the eigenvalues of equilibria and the Floquet multipliers and exponents of periodic orbits), with automatic file names or names you give (in the Export menu, or `export png fig.png size=1200x800` in a script). **Write state** writes the current parameters, initial conditions and settings back into the `.ode` file.
+- **Export:** every view as SVG or PNG, at the size of the plot on screen or a size you choose, and trajectories, bifurcation branches and two-parameter curves as CSV or .dat (a full CSV adds the eigenvalues of equilibria and the Floquet exponents (including the trivial zero exponent) and multipliers of periodic orbits), with automatic file names or names you give (in the Export menu, or `export png fig.png size=1200x800` in a script). **Write state** writes the current parameters, initial conditions and settings back into the `.ode` file.
 
 ## Using it
 

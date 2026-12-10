@@ -96,18 +96,27 @@ test('full CSV: eigenvalues of equilibria, Floquet multipliers and exponents of 
     assert.match(f.name, /-bifurcation-full\.csv$/);
     const rows = f.data.trim().split('\n').map(r => r.split(','));
     const h = rows[0], col = k => h.indexOf(k);
-    for (const k of ['eig1_re', 'eig1_im', 'eig2_re', 'fexp1_re', 'fexp1_im']) assert.ok(col(k) > 0, `column ${k}`);
+    for (const k of ['eig1_re', 'eig1_im', 'eig2_re', 'mult1_re', 'mult1_im', 'mult2_re']) assert.ok(col(k) > 0, `column ${k}`);
+    assert.ok(col('fexp1_re') < 0, 'no separate exponent columns');
     // an equilibrium: the eigenvalues are those of the Jacobian, the largest real part first
     const eq = rows.find(r => r[1] === 'equilibrium');
     assert.ok(+eq[col('eig1_re')] >= +eq[col('eig2_re')]);
     // a Hopf point: a pair with zero real part
     const hb = rows.find(r => r[2] === 'HB1');
     assert.ok(Math.abs(+hb[col('eig1_re')]) < 1e-3 && Math.abs(+hb[col('eig1_im')]) > 1e-3, `HB1 eigenvalues ${hb.slice(col('eig1_re'), col('eig1_re') + 4)}`);
-    // an orbit: exponent = ln|mu| / T, and a stable orbit has a negative exponent
+    // an orbit (planar: multipliers 1 and mu): the eigenvalue columns hold the Floquet exponents (ln|mu| + i arg mu)/T,
+    // the trivial exponent 0 included, and the mult columns the multipliers in the same order
     const po = rows.filter(r => r[1] === 'periodic orbit'), T = r => +r[col('period')];
-    for (const r of po.slice(0, 5)) { const mu = Math.hypot(+r[col('eig1_re')], +r[col('eig1_im')]); near(+r[col('fexp1_re')], Math.log(mu) / T(r), 1e-9 * (1 + Math.abs(Math.log(mu))), 'Floquet exponent'); }
+    for (const r of po.slice(0, 5)) for (const i of [1, 2]) {
+      const mu = Math.hypot(+r[col(`mult${i}_re`)], +r[col(`mult${i}_im`)]);
+      near(+r[col(`eig${i}_re`)], Math.log(mu) / T(r), 1e-9 * (1 + Math.abs(Math.log(mu))), 'Floquet exponent');
+    }
     const st = po.find(r => r[col('stability')] === 'stable');
-    assert.ok(st && +st[col('fexp1_re')] < 0, 'a stable orbit has a negative exponent');
+    assert.ok(st, 'a stable orbit');
+    near(+st[col('mult1_re')], 1, 1e-12, 'trivial multiplier first on a stable orbit');
+    near(+st[col('eig1_re')], 0, 1e-12, 'trivial exponent');
+    assert.ok(+st[col('eig2_re')] < 0, 'a stable orbit has a negative nontrivial exponent');
+    assert.equal(st[col('eig3_re')] ?? '', '', 'no third exponent in the plane');
     // the ordinary CSV is unchanged
     await P.run('export csv');
     assert.doesNotMatch(P.files.pop().data.split('\n')[0], /eig1_re/);

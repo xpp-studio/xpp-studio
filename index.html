@@ -7852,10 +7852,12 @@ const csvNum=v=>v==null||!Number.isFinite(v)?'':String(+v.toPrecision(12));
 const csvStr=v=>{v=String(v??'');return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
 function fileBase(){return(S.spec.title||$('#exSel').selectedOptions[0]?.textContent||'model').toLowerCase().replace(/\(.*?\)/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'model';}
 // full: also the eigenvalues of each equilibrium (the multipliers of a fixed point of a map, the leading characteristic roots
-// of a delay equation), and the nontrivial Floquet multipliers of each periodic orbit with their Floquet exponents
-// (ln|mu| + i arg mu)/T, as columns eig1_re, eig1_im, ... and fexp1_re, fexp1_im, ... at the end of each row. Equilibria
-// are sorted by decreasing real part, multipliers by decreasing modulus. Special points of equilibrium branches get the
-// eigenvalues at the point itself; those of orbit families get the multipliers interpolated between the two orbits.
+// of a delay equation) in columns eig1_re, eig1_im, ... at the end of each row. For a periodic orbit those columns hold
+// its Floquet exponents (ln|mu| + i arg mu)/T, the trivial exponent 0 included, and columns mult1_re, mult1_im, ... hold
+// the Floquet multipliers mu in the same order (the trivial multiplier 1 included). Eigenvalues of equilibria are sorted
+// by decreasing real part (multipliers of maps by decreasing modulus), Floquet exponents by decreasing real part. Special
+// points of equilibrium branches get the eigenvalues at the point itself; those of orbit families get the multipliers
+// interpolated between the two neighbouring orbits.
 function bifCSV({full}={}){
   const M=S.M,V=M.varNames,P=M.parNames;
   const head=['curve','kind','label','parameter','value','stability','unstable_dims','period','l1',...V,...V.map(v=>v+'_max'),...V.map(v=>v+'_min')];
@@ -7865,7 +7867,7 @@ function bifCSV({full}={}){
   const stab=q=>q.stable==null?'':q.stable?'stable':'unstable';
   const vec=x=>x?Array.from(x,csvNum):blank;
   const sortEq=ev=>ev?ev.slice().sort((u,w)=>M.discrete?Math.hypot(w.re,w.im)-Math.hypot(u.re,u.im)||w.im-u.im:w.re-u.re||w.im-u.im):null;
-  const sortMu=ev=>ev?ev.slice().sort((u,w)=>Math.hypot(w.re,w.im)-Math.hypot(u.re,u.im)||w.im-u.im):null;
+  const sortMu=ev=>ev?[...ev,{re:1,im:0}].sort((u,w)=>Math.hypot(w.re,w.im)-Math.hypot(u.re,u.im)||w.im-u.im):null;
   // the eigenvalues at a special point of an equilibrium branch, with the branch's parameters
   const eqEig=(br,sp)=>{if(!full||!sp.x)return null;const saved=Float64Array.from(M.P.subarray(0,P.length));
     try{if(br.params)br.params.forEach((v,i)=>M.setParam(i,v));M.setParam(br.pi,sp.p);
@@ -7891,13 +7893,14 @@ function bifCSV({full}={}){
   // the l2 column: the L2 norm of the solution, for the sweeps (and blank elsewhere, where the max and min are given)
   if(S.bif.sweeps.length){rows[0]+=',l2';for(let k=1;k<rows.length;k++)if(!/^sweep\d/.test(rows[k]))rows[k]+=',';}
   if(full){
+    // Floquet exponent of a multiplier: (ln|mu| + i arg mu)/T (blank if mu = 0 or the period is unknown)
+    const fexp=(v,T)=>{const r=Math.hypot(v.re,v.im);return T>0&&r>0?{re:Math.log(r)/T,im:Math.atan2(v.im,v.re)/T}:null;};
     const K=ext.reduce((m,e)=>Math.max(m,e&&e.eig?e.eig.length:0),0),KF=ext.reduce((m,e)=>Math.max(m,e&&e.orbit&&e.eig?e.eig.length:0),0);
-    const hd=[];for(let i=1;i<=K;i++)hd.push(`eig${i}_re`,`eig${i}_im`);for(let i=1;i<=KF;i++)hd.push(`fexp${i}_re`,`fexp${i}_im`);
+    const hd=[];for(let i=1;i<=K;i++)hd.push(`eig${i}_re`,`eig${i}_im`);for(let i=1;i<=KF;i++)hd.push(`mult${i}_re`,`mult${i}_im`);
     if(hd.length){rows[0]+=','+hd.join(',');
       for(let k=1;k<rows.length;k++){const e=ext[k],cells=[];
-        for(let i=0;i<K;i++){const v=e&&e.eig&&e.eig[i];cells.push(v?csvNum(v.re):'',v?csvNum(v.im):'');}
-        for(let i=0;i<KF;i++){const v=e&&e.orbit&&e.eig&&e.eig[i],T=e&&e.T,ok=v&&T>0&&Math.hypot(v.re,v.im)>0;
-          cells.push(ok?csvNum(Math.log(Math.hypot(v.re,v.im))/T):'',ok?csvNum(Math.atan2(v.im,v.re)/T):'');}
+        for(let i=0;i<K;i++){let v=e&&e.eig&&e.eig[i];if(v&&e.orbit)v=fexp(v,e.T);cells.push(v?csvNum(v.re):'',v?csvNum(v.im):'');}
+        for(let i=0;i<KF;i++){const v=e&&e.orbit&&e.eig&&e.eig[i];cells.push(v?csvNum(v.re):'',v?csvNum(v.im):'');}
         rows[k]+=','+cells.join(',');}}}
   return{text:rows.join('\n')+'\n',n:rows.length-1};
 }
@@ -8007,7 +8010,7 @@ function expChoices(){
     :traj?{ok:hasTr,d:'the active trajectory: numbers only, space-separated columns (gnuplot, XPPAUT)'}
     :v==='bif'?{ok:true,d:'one .dat file for each kind of curve: numbers only, no header (gnuplot, XPPAUT)'}
     :{ok:true,d:'the curves: numbers only, no header (gnuplot, XPPAUT)'};
-  const L=[{k:'csv',t:'CSV',...csv},...(v==='bif'?[{k:'fullcsv',t:'CSV+',ok:true,d:'full CSV: as CSV, with the eigenvalues of the equilibria, and the Floquet multipliers and exponents of the periodic orbits'}]:[]),{k:'svg',t:'SVG',ok:true,d:'the figure as a vector drawing, at the size below'},{k:'png',t:'PNG',ok:true,d:'the figure as a picture, at the size below times the PNG scale'},{k:'dat',t:'DAT',...dat}];
+  const L=[{k:'csv',t:'CSV',...csv},...(v==='bif'?[{k:'fullcsv',t:'CSV+',ok:true,d:'full CSV: as CSV, with the eigenvalues of the equilibria, and the Floquet exponents and multipliers of the periodic orbits'}]:[]),{k:'svg',t:'SVG',ok:true,d:'the figure as a vector drawing, at the size'},{k:'png',t:'PNG',ok:true,d:'the figure as a picture, at the size times the PNG scale'},{k:'dat',t:'DAT',...dat}];
   if(v==='an')L.push({k:'anim',t:'GIF',ok:true,d:'the animation as a GIF or a WebM video…'});
   return L;
 }
@@ -8348,7 +8351,7 @@ const CMDS={
     const f=key(w[0]),t=w[1]?key(w[1]):f,cand=[f,t].map(k=>k[0]==='c'?S.bif.connCand[+k.slice(1)]:null).find(Boolean),rv=back||!!(cand&&cand.rev);
     await connFindRun(f,t,rv);}},
   clear:{help:'clear bif|tp — clear the bifurcation or two-parameter diagram',run:a=>{const w=String(a[0]||'').toLowerCase();if(w==='bif')$('#bClear').click();else if(w==='tp')$('#tClear').click();else throw new Error('clear bif or clear tp');}},
-  export:{help:'export svg|png|csv|fullcsv|dat [FILE] [size=WxH] [scale=2] — save the current plot (svg, or png: a picture) or its data (csv; fullcsv, in the bifurcation view: the csv with the eigenvalues of equilibria and the Floquet multipliers and exponents of orbits; or dat: numbers only); in the phase plane, 3D and time course the data are the trajectories (dat: the active one). FILE names the file (several .dat files: FILE-… each). size sets the figure size in pixels (default: as on screen); scale is the PNG pixels per pixel of the size (1 to 4, default 2)',run:async a=>{const kind=String(a[0]||'').toLowerCase();
+  export:{help:'export svg|png|csv|fullcsv|dat [FILE] [size=WxH] [scale=2] — save the current plot (svg, or png: a picture) or its data (csv; fullcsv, in the bifurcation view: the csv with the eigenvalues of equilibria and the Floquet exponents and multipliers of orbits; or dat: numbers only); in the phase plane, 3D and time course the data are the trajectories (dat: the active one). FILE names the file (several .dat files: FILE-… each). size sets the figure size in pixels (default: as on screen); scale is the PNG pixels per pixel of the size (1 to 4, default 2)',run:async a=>{const kind=String(a[0]||'').toLowerCase();
     if(!['svg','png','csv','fullcsv','dat'].includes(kind))throw new Error('export svg, png, csv, fullcsv or dat');
     let name=null,w=null,h=null,scale=2;
     for(const t of a.slice(1)){const m=/^([a-z]+)=(.*)$/i.exec(t);
