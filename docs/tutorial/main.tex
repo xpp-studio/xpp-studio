@@ -72,7 +72,7 @@
 \title{\XS\\[4pt]\large An introduction and tutorial}
 \author{Peter Ashwin and Bard Ermentrout\\[2pt]
   \small with Claude Opus 5.5 (Anthropic)}
-\date{Version 1.5, December 2026}
+\date{Version 1.6, December 2026}
 
 \begin{document}
 \maketitle
@@ -89,6 +89,10 @@
 
 \begin{notebox}
 \textbf{About this version.} Features have been added since many of the screenshots and figures in this document were made, and the earlier pictures have not been remade. The text is current and the pictures may differ from the program in small ways. The new features are described in the later tutorials rather than in the tour of the interface, in particular Tutorials~13 to~15. The most visible change is a sixth view, \ui{Phase reduction} (key \key{6}), which now holds the adjoint and the interaction function of coupled oscillators; the screenshots of the interface show five views, and the Bifurcation panel in them still has the \ui{Adjoint} row, which has since moved to the new view. Tutorial~15 (Section~\ref{sec:adjoint}) replaces the earlier tutorial on the adjoint, and adds the isostable functions, the second-order theory of weakly coupled oscillators, and an example with exact answers.
+\end{notebox}
+
+\begin{notebox}
+\textbf{New in version 1.6.} \textbf{Branch switching} for periodic orbits and boundary value problems: a branch point (BP) of a family of cycles, or of a branch of solutions of a boundary value problem, now has a \ui{Switch} button, as branch points of equilibria already had (\texttt{switch BP1} in a script). Branch points of boundary value problems are now detected. New examples: \ui{Pitchfork of periodic orbits}, \ui{Euler buckling} and \ui{Kepler orbit}, the last showing why the symplectic integrator matters. \ui{Export\ldots} in the Bifurcation view offers \ui{CSV+}, the \textbf{full CSV}: the CSV with the eigenvalues of every equilibrium and the Floquet multipliers and exponents of every periodic orbit (\texttt{export fullcsv}). The Numerics tab has two sub-tabs, \ui{Integration} and \ui{Continuation}. In the Time course view with \ui{Panels}, each panel can have its own vertical range: drag or scroll in it, or set it in \ui{Window}; \ui{Fit} makes them automatic again. A warning appears when there are too many panels to read, and the variable chips lose their colours, since the colours then stand for trajectories. For a system of more than ten variables the equilibria list shows the first ten values and eigenvalues; a click shows them all. \ui{Apply} and \ui{Continue equilibria} are no longer highlighted, and \ui{Step} and \ui{Record} are.
 \end{notebox}
 
 \begin{notebox}
@@ -424,7 +428,7 @@ where $A$ is the Jacobian, $Aq=i\omega q$, $A^{\mathsf T}p=-i\omega p$ and $\lan
 \end{notebox}
 
 \begin{notebox}
-\textbf{What is detected.} For equilibria of flows: folds (LP), Hopf points (HB, tagged sub- or supercritical) and branch points (BP). For periodic orbits: folds of cycles (LPC), period doublings (PD) and torus (Neimark--Sacker) points (TR). For fixed points of maps: LP, PD and Neimark--Sacker (NS). At a PD of cycles, \ui{Double} switches to the period-doubled branch, and at a branch point \ui{Switch} follows the other branch through it. A branch that comes back to its starting point, such as an isola, is closed into a loop and reported as such.
+\textbf{What is detected.} For equilibria of flows: folds (LP), Hopf points (HB, tagged sub- or supercritical) and branch points (BP). For periodic orbits: folds of cycles (LPC), period doublings (PD) and torus (Neimark--Sacker) points (TR). For fixed points of maps: LP, PD and Neimark--Sacker (NS). At a PD of cycles, \ui{Double} switches to the period-doubled branch. At a branch point of equilibria, of fixed points, of periodic orbits or of a boundary value problem, \ui{Switch} follows the other branch through it (\texttt{switch BP1} in a script): the new branch leaves along the second null direction of the Jacobian (for orbits, of the shooting system), and is continued in both directions, so a pitchfork gives both of its halves. The example \ui{Pitchfork of periodic orbits} has a branch point of cycles at $\mu=0$: integrate, press \ui{Limit cycle}, then \ui{Switch} on BP1. \ui{Export\ldots} $\rightarrow$ \ui{CSV+} adds the eigenvalues of each equilibrium, and the Floquet multipliers and exponents $(\ln|\mu|+i\arg\mu)/T$ of each periodic orbit, to the CSV. A branch that comes back to its starting point, such as an isola, is closed into a loop and reported as such.
 \end{notebox}
 
 % ==================================================================
@@ -807,6 +811,7 @@ b u'
 \end{lstlisting}
   Turn on \ui{Solve BVP} above the plot. Newton's method adjusts the initial values until both conditions hold, and the status line reports the largest residual. Moving the $\lambda$ slider solves the problem again at each new value. A boundary value problem has no equilibria to look for, so the phase-plane inspector has no \ui{Find equilibria} button and says where to find its solutions instead.
   \item In the Bifurcation view set the range of $\lambda$ to 0--4, choose \ui{Plot} \texttt{up}, and press \ui{Continue BVP}. Pseudo-arclength continuation in the initial values and $\lambda$ follows the branch round the fold at $\lambda\approx3.5138$ (Figure~\ref{fig:bratu}). Clicking the branch loads that solution.
+  \item Branch points are marked BP. The example \ui{Euler buckling}, $u''+\lambda\sin u=0$ with $u(0)=u(1)=0$, has the straight rod $u=0$ for every load $\lambda$; \ui{Continue BVP} from $\lambda=5$ finds branch points at $\lambda=\pi^2$ and $4\pi^2$, and \ui{Switch} on BP1 follows the buckled rod, bending both ways. In a script: \texttt{continuebvp}, then \texttt{switch BP1}.
   \item The examples \ui{Eigenvalue boundary value problem} and \ui{Rotating spiral wave} have a free parameter written as a variable with zero derivative. The spiral-wave example also starts at $t_0=0.01$ to avoid a singular end point.
 \end{enumerate}
 \end{tryit}

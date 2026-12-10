@@ -1,0 +1,13 @@
+# A pitchfork of periodic orbits (branch switching on cycles)
+# A limit cycle of radius 1 in (x, y) drives z' = (mu + a x) z - z^3. The cycle with
+# z = 0 changes stability at mu = 0, where two new families of cycles (z > 0 and
+# z < 0) are born. Integrate, press Limit cycle in the Bifurcation view, then
+# Switch on the branch point BP1 of the orbits.
+x'=x-y-x*(x^2+y^2)
+y'=x+y-y*(x^2+y^2)
+z'=(mu+a*x)*z-z^3
+par mu=-0.5,a=0.5
+init x=1,y=0,z=0.1
+#@range mu -0.5 0.6
+@ total=60,dt=0.02,xp=x,yp=z
+done
