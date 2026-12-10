@@ -13,7 +13,7 @@ A browser workbench for differential equations, maps and stochastic models that 
 - **Live parameters:** parameter sliders update trajectories, nullclines and equilibria as you drag.
 - **One-parameter continuation:** equilibria and periodic orbits (multiple shooting with Floquet multipliers), plotted as hi-lo, L2 norm, period or frequency; single curves can be selected and deleted. Detects:
   - folds, Hopf points (sub- or supercritical, from the first Lyapunov coefficient) and branch points;
-  - period doublings, torus points, folds and branch points of cycles.
+  - period doublings, torus points, folds and branch points of cycles (BPC, told apart from BP of equilibria).
 
   Branch switching at branch points (pitchfork and transcritical) of equilibria, fixed points, periodic orbits and boundary value problems follows the other branch.
 - **Homoclinic and heteroclinic orbits:** found from the Bifurcation view between saddles with one real unstable (or stable) direction, marked on the diagram, and followed in a second parameter. A branch of periodic orbits whose period grows to its end offers the saddle it approaches to the search.

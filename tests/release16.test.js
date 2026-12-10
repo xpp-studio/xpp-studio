@@ -26,7 +26,7 @@ function cycleFamily(ode) {
 
 test('periodic orbits: switching at a pitchfork of cycles gives both new families', () => {
   const { M, pi, o, pts, xsig } = cycleFamily(cycles('pitchfork'));
-  const bp = C.poSpecial(pts).filter(s => s.type === 'BP');
+  const bp = C.poSpecial(pts).filter(s => s.type === 'BPC');
   assert.equal(bp.length, 1, 'one branch point');
   near(bp[0].p, 0, 1e-3, 'BP at mu = 0');
   const ns = C.poSwitch(M, pi, pts, bp[0].t < 0.5 ? bp[0].k : bp[0].k + 1, xsig, o);
@@ -41,7 +41,7 @@ test('periodic orbits: switching at a pitchfork of cycles gives both new familie
 
 test('periodic orbits: at a transcritical of cycles the new family exchanges stability with the old', () => {
   const { M, pi, o, pts, xsig } = cycleFamily(cycles('transcritical'));
-  const bp = C.poSpecial(pts).find(s => s.type === 'BP');
+  const bp = C.poSpecial(pts).find(s => s.type === 'BPC');
   assert.ok(bp, 'a branch point');
   near(bp.p, 0, 1e-3, 'BP at mu = 0');
   const ns = C.poSwitch(M, pi, pts, bp.t < 0.5 ? bp.k : bp.k + 1, xsig, o);
@@ -78,8 +78,10 @@ test('periodic orbits in the page: Switch on a cycle BP by script', async () => 
     await P.example('cycpf');
     await P.run('view bif\nbifpar mu -0.5 0.6\nlimitcycle');
     ok(P);
-    const bp = J(P, "allSpecial().filter(s=>s.cyc&&s.type==='BP').map(s=>[s.label,s.p])");
+    const bp = J(P, "allSpecial().filter(s=>s.cyc&&s.type==='BPC').map(s=>[s.label,s.p])");
     assert.equal(bp.length, 1);
+    assert.equal(bp[0][0], 'BPC1');
+    assert.equal(J(P, "allSpecial().filter(s=>s.cyc&&s.type==='BP').length"), 0, 'no BP label on cycles');
     near(bp[0][1], 0, 2e-3, 'BP of cycles at mu = 0');
     await P.run(`switch ${bp[0][0]}`);
     ok(P);

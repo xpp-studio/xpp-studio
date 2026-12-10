@@ -268,7 +268,7 @@ table.sp tr:hover td{background:var(--surface-2)}
 table.sp tr.grp{cursor:default}
 table.sp tr.grp td,table.sp tr.grp:hover td{font:600 11px var(--f-cond);letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);text-align:left;padding:6px 4px 3px;border-bottom:1px solid var(--line)}
 .tag{font-weight:600}
-.tag.HB{color:var(--hb)} .tag.LP{color:var(--lp)} .tag.BP{color:var(--bp)}
+.tag.HB{color:var(--hb)} .tag.LP{color:var(--lp)} .tag.BP,.tag.BPC{color:var(--bp)}
 .tag.BT{color:var(--bt)} .tag.CP{color:var(--cp)} .tag.ZH{color:var(--zh)}
 .tag.PD{color:var(--pd)} .tag.NS{color:var(--ns)} .tag.R1{color:var(--bt)} .tag.R2{color:var(--cp)} .tag.LPPD{color:var(--zh)}
 .lg.lp{border-top-color:var(--lp)} .lg.hb{border-top-color:var(--hb)} .lg.pd{border-top-color:var(--pd)} .lg.po{border-top-color:var(--po)}
@@ -2459,7 +2459,7 @@ function poSwitch(M,pi,pts,k,xsig,o){
     const mult=poMultipliers(res.R.Phi,res.R.lnDet);M.setParam(pi,res.u[N-1]);const f=poPhaseVec(M,res.u,m);M.setParam(pi,pt.p);
     return[1,-1].map(dir=>{
       const st={M,pi,u:Float64Array.from(res.u),tau:Float64Array.from(t0,v=>v*dir),sys:{...sys,sig:Float64Array.from(sig),xh:Float64Array.from(res.u.subarray(0,m*n)),v:Float64Array.from(f)},o,ds:Math.min(o.ds,Math.abs(ds)),v:Float64Array.from(f),pts:[],done:null,xsig:Array.from(xsig),Tmax:o.Tmax};
-      poRecord(st,res.u,res.R,mult,{start:'BP'});return st;});
+      poRecord(st,res.u,res.R,mult,{start:'BPC'});return st;});
   }
   throw new Error('no second family of orbits was found next to this point. Check that a multiplier really passes through +1 there without a fold');
 }
@@ -2624,7 +2624,7 @@ function poSpecial(pts){
   // just after a Hopf or period-doubling start a multiplier sits at the unit circle, so skip a few points there
   const s0=pts.length?pts[0].start:null,off=s0==='HB'||s0==='PD'?Math.min(3,pts.length):0,P=pts.slice(off);
   if(P.length<2)return[];
-  const REN={LP:'LPC',NS:'TR',PD:'PD',BP:'BP'},planar=P[0].x.length<=2;
+  const REN={LP:'LPC',NS:'TR',PD:'PD',BP:'BPC'},planar=P[0].x.length<=2;
   // a planar flow is orientable: its nontrivial multiplier is positive, so PD or TR there can only be numerical noise
   return findSpecialMap(P).filter(s=>!(planar&&(s.type==='PD'||s.type==='NS'))).map(s=>({...s,type:REN[s.type],k:s.k+off,T:P[s.k].T+s.t*(P[s.k+1].T-P[s.k].T)}));
 }
@@ -4881,7 +4881,7 @@ function drawPoints(ctx,m,xs,ys,r,fr){
     const key=Math.round(x*2)*20000+Math.round(y*2);if(seen.has(key))continue;seen.add(key);ctx.rect(x-r,y-r,2*r,2*r);any=true;}
   if(any)ctx.fill();
 }
-const SPC={HB:'hb',LP:'lp',BP:'bp',PD:'pd',NS:'ns',BT:'bt',CP:'cp',ZH:'zh',R1:'bt',R2:'cp',LPPD:'zh',LPC:'lp',TR:'ns',CPC:'cp',GH:'hb'};
+const SPC={HB:'hb',LP:'lp',BP:'bp',BPC:'bp',PD:'pd',NS:'ns',BT:'bt',CP:'cp',ZH:'zh',R1:'bt',R2:'cp',LPPD:'zh',LPC:'lp',TR:'ns',CPC:'cp',GH:'hb'};
 const spColor=t=>TK[SPC[t]]||TK.ink;
 // two-parameter curve colours: the person can override each; null means follow the theme
 const TPC=[{k:'LP',label:'fold (LP)',tok:'lp'},{k:'PD',label:'period doubling (PD)',tok:'pd',map:true},
@@ -7027,12 +7027,12 @@ function refreshSpecial(){
   // the points are grouped under a heading for each value of the second parameter of the pair
   const j2=bifSec(),grouped=j2>=0;if(grouped){const g=sp.map((s,k)=>({s,k,v:bifGroupOf(s)}));g.sort((a,b)=>(a.v-b.v)||a.k-b.k);sp.splice(0,sp.length,...g.map(q=>q.s));}
   $('#spCount').textContent=sp.length?String(sp.length):'';
-  if(!sp.length){box.replaceChildren(el('p',{class:'empty',text:M.discrete?'Folds (LP), period doublings (PD) and Neimark–Sacker points (NS) found during continuation are listed here.':'Folds (LP), Hopf points (HB) and branch points (BP) of equilibria, and folds (LPC), period doublings (PD) and torus points (TR) of periodic orbits, are listed here.'}));return;}
+  if(!sp.length){box.replaceChildren(el('p',{class:'empty',text:M.discrete?'Folds (LP), period doublings (PD) and Neimark–Sacker points (NS) found during continuation are listed here.':'Folds (LP), Hopf points (HB) and branch points (BP) of equilibria, and folds (LPC), period doublings (PD), torus points (TR) and branch points (BPC) of periodic orbits, are listed here.'}));return;}
   const tb=el('table',{class:'sp'});
   tb.append(el('tr',null,el('th',{text:'Pt'}),el('th',{text:M.parNames[S.bif.pi]}),el('th',{text:(S.bif.mode||'var')==='var'?M.varNames[vi]:bifYName()}),el('th',{text:'Period'})));
   tb.firstChild.append(el('th',{text:''}));
   const per=s=>{if(s.conn)return'∞';const N=(s.br&&s.br.period)||1;return s.cyc?fmt(s.T,4):(s.type==='HB'||s.type==='NS')&&s.omega>0?fmt(2*Math.PI/s.omega,4):s.type==='PD'?String(2*N):N>1?String(N):'—';};
-  const NAMES={HB:'Hopf',LP:'fold',BP:'branch-point',PD:'period-doubling',NS:'Neimark–Sacker',LPC:'fold-of-cycles',TR:'torus'};
+  const NAMES={HB:'Hopf',LP:'fold',BP:'branch-point',PD:'period-doubling',NS:'Neimark–Sacker',LPC:'fold-of-cycles',TR:'torus',BPC:'branch-point-of-cycles'};
   const btn=(text,title,fn)=>el('button',{class:'btn small',text,title,onclick:ev=>{ev.stopPropagation();fn();}});
   let lastGrp;
   sp.forEach(s=>{
@@ -7045,7 +7045,7 @@ function refreshSpecial(){
     if(!s.cyc&&!s.bvp&&M.discrete&&s.type==='PD')acts.append(btn('Double','Follow the period-doubled orbits (the next iterate of the map)',()=>runSwitch(s,true)));
     if(!s.cyc&&!s.bvp&&s.type==='HB'&&!M.discrete)acts.append(btn('Cycles','Continue the periodic orbits born at this Hopf point',()=>runPOFromHopf(s)));
     if(s.cyc&&s.type==='PD')acts.append(btn('Double','Switch to the period-doubled branch of orbits',()=>runPODouble(s)));
-    if(s.cyc&&s.type==='BP')acts.append(btn('Switch','Follow the other family of periodic orbits through this branch point',()=>runPOSwitch(s)));
+    if(s.cyc&&s.type==='BPC')acts.append(btn('Switch','Follow the other family of periodic orbits through this branch point',()=>runPOSwitch(s)));
     if(s.bvp&&s.type==='BP')acts.append(btn('Switch','Follow the other branch of solutions of the boundary value problem through this branch point',()=>runBvpSwitch(s)));
     if(s.cyc&&s.type!=='OR'&&followSp(s)&&M.parNames.length>1)follow.push(btn('Follow','Continue this bifurcation of cycles in two parameters',()=>runTwoPar(s)));
     if(s.conn){if(M.parNames.length>1)follow.push(btn('Follow',`Follow this ${s.type==='HOM'?'homoclinic':'heteroclinic'} orbit in two parameters (Parameter 2 of the Two-parameter view)`,()=>runTwoPar(s)));
@@ -8280,7 +8280,7 @@ const CMDS={
   tp3d:{help:'tp3d on|off — two-parameter curves in a 3D box over the third parameter',run:a=>{if(onoff(a[0],S.tp.three)!==S.tp.three)$('#tgTp3').click();}},
   period:{help:'period N [minimal] — for maps, continue orbits of period N (fixed points of the N-th iterate); minimal: only orbits whose least period is N',run:a=>{const n=scrNum(a[0],'N');if(!S.M.discrete)throw new Error('period is for maps');fire('#bPer',n);
     const m=String(a[1]||'').toLowerCase();if(m&&!/^min(imal)?$/.test(m))throw new Error('use period N or period N minimal');$('#bMinPer').checked=!!m;S.bif.minPer=!!m;}},
-  switch:{help:'switch BP1 — follow the other branch through a branch point: of equilibria or fixed points, of periodic orbits, or of a boundary value problem',run:async a=>{const sp=findSpecialLabel(a[0]);if(sp.type!=='BP')throw new Error(`${sp.label} is not a branch point`);
+  switch:{help:'switch BP1 — follow the other branch through a branch point: of equilibria or fixed points, or of a boundary value problem (BP), or of periodic orbits (BPC, as switch BPC1)',run:async a=>{const sp=findSpecialLabel(a[0]);if(sp.type!=='BP'&&sp.type!=='BPC')throw new Error(`${sp.label} is not a branch point`);
     if(sp.cyc){const n=S.bif.cycles.length;runPOSwitch(sp);await waitIdle();if(S.bif.cycles.length===n)throw new Error($('#status').textContent);return;}
     if(sp.bvp){const n=S.bif.bvps.length;await runBvpSwitch(sp);await waitIdle();if(S.bif.bvps.length===n)throw new Error($('#status').textContent);return;}
     const n=S.bif.branches.length;runSwitch(sp,false);if(S.bif.branches.length===n)throw new Error($('#status').textContent);}},
