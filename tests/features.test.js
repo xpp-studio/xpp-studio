@@ -369,7 +369,7 @@ test('Reset all forgets everything stored and starts afresh; About names the ver
     assert.equal(P.app("Object.keys(localStorage).filter(k=>k.startsWith('xpps-')&&k!=='xpps-text'&&k!=='xpps-script'&&k!=='xpps-ani').length"), 0, 'stored choices are forgotten');
     assert.match(P.status(), /Reset/);
     P.$('#aboutBtn').click();
-    assert.equal(P.$('#aboutTitle').textContent, 'XPP Studio v1.5');
+    assert.equal(P.$('#aboutTitle').textContent, 'XPP Studio v1.6');
   } finally { P.close(); }
 });
 

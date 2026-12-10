@@ -1,0 +1,14 @@
+# Euler buckling of an elastic rod (boundary value problem with branch points)
+# u'' + lam sin(u) = 0, u(0) = u(1) = 0: u is the angle of the rod, lam the load.
+# The straight rod u = 0 is a solution for every load; it buckles at the branch
+# points lam = (k pi)^2. In the Bifurcation view press Continue BVP, then Switch
+# on BP1 to follow the buckled rod (both ways round).
+u'=v
+v'=-lam*sin(u)
+b u
+b u'
+par lam=5
+init u=0,v=0
+#@range lam 5 45
+@ total=1,dt=0.01
+done

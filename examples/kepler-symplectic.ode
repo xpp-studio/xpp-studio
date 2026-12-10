@@ -1,0 +1,17 @@
+# Kepler problem: a planet on an eccentric orbit (symplectic integration)
+# q = position, p = momentum, H = |p|^2/2 - 1/|q| (energy), L = q1 p2 - q2 p1.
+# Eccentricity 0.6, period 2*pi. The symplectic Gauss-Legendre method keeps
+# H close to its start and L exactly, for as long as you integrate. Change the
+# method in the Numerics tab to Runge-Kutta 4 with the same dt: the energy
+# drains away and the orbit spirals in. Plot H or L in the time course to see it.
+q1'=p1
+q2'=p2
+p1'=-q1/r^3
+p2'=-q2/r^3
+r=sqrt(q1^2+q2^2)
+aux H=(p1^2+p2^2)/2-1/r
+aux L=q1*p2-q2*p1
+init q1=0.4,q2=0,p1=0,p2=2
+@ meth=symplect,dt=0.1,total=1000,xp=q1,yp=q2
+@ xlo=-1.9,xhi=0.7,ylo=-1,yhi=1
+done

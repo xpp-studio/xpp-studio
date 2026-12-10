@@ -7,7 +7,7 @@
 <!--
   XPP Studio — a browser workbench for ODEs, maps and stochastic models that reads XPPAUT .ode files.
   Copyright (C) 2026 the XPP Studio authors.
-  This version (v1.5, December 2026): Peter Ashwin and Bard Ermentrout, in collaboration with Claude Opus 5.5 (Anthropic).
+  This version (v1.6, December 2026): Peter Ashwin and Bard Ermentrout, in collaboration with Claude Opus 5.5 (Anthropic).
   SPDX-License-Identifier: GPL-3.0-or-later
 
   This program is free software: you can redistribute it and/or modify it under the terms of the
@@ -111,7 +111,7 @@ select{padding-right:4px}
 .scrlog:empty{display:none}
 /* the Record button keeps one width (Record / ● Recording) so the buttons beside it do not move when it is pressed */
 #scrRec{width:104px;justify-content:center;flex:none}
-#scrRec[aria-pressed=true]{color:var(--err);border-color:var(--err)}
+#scrRec[aria-pressed=true]{background:var(--surface);color:var(--err);border-color:var(--err)}
 #scrRun{flex:none}
 .popbtn{padding:3px 7px;font-size:15px;line-height:1;flex:none}
 /* pop-out editor: the equations or the script in a large window over the page */
@@ -135,7 +135,6 @@ select{padding-right:4px}
 .scrfiles .scrf .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scrfiles .scrf .sz{color:var(--muted)}
 .scrfiles .scrf .btn{padding:1px 8px;font-size:11.5px}
 .scrlog .d{color:var(--muted)}.scrlog .e{color:var(--err)}.scrlog .w{color:var(--accent)}.scrlog .o{color:var(--ink)}.scrlog .h{color:var(--ink);padding:1px 0}
-#scrRec[aria-pressed=true]{color:var(--err);border-color:var(--err)}
 #aniText{flex:1;min-height:260px;width:100%;resize:none;font:12.5px/1.6 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:10px 12px;tab-size:2;white-space:pre;overflow:auto}
 #odeText{flex:1;min-height:300px;width:100%;resize:none;font:12.5px/1.6 var(--f-mono);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:10px 12px;tab-size:2;white-space:pre;overflow:auto}
 .msgs{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
@@ -168,6 +167,12 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .seg button{border:0;background:none;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink-2)}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);font-weight:500}
+/* sub-tabs inside a side tab (Numerics: Integration and Continuation) */
+.subtabs{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface-2);flex:none}
+.subtabs button{flex:1;border:0;background:none;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.subtabs button+button{border-left:1px solid var(--line)}
+.subtabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);font-weight:500}
+.ntab{display:flex;flex-direction:column;gap:10px}
 .axes{display:flex;gap:6px;align-items:center}
 .axes select{font-family:var(--f-mono);font-size:12.5px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--ink-2)}
@@ -231,6 +236,8 @@ body.running{cursor:progress}
 .mk.stable{background:var(--ink)}
 .mk.saddle{border-radius:2px;background:linear-gradient(135deg,transparent 42%,var(--ink) 42% 58%,transparent 58%)}
 .eqx,.eqev{font:11.5px/1.45 var(--f-mono);color:var(--ink-2);word-break:break-word}
+.eqmore{cursor:pointer}.eqmore:hover{color:var(--accent)}
+.eqall{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start;max-height:65vh;overflow:auto}
 .eqev{color:var(--muted)}
 .eqact{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
 .tl{display:flex;flex-direction:column;gap:2px}
@@ -261,7 +268,7 @@ table.sp tr:hover td{background:var(--surface-2)}
 table.sp tr.grp{cursor:default}
 table.sp tr.grp td,table.sp tr.grp:hover td{font:600 11px var(--f-cond);letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);text-align:left;padding:6px 4px 3px;border-bottom:1px solid var(--line)}
 .tag{font-weight:600}
-.tag.HB{color:var(--hb)} .tag.LP{color:var(--lp)} .tag.BP{color:var(--bp)}
+.tag.HB{color:var(--hb)} .tag.LP{color:var(--lp)} .tag.BP,.tag.BPC{color:var(--bp)}
 .tag.BT{color:var(--bt)} .tag.CP{color:var(--cp)} .tag.ZH{color:var(--zh)}
 .tag.PD{color:var(--pd)} .tag.NS{color:var(--ns)} .tag.R1{color:var(--bt)} .tag.R2{color:var(--cp)} .tag.LPPD{color:var(--zh)}
 .lg.lp{border-top-color:var(--lp)} .lg.hb{border-top-color:var(--hb)} .lg.pd{border-top-color:var(--pd)} .lg.po{border-top-color:var(--po)}
@@ -361,7 +368,7 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
         <button class="btn" id="copyOde">Copy text</button>
         <button class="btn" id="writeState" title="Write the current parameter values, initial conditions, numerical settings, plot axes and window into the text below">Write state</button>
         <div class="spacer"></div>
-        <button class="btn primary" id="applyBtn" title="Ctrl/⌘ + Enter">Apply</button>
+        <button class="btn" id="applyBtn" title="Ctrl/⌘ + Enter">Apply</button>
         <button class="btn small popbtn" id="odePop" title="Edit the equations in a large window (Esc closes it)" aria-label="Edit the equations in a large window">⤢</button>
       </div>
       <textarea id="odeText" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="ODE file"></textarea>
@@ -433,6 +440,8 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
       <p class="note">Clicking the phase plane also sets the initial condition. Variables off the plotted plane keep these values, and nullclines are drawn on that slice.</p>
     </section>
     <section class="tabbody" id="tab-num" hidden>
+      <div class="subtabs" role="tablist" aria-label="Numerics"><button type="button" role="tab" data-ntab="int" aria-selected="true">Integration</button><button type="button" role="tab" data-ntab="cont" aria-selected="false">Continuation</button></div>
+      <div class="ntab" id="numInt">
       <div class="ffield"><label for="nMeth">Method</label><select id="nMeth"><option value="rk4">Runge–Kutta 4 (fixed step)</option><option value="dp45">Dormand–Prince 4(5) adaptive</option><option value="ros23">Rosenbrock 2(3), stiff (adaptive)</option><option value="symp">Gauss–Legendre 4, symplectic (fixed step)</option><option value="euler">Euler</option><option value="discrete">Discrete map (iterate)</option></select></div>
       <div class="ffield"><label for="nTotal" id="lblTotal">Total time</label><input type="number" id="nTotal" step="any"></div>
       <div class="ffield"><label for="nT0" title="Start time: each run goes from t0 to t0 + Total time (XPP's T0)">Start time t0</label><input type="number" id="nT0" step="any"></div>
@@ -452,6 +461,9 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
       <div class="ffield poirow"><label for="nPoiSgn" title="+1: crossings with the variable increasing (for Max/min: maxima); −1: decreasing (minima); 0: both">Direction</label><select id="nPoiSgn"><option value="1">+1 up / maxima</option><option value="-1">−1 down / minima</option><option value="0">0 both</option></select></div>
       <div class="ffield poirow"><label for="nPoiStop" title="End each run at its first point on the section">Stop on section</label><input type="checkbox" id="nPoiStop" style="justify-self:start"></div>
       <p class="note poirow" style="margin:0">The points are drawn as dots. In the file: <code>@ poimap=section, poivar=x, poipln=0, poisgn=1, poistop=0</code>; in a script: <code>num poimap=section poivar=x poipln=0</code>.</p>
+      <p class="note">Tolerance applies to the adaptive methods; for them dt is the largest step. Integration stops when any variable exceeds the bound. Shift-click in the phase plane integrates both forward and backward.</p>
+      </div>
+      <div class="ntab" id="numCont" hidden>
       <div class="sech" style="margin-top:6px"><span class="lbl">Continuation</span><button class="btn small" id="cContReset" style="margin-left:auto" title="Put the continuation steps and point limits back to this model's defaults: the values its .ode file sets, otherwise the built-in ones">Defaults</button></div>
       <p class="note" style="margin:0">As in XPP's AUTO numerics menu. Leave a box empty for the automatic choice. The file can set these with <code>@ ds, dsmin, dsmax, nmax, ntst, parmin, parmax</code>, and the tolerances below with <code>@ eqtol, potol, tptol, restol, itmax, tgrow</code>.</p>
       <div class="ffield"><label for="cDs" title="Initial (and typical) arclength step for equilibrium branches; also in the Bifurcation panel">Ds</label><input type="number" id="cDs" step="any" min="0"></div>
@@ -472,12 +484,12 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
       <div class="ffield"><label for="cResTol" title="Largest residual of the equations at an accepted point (for orbits, relative to their size). Default 1e-6">Residual tol</label><input type="number" id="cResTol" step="any" min="0"></div>
       <div class="ffield"><label for="cItMax" title="Most Newton iterations in each step before the step is halved (AUTO's ITNW). Automatic: 15 for equilibria, 14 for orbits and two-parameter curves, 12 for curves of cycles">Newton iterations</label><input type="number" id="cItMax" step="1" min="2" max="100" placeholder="auto (12–15)"></div>
       <div class="ffield"><label for="cTGrow" title="A branch of periodic orbits stops when the period grows to this many times its starting value: the orbits are then probably approaching a homoclinic orbit. Default 40">Period growth stop</label><input type="number" id="cTGrow" step="any" min="1.5"></div>
-      <p class="note">Tolerance applies to the adaptive methods; for them dt is the largest step. Integration stops when any variable exceeds the bound. Shift-click in the phase plane integrates both forward and backward.</p>
+      </div>
     </section>
     <section class="tabbody" id="tab-scr" hidden>
       <div class="row">
         <button class="btn primary" id="scrRun" style="min-width:92px;justify-content:center" title="Run the script from the top (Ctrl+Enter); while stepping, run the rest of it">Run</button>
-        <button class="btn" id="scrStep1" title="Run the next command only (Ctrl+Shift+Enter). The next command is marked in the script, which you can edit between steps.">Step</button>
+        <button class="btn primary" id="scrStep1" title="Run the next command only (Ctrl+Shift+Enter). The next command is marked in the script, which you can edit between steps.">Step</button>
         <button class="btn small" id="scrRestart" hidden title="Go back to the first command; the next Step starts from the top">Restart</button>
         <span class="spacer" style="flex:1"></span>
         <button class="btn small popbtn" id="scrPop" title="Edit the script in a large window (Esc closes it)" aria-label="Edit the script in a large window">⤢</button>
@@ -485,7 +497,6 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
       <!-- Record comes first in its own row, above the script, so buttons that appear and disappear never move it -->
       <div class="row">
         <button class="btn small" id="scrRec" aria-pressed="false" title="Write what you do in the interface into the script">Record</button>
-        <button class="btn small" id="scrEx" title="Replace the script with the Morris–Lecar example">Example</button>
         <button class="btn small" id="scrInsert" title="Store the script in the equations as #@do lines, with its comments (as #@do # …) and a first comment line giving the version of XPP Studio, so the .ode file carries its own figures">Put in .ode</button>
         <button class="btn small" id="scrOde" hidden title="Put the script stored in the equations (its #@do lines, comments included) into the script box, ready to Run or Step">Load script from .ode</button>
         <button class="btn small" id="scrRestore" hidden title="Put back the script that was cleared when the model changed">Restore old script</button>
@@ -595,6 +606,7 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
           <label id="wXl" for="wXlo">x</label><input id="wXlo" type="number" step="any" aria-label="x minimum"><input id="wXhi" type="number" step="any" aria-label="x maximum">
           <label id="wYl" for="wYlo">y</label><input id="wYlo" type="number" step="any" aria-label="y minimum"><input id="wYhi" type="number" step="any" aria-label="y maximum">
         </div>
+        <div class="wgrid" id="wPanels" hidden></div>
         <p class="note" id="wMsg">These limits stay put when new results arrive. Fit releases them.</p>
         <div class="row"><button type="button" class="btn small" id="wClose">Close</button><span class="spacer"></span><button type="submit" class="btn small primary" id="wApply">Apply</button></div>
       </form></div>
@@ -620,7 +632,7 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
           <label for="bSlowN" id="lblSlow" hidden title="hi-slo-lo: on each periodic orbit, the points where the phase-space speed has a local minimum below this percentage of the fastest speed on the orbit (5% by default), at most this many, slowest first. They mark where the orbits linger: near an equilibrium (a homoclinic orbit) or the ghost of one (a SNIC). A point is drawn solid where the speed is zero and fades out towards the threshold, so the slowest stand out."><span style="color:var(--zh)">●</span> Slow points</label><div id="slowRow" hidden title="hi-slo-lo: on each periodic orbit, the points where the phase-space speed has a local minimum below this percentage of the fastest speed on the orbit (5% by default), at most this many, slowest first. They mark where the orbits linger: near an equilibrium (a homoclinic orbit) or the ghost of one (a SNIC). A point is drawn solid where the speed is zero and fades out towards the threshold, so the slowest stand out.">≤ <input type="number" id="bSlowN" min="1" max="8" step="1" value="2" aria-label="Most slow points on each orbit">, speed&lt;<input type="number" id="bSlowR" min="0" max="100" step="any" value="5" aria-label="Threshold, as a percentage of the fastest speed on the orbit">% of max</div>
         </div>
         
-        <div class="row"><button class="btn primary" id="bBvp" hidden title="Follow the solution of the boundary value problem as the parameter changes: pseudo-arclength continuation in the initial values and the parameter, so it turns round folds">Continue BVP</button><button class="btn primary" id="bRun">Continue equilibria</button><button class="btn" id="bSweep" title="XPP-style range integration">Sweep parameter</button><button class="btn" id="bPO" title="Continue the limit cycle that the active trajectory has settled onto">Limit cycle</button><button class="btn" id="bSkip" hidden title="End this direction or branch and carry on with the rest (Esc). Shift+Esc stops everything.">Skip direction</button></div>
+        <div class="row"><button class="btn primary" id="bBvp" hidden title="Follow the solution of the boundary value problem as the parameter changes: pseudo-arclength continuation in the initial values and the parameter, so it turns round folds">Continue BVP</button><button class="btn" id="bRun">Continue equilibria</button><button class="btn" id="bSweep" title="XPP-style range integration">Sweep parameter</button><button class="btn" id="bPO" title="Continue the limit cycle that the active trajectory has settled onto">Limit cycle</button><button class="btn" id="bSkip" hidden title="End this direction or branch and carry on with the rest (Esc). Shift+Esc stops everything.">Skip direction</button></div>
         <div class="row"><button class="btn small" id="bClear">Clear diagram</button><button class="btn small" id="bDel" disabled title="Delete the curve you selected by clicking it (Delete key)">Delete curve</button><span class="note" id="bNote"></span></div>
         <div class="prog" id="bProg" hidden><i></i></div>
         <div id="cSec" hidden>
@@ -2401,6 +2413,55 @@ function poDouble(M,pi,pts,k,xsig,o){
   st.pts.push({p:pt.p,T:T2,xs:Float64Array.from(u2.subarray(0,m2*n)),x:Float64Array.from(u2.subarray(0,n)),mx:Float64Array.from(pt.mx),mn:Float64Array.from(pt.mn),m:m2,eig:[],nur:0,nurn:0,nuc:0,stable:null,start:'PD'});
   return st;
 }
+// The null space of J (rows × N, rank N−2 at a branch point) is spanned by the tangent tau of the branch we came along
+// and one more direction: found by inverse iteration on JᵀJ, with the tau direction lifted out of the way.
+function secondNull(J,tau){
+  const N=tau.length,A=[];for(let i=0;i<N;i++)A.push(new Float64Array(N));
+  for(const r of J)for(let i=0;i<N;i++){const ri=r[i];if(!ri)continue;const Ai=A[i];for(let j=0;j<N;j++)Ai[j]+=ri*r[j];}
+  let sc=0;for(let i=0;i<N;i++)sc=Math.max(sc,A[i][i]);sc=sc||1;
+  for(let i=0;i<N;i++){for(let j=0;j<N;j++)A[i][j]+=sc*tau[i]*tau[j];A[i][i]+=1e-12*sc;}
+  const D=luDec(A);if(!D)return null;
+  const proj=v=>{let d=0;for(let i=0;i<N;i++)d+=v[i]*tau[i];for(let i=0;i<N;i++)v[i]-=d*tau[i];const nn=norm(v);if(!(nn>0))return null;for(let i=0;i<N;i++)v[i]/=nn;return v;};
+  let v=proj(Float64Array.from({length:N},(_,i)=>Math.sin(1.3+1.7*i)));
+  for(let it=0;it<10&&v;it++)v=proj(luSol(D,v));
+  return v;
+}
+// Branch switching at a branch point of periodic orbits (a pitchfork or transcritical bifurcation of cycles, where a real
+// multiplier passes through +1 without a fold): the new family leaves along the second null direction of the shooting
+// system. Steps of several sizes are tried on both sides; a step that the corrector pulls back onto the old family, or
+// that lands far away, is rejected. Returns two continuation states, one for each direction along the new family, or
+// throws.
+function poSwitch(M,pi,pts,k,xsig,o){
+  poUseStiff(o.stiff);
+  const pt=pts[k],n=M.n,m=pt.m,N=m*n+2,u=new Float64Array(N);u.set(pt.xs);u[N-2]=pt.T;u[N-1]=pt.p;
+  const nb=pts[k+1]&&pts[k+1].m===m?pts[k+1]:pts[k-1]&&pts[k-1].m===m?pts[k-1]:null;
+  if(!nb)throw new Error('the orbit family is too short here to know its direction');
+  M.setParam(pi,pt.p);
+  const sig=poSig(xsig,m,pt.T,o.pmax-o.pmin),sys={m,steps:poSteps(pt.T,m,o),sig,xh:Float64Array.from(u.subarray(0,m*n)),v:poPhaseVec(M,u,m)};
+  const R=poSys(M,pi,u,sys),Js=R.J.map(row=>Array.from(row,(v,q)=>v*sig[q]));
+  // the direction of the family we came along, in the scaled variables
+  const ub=new Float64Array(N);ub.set(nb.xs);ub[N-2]=nb.T;ub[N-1]=nb.p;
+  const tau=Float64Array.from(ub,(v,q)=>(v-u[q])/sig[q]);{const nn=norm(tau);if(!(nn>0))throw new Error('no direction along the family');for(let q=0;q<N;q++)tau[q]/=nn;}
+  const z=secondNull(Js,tau);if(!z)throw new Error('the second null direction could not be found');
+  // distance (scaled) from the old family, to recognise a corrector that slid back onto it
+  const dOld=w=>{let best=Infinity;for(const q of pts){if(q.m!==m)continue;let d=((w[N-1]-q.p)/sig[N-1])**2+((w[N-2]-q.T)/sig[N-2])**2;for(let i=0;i<m*n;i++)d+=((w[i]-q.xs[i])/sig[i])**2;best=Math.min(best,Math.sqrt(d));}return best;};
+  const pr=o.pmax-o.pmin;
+  for(const sgn of[1,-1])for(const dl of[0.05,0.02,0.1,0.008,0.2]){
+    const ds=sgn*dl,up=Float64Array.from(u,(v,q)=>v+ds*z[q]*sig[q]);
+    if(!(up[N-2]>0))continue;
+    sys.xh=Float64Array.from(u.subarray(0,m*n));sys.v=poPhaseVec(M,u,m);
+    const res=poCorrect(M,pi,up,sys,{tau:z,uprev:u,ds});M.setParam(pi,pt.p);
+    if(!res)continue;
+    if(Math.abs(res.u[N-1]-pt.p)>0.1*pr)continue;           // ran off to a distant orbit
+    if(dOld(res.u)<0.3*dl)continue;                           // back on the family we came from
+    const t0=poTangent(res.R,sig,z);if(!t0)continue;
+    const mult=poMultipliers(res.R.Phi,res.R.lnDet);M.setParam(pi,res.u[N-1]);const f=poPhaseVec(M,res.u,m);M.setParam(pi,pt.p);
+    return[1,-1].map(dir=>{
+      const st={M,pi,u:Float64Array.from(res.u),tau:Float64Array.from(t0,v=>v*dir),sys:{...sys,sig:Float64Array.from(sig),xh:Float64Array.from(res.u.subarray(0,m*n)),v:Float64Array.from(f)},o,ds:Math.min(o.ds,Math.abs(ds)),v:Float64Array.from(f),pts:[],done:null,xsig:Array.from(xsig),Tmax:o.Tmax};
+      poRecord(st,res.u,res.R,mult,{start:'BPC'});return st;});
+  }
+  throw new Error('no second family of orbits was found next to this point. Check that a multiplier really passes through +1 there without a fold');
+}
 /* --- two-parameter curves of cycle bifurcations: LPC (fold of cycles) and PDC (period doubling of cycles) ---
    unknowns u = [x_0..x_{m-1}, T, p1, p2]; equations: shooting, phase, test function g = 0, arclength.
    g comes from a bordered system on A = d(shooting, phase)/d(x,T) for LPC, or on the anti-periodic
@@ -2562,7 +2623,7 @@ function poSpecial(pts){
   // just after a Hopf or period-doubling start a multiplier sits at the unit circle, so skip a few points there
   const s0=pts.length?pts[0].start:null,off=s0==='HB'||s0==='PD'?Math.min(3,pts.length):0,P=pts.slice(off);
   if(P.length<2)return[];
-  const REN={LP:'LPC',NS:'TR',PD:'PD',BP:'BP'},planar=P[0].x.length<=2;
+  const REN={LP:'LPC',NS:'TR',PD:'PD',BP:'BPC'},planar=P[0].x.length<=2;
   // a planar flow is orientable: its nontrivial multiplier is positive, so PD or TR there can only be numerical noise
   return findSpecialMap(P).filter(s=>!(planar&&(s.type==='PD'||s.type==='NS'))).map(s=>({...s,type:REN[s.type],k:s.k+off,T:P[s.k].T+s.t*(P[s.k+1].T-P[s.k].T)}));
 }
@@ -3069,6 +3130,38 @@ init x=1,y=0
 @ xlo=-2,xhi=2,ylo=-1.5,yhi=1.5
 done
 `},
+{id:'kepler',name:'Kepler orbit (symplectic integrator)',text:`# Kepler problem: a planet on an eccentric orbit (symplectic integration)
+# q = position, p = momentum, H = |p|^2/2 - 1/|q| (energy), L = q1 p2 - q2 p1.
+# Eccentricity 0.6, period 2*pi. The symplectic Gauss-Legendre method keeps
+# H close to its start and L exactly, for as long as you integrate. Change the
+# method in the Numerics tab to Runge-Kutta 4 with the same dt: the energy
+# drains away and the orbit spirals in. Plot H or L in the time course to see it.
+q1'=p1
+q2'=p2
+p1'=-q1/r^3
+p2'=-q2/r^3
+r=sqrt(q1^2+q2^2)
+aux H=(p1^2+p2^2)/2-1/r
+aux L=q1*p2-q2*p1
+init q1=0.4,q2=0,p1=0,p2=2
+@ meth=symplect,dt=0.1,total=1000,xp=q1,yp=q2
+@ xlo=-1.9,xhi=0.7,ylo=-1,yhi=1
+done
+`},
+{id:'cycpf',name:'Pitchfork of periodic orbits (branch switching)',text:`# A pitchfork of periodic orbits (branch switching on cycles)
+# A limit cycle of radius 1 in (x, y) drives z' = (mu + a x) z - z^3. The cycle with
+# z = 0 changes stability at mu = 0, where two new families of cycles (z > 0 and
+# z < 0) are born. Integrate, press Limit cycle in the Bifurcation view, then
+# Switch on the branch point BP1 of the orbits.
+x'=x-y-x*(x^2+y^2)
+y'=x+y-y*(x^2+y^2)
+z'=(mu+a*x)*z-z^3
+par mu=-0.5,a=0.5
+init x=1,y=0,z=0.1
+#@range mu -0.5 0.6
+@ total=60,dt=0.02,xp=x,yp=z
+done
+`},
 {id:'duffpoi',name:'Forced Duffing: Poincaré section (strange attractor)',text:`# Forced Duffing oscillator: Poincare section of the strange attractor
 # x'' + d x' - x + x^3 = f cos(th), th' = om (Guckenheimer and Holmes)
 # The forcing phase th is a periodic variable, and the Poincare map keeps
@@ -3186,6 +3279,21 @@ init x=0.5
 @ total=200,dt=0.05,vmaxpts=1000
 done
 `},
+{id:'buckle',name:'Euler buckling (boundary value problem, branch points)',text:`# Euler buckling of an elastic rod (boundary value problem with branch points)
+# u'' + lam sin(u) = 0, u(0) = u(1) = 0: u is the angle of the rod, lam the load.
+# The straight rod u = 0 is a solution for every load; it buckles at the branch
+# points lam = (k pi)^2. In the Bifurcation view press Continue BVP, then Switch
+# on BP1 to follow the buckled rod (both ways round).
+u'=v
+v'=-lam*sin(u)
+b u
+b u'
+par lam=5
+init u=0,v=0
+#@range lam 5 45
+@ total=1,dt=0.01
+done
+`},
 {id:'bratu',name:'Bratu boundary value problem (shooting)',text:`# Bratu's boundary value problem: u'' = -lam*exp(u), u(0)=u(1)=0
 # Turn on Solve BVP above the plot: Newton's method adjusts the initial values u(0), u'(0) until both boundary conditions
 # are zero, and solves again as you move the lam slider. In the Bifurcation view (range 0 to 4) choose Plot: up and
@@ -3244,7 +3352,7 @@ done
 /* ======================= state ======================= */
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
-const VERSION='1.5';   // shown in About, and written into .ode files with saved settings and scripts
+const VERSION='1.6';   // shown in About, and written into .ode files with saved settings and scripts
 const S={
   M:null,spec:null,view:'pp',tab:'par',bvp:false,bvpOk:null,bvpX:null,bvpPar:null,
   pp:{xi:0,yi:1,win:{xlo:-1,xhi:1,ylo:-1,yhi:1},nc:true,field:false,eq:true,points:false,equal:(()=>{try{return localStorage.getItem('xpps-equal')==='1';}catch(e){return false;}})(),eqExpand:true},
@@ -3337,15 +3445,15 @@ function showMsgs(list){const m=$('#msgs');m.replaceChildren(...list.map(([c,t])
 // capitalisation are reported, since they were probably meant to be different.
 // A question in the page itself. The browser's confirm() is not used: where XPP Studio is shown inside another page (a
 // preview, an embedded frame) the browser may block it silently, and then the button would seem to do nothing.
-function askConfirm(title,text,okLabel){
+function askConfirm(title,text,okLabel,cancelLabel,okDefault){
   return new Promise(res=>{
     const sh=el('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title,id:'askPop'});
     const done=v=>{sh.remove();document.removeEventListener('keydown',key,true);res(v);};
     const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false);}};
-    const no=el('button',{class:'btn',text:'Cancel',onclick:()=>done(false)}),yes=el('button',{class:'btn primary',text:okLabel||'OK',onclick:()=>done(true)});
+    const no=el('button',{class:'btn',text:cancelLabel||'Cancel',onclick:()=>done(false)}),yes=el('button',{class:'btn primary',text:okLabel||'OK',onclick:()=>done(true)});
     sh.append(el('div',{class:'about'},el('h3',{text:title}),el('p',{text}),el('div',{class:'row'},el('span',{style:'flex:1'}),no,yes)));
     sh.addEventListener('click',e=>{if(e.target===sh)done(false);});document.addEventListener('keydown',key,true);
-    document.body.append(sh);no.focus();
+    document.body.append(sh);(okDefault?yes:no).focus();
   });
 }
 // Reset all: forget everything this page has stored in the browser (equations, script, table files, display choices) and
@@ -3375,18 +3483,18 @@ function askKeepScript(oldTitle,newTitle,own){
   const done=v=>{sh.remove();keepSheet=null;document.removeEventListener('keydown',key,true);
     if(v==='keep'){status('Script kept: it was written for '+oldTitle+', so check that its commands suit '+newTitle);return;}
     SCRIPT.cleared=ta.value;$('#scrRestore').hidden=false;
-    if(v==='own'){ta.value=`# the script stored in the .ode file (its #@do lines)\napply\n${own}\n`;status('Script replaced by the one stored in the equations; Restore old script brings the old one back');}
+    if(v==='own'){loadOdeScript(own);$('#scrRestore').hidden=false;status('Script replaced by the one stored in the equations; Restore old script brings the old one back');return;}
     else{ta.value='';status('Script cleared; Restore old script in the Script tab brings it back');}
     store.set('xpps-script',ta.value);SCRIPT.stepper=null;$('#scrRestart').hidden=true;scrMark(null);};
   const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done('keep');}};
-  const keep=el('button',{class:'btn primary',text:'Keep the script',onclick:()=>done('keep')});
+  const keep=el('button',{class:own?'btn':'btn primary',text:'Keep the script',onclick:()=>done('keep')});
+  const load=own?el('button',{class:'btn primary',text:'Load script from .ode',onclick:()=>done('own')}):null;
   sh.append(el('div',{class:'about'},el('h3',{text:'A different model: keep the script?'}),
     el('p',{text:`The Script tab holds a script that was written for ${oldTitle}. Its commands may not suit ${newTitle}.${own?' The new equations carry a script of their own (#@do lines).':''}`}),
     el('div',{class:'row'},el('span',{style:'flex:1'}),
-      ...(own?[el('button',{class:'btn',text:'Load script from .ode',onclick:()=>done('own')})]:[]),
-      el('button',{class:'btn',text:'Clear it',onclick:()=>done('clear')}),keep)));
+      el('button',{class:'btn',text:'Clear it',onclick:()=>done('clear')}),keep,load)));
   sh.addEventListener('click',e=>{if(e.target===sh)done('keep');});document.addEventListener('keydown',key,true);
-  document.body.append(sh);keep.focus();
+  document.body.append(sh);(load||keep).focus();
 }
 function caseClashes(text){
   const seen=new Map();
@@ -3476,8 +3584,14 @@ function loadModel(text,{fromUser}={}){
   $('#modelTitle').textContent=spec.title||'';
   { // a script belongs to a model: clear it when a different model is loaded (not while recording or running a script)
     const sig=(spec.title||'')+'|'+M.varNames.join(',');
-    if(S.modelSig&&S.modelSig!==sig&&!SCRIPT.running&&!SCRIPT.rec){const ta=$('#scrText');
-      if(ta&&ta.value.trim()){const oldTitle=S.modelTitle||'the previous model',own=odeScript(text).trim();setTimeout(()=>askKeepScript(oldTitle,spec.title||'this model',own),0);}}
+    // and when the loaded equations bring a script (#@do lines) not seen before, offer it, Load being the default
+    const own=odeScript(text).trim(),fresh=S.modelSig!=null&&own&&own!==S.odeSeen,ta=$('#scrText'),cur=ta?ta.value.trim():'';
+    if(S.modelSig!=null&&!SCRIPT.running&&!SCRIPT.rec&&ta&&!(own&&cur===odeScriptBody(own).trim())){
+      if(S.modelSig!==sig&&cur){const oldTitle=S.modelTitle||'the previous model';setTimeout(()=>askKeepScript(oldTitle,spec.title||'this model',own),0);}
+      else if(fresh)setTimeout(async()=>{if(SCRIPT.running||SCRIPT.rec)return;const has=$('#scrText').value.trim();
+        if(await askConfirm('This .ode file contains a script',`The equations of ${spec.title||'this model'} carry a script (#@do lines). Load it into the Script tab${has?', in place of the script there now':''}?`,'Load script','Not now',true)){
+          if(has){SCRIPT.cleared=$('#scrText').value;}loadOdeScript(own);if(has)$('#scrRestore').hidden=false;}},0);}
+    S.odeSeen=own;
     S.modelSig=sig;S.modelTitle=spec.title||'';
   }
   anModelLoaded(text,(spec.title||'')+'|'+M.varNames.join(','),msgs);odeScriptBtn();
@@ -4772,7 +4886,7 @@ function drawPoints(ctx,m,xs,ys,r,fr){
     const key=Math.round(x*2)*20000+Math.round(y*2);if(seen.has(key))continue;seen.add(key);ctx.rect(x-r,y-r,2*r,2*r);any=true;}
   if(any)ctx.fill();
 }
-const SPC={HB:'hb',LP:'lp',BP:'bp',PD:'pd',NS:'ns',BT:'bt',CP:'cp',ZH:'zh',R1:'bt',R2:'cp',LPPD:'zh',LPC:'lp',TR:'ns',CPC:'cp',GH:'hb'};
+const SPC={HB:'hb',LP:'lp',BP:'bp',BPC:'bp',PD:'pd',NS:'ns',BT:'bt',CP:'cp',ZH:'zh',R1:'bt',R2:'cp',LPPD:'zh',LPC:'lp',TR:'ns',CPC:'cp',GH:'hb'};
 const spColor=t=>TK[SPC[t]]||TK.ink;
 // two-parameter curve colours: the person can override each; null means follow the theme
 const TPC=[{k:'LP',label:'fold (LP)',tok:'lp'},{k:'PD',label:'period doubling (PD)',tok:'pd',map:true},
@@ -4906,6 +5020,11 @@ function renderTC(ctx,w,h,compact){
 // active one on top and thicker. The time axis is labelled under the bottom panel only. With Spectrum on, each panel
 // shows the power spectra of its variable instead (the frequency axis of the Spectrum window, shared; amplitude, or its
 // logarithm, fitted in each panel), with the strongest frequency of the active trajectory beside the name.
+// the vertical ranges set by hand, one for each variable, for time courses (t) and spectra (f) separately
+const pwinOf=spec=>{const P=S.tc.pwin||(S.tc.pwin={t:{},f:{}});return spec?P.f:P.t;};
+const PANEL_MAX=8,PANEL_MIN_H=40;
+// the panel under a point of the plot, when the time course shows panels
+const tcPanelAt=py=>S.view==='tc'&&S.tcPanels?S.tcPanels.find(p=>py>=p.fr.T&&py<=p.fr.T+p.fr.H)||null:null;
 function renderTCPanels(ctx,w,h,fr,act,vars,spec){
   const M=S.M,k=vars.length,gap=k>6?6:10,ph=Math.max(14,(fr.H-gap*(k-1))/k),xw=spec?S.tc.swin:S.tc.win;
   const trs=[...S.trajs.filter(q=>!q.kind&&q!==act),act];   // the active trajectory last, so it is drawn on top
@@ -4921,6 +5040,7 @@ function renderTCPanels(ctx,w,h,fr,act,vars,spec){
     if(spec&&S.tc.log)lo=Math.max(lo,hi-8);   // as in the single spectrum: eight decades below the top
     if(spec&&!S.tc.log)lo=Math.min(0,lo);
     if(hi-lo<1e-9*(1+Math.abs(hi))){const d=0.5*(1e-3+Math.abs(hi)*0.05);lo-=d;hi+=d;}else{const d=0.08*(hi-lo);lo-=spec&&!S.tc.log?0.03*(hi-lo):d;hi+=d;}
+    const own=pwinOf(spec)[vi];if(own&&own.yhi>own.ylo){lo=own.ylo;hi=own.yhi;}   // a range set by hand for this panel
     const win={xlo,xhi,ylo:lo,yhi:hi},m=mapper(pf,win);
     drawAxes(ctx,pf,win,m,j===k-1?(spec?'frequency':M.discrete?'n':'t'):'','',false,{noXLabels:j<k-1});
     clip(ctx,pf);ctx.lineJoin='round';
@@ -4931,8 +5051,11 @@ function renderTCPanels(ctx,w,h,fr,act,vars,spec){
     ctx.globalAlpha=1;ctx.restore();
     const sa=spec&&cs[cs.length-1]&&cs[cs.length-1].sp,lab=M.names[vi]+(sa&&sa.fpk>0?`  f=${fmt(sa.fpk,4)}  period ${fmt(1/sa.fpk,4)}`:'');
     ctx.fillStyle=TK['ink-2'];ctx.font='600 12px "IBM Plex Mono", ui-monospace, monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(lab,pf.L+6,pf.T+4);
-    pan.push({fr:pf,win,vi,spec:!!spec});
+    pan.push({fr:pf,win,vi,spec:!!spec,own:!!own});
   });
+  // (j) too many panels to read: say so on the plot
+  if(ph<PANEL_MIN_H){ctx.fillStyle=TK.err||'#c0392b';ctx.font='600 12px "IBM Plex Sans", system-ui, sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
+    ctx.fillText(`${k} panels are too many to read here: choose fewer variables (at most ${PANEL_MAX})`,fr.L+fr.W-4,2);}
   if(spec&&!trs.some(tr=>vars.some(vi=>spectrumOf(tr,vi)))){ctx.fillStyle=TK.muted;ctx.font='12px "IBM Plex Sans", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('The trajectories are too short for a spectrum (or contain non-finite values).',fr.L+fr.W/2,fr.T+fr.H/2);}
   S.tcPanels=pan;
 }
@@ -6201,7 +6324,7 @@ function fitPP(silent,force){
   S.pp.win=bounds(pairs)||{xlo:-1,xhi:1,ylo:-1,yhi:1};S.ver++;S.pp.eqExpand=true;
   if(!silent){computeEquilibria();refreshEqList();}
 }
-function fitTC(force){if(S.lock.tc&&!force)return;if(S.tc.h&&S.adj&&S.adj.curves[0]&&S.adj.curves[0].H&&!S.tc.st&&!S.tc.spec){const w=hFitWin();if(w)S.tc.hwin=w;return;}if(S.tc.adj&&S.adj&&!S.tc.st&&!S.tc.spec){const w=adjFitWin([...S.tc.vars]);if(w)S.tc[adjKey()]=w;return;}if(S.tc.st){const w=stFitWin(activeTraj());if(w)S.tc.stwin=w;return;}if(S.tc.spec){const sw=specFitWin(activeTraj(),[...S.tc.vars]);if(sw)S.tc.swin=sw;return;}const w=tcFitWin(activeTraj(),[...S.tc.vars]);if(w)S.tc.win=w;}
+function fitTC(force){if(S.lock.tc&&!force)return;if(S.tc.h&&S.adj&&S.adj.curves[0]&&S.adj.curves[0].H&&!S.tc.st&&!S.tc.spec){const w=hFitWin();if(w)S.tc.hwin=w;return;}if(S.tc.adj&&S.adj&&!S.tc.st&&!S.tc.spec){const w=adjFitWin([...S.tc.vars]);if(w)S.tc[adjKey()]=w;return;}if(S.tc.st){const w=stFitWin(activeTraj());if(w)S.tc.stwin=w;return;}if(S.tc.spec){const sw=specFitWin(activeTraj(),[...S.tc.vars]);if(sw)S.tc.swin=sw;return;}const w=tcFitWin(activeTraj(),[...S.tc.vars]);if(w){if(S.tc.panels&&!S.phTab){let a=Infinity,b=-Infinity;for(const tr of S.trajs){if(tr.kind||!tr.t.length)continue;a=Math.min(a,tr.t[0],tr.t[tr.t.length-1]);b=Math.max(b,tr.t[0],tr.t[tr.t.length-1]);}if(b>a){w.xlo=a;w.xhi=b;}}S.tc.win=w;}}
 // keepX {xlo,xhi}: keep the horizontal axis and fit only the vertical one, to the data in that range of the parameter
 function fitBif(force,keepX){
   if(S.lock.bif&&!force)return;
@@ -6233,6 +6356,7 @@ function fitBif(force,keepX){
 }
 function fit(){
   if(S.view in S.lock)S.lock[S.view]=false;
+  if(S.view==='tc'&&S.tc.pwin){S.tc.pwin[S.tc.spec?'f':'t']={};}
   if(S.view==='pp')fitPP(false,true);else if(S.view==='p3'){fitP3();S.p3.pan={x:0,y:0};S.p3.zoom=1;}else if(S.view==='tc')fitTC(true);else if(S.view==='tp'){if(S.tp.three){S.tp.box3=null;S.p3.pan={x:0,y:0};S.p3.zoom=1;}else fitTP(true);}else fitBif(true);
   syncWinPop();requestRender();
 }
@@ -6254,7 +6378,13 @@ const winFmt=v=>Number.isFinite(v)?String(+v.toPrecision(6)):'';
 function syncWinPop(force){
   const pop=$('#winPop');if(pop.hidden||is3())return;
   if(force&&pop.contains(document.activeElement))document.activeElement.blur();
-  const w=curWin(),[xl,yl]=winLabels();
+  const w=curWin(),[xl,yl]=winLabels(),P=S.view==='tc'&&S.tc.panels&&S.tcPanels&&S.tcPanels.length?S.tcPanels:null,wp=$('#wPanels');
+  for(const id of['#wYl','#wYlo','#wYhi'])$(id).hidden=!!P;wp.hidden=!P;
+  if(P){const sig=P.map(p=>p.vi).join(',')+(P[0].spec?'f':'t');
+    if(wp.dataset.sig!==sig||force){wp.dataset.sig=sig;wp.replaceChildren(...P.flatMap(p=>[el('label',{for:'wP'+p.vi,text:S.M.names[p.vi],title:'Vertical range of this panel; leave both empty for automatic'}),
+      el('input',{id:'wP'+p.vi,type:'number',step:'any','data-vi':p.vi,'data-k':'ylo','aria-label':S.M.names[p.vi]+' minimum',placeholder:'auto'}),
+      el('input',{type:'number',step:'any','data-vi':p.vi,'data-k':'yhi','aria-label':S.M.names[p.vi]+' maximum',placeholder:'auto'})]));}
+    for(const e of wp.querySelectorAll('input')){if(document.activeElement===e)continue;const p=P.find(q=>q.vi===+e.dataset.vi);e.value=p&&p.own?winFmt(p.win[e.dataset.k]):'';e.placeholder=p?winFmt(p.win[e.dataset.k]):'auto';}}
   $('#wXl').textContent=xl;$('#wXl').title=xl;$('#wYl').textContent=yl;$('#wYl').title=yl;
   for(const[id,k]of[['#wXlo','xlo'],['#wXhi','xhi'],['#wYlo','ylo'],['#wYhi','yhi']]){const e=$(id);if(document.activeElement!==e)e.value=winFmt(w[k]);}
 }
@@ -6266,6 +6396,13 @@ function openWinPop(on){
 function applyWinPop(){
   const g=id=>parseFloat($(id).value),w={xlo:g('#wXlo'),xhi:g('#wXhi'),ylo:g('#wYlo'),yhi:g('#wYhi')};
   const msg=$('#wMsg');
+  if(!$('#wPanels').hidden&&S.tcPanels){
+    if(!(Number.isFinite(w.xlo)&&Number.isFinite(w.xhi)&&w.xhi>w.xlo)){msg.textContent=`Give the ${winLabels()[0]} range as two numbers, the max larger than the min.`;msg.classList.add('err');return;}
+    const pw=pwinOf(S.tcPanels[0].spec),rows={};for(const e of $('#wPanels').querySelectorAll('input')){(rows[e.dataset.vi]=rows[e.dataset.vi]||{})[e.dataset.k]=e.value.trim();}
+    for(const[vi,r]of Object.entries(rows)){if(r.ylo===''&&r.yhi===''){delete pw[vi];continue;}const lo=parseFloat(r.ylo),hi=parseFloat(r.yhi);
+      if(!(Number.isFinite(lo)&&Number.isFinite(hi)&&hi>lo)){msg.textContent=`${S.M.names[vi]}: give both limits, the max larger than the min, or leave both empty for automatic.`;msg.classList.add('err');return;}pw[vi]={ylo:lo,yhi:hi};}
+    setWin({...curWin(),xlo:w.xlo,xhi:w.xhi});S.lock.tc=true;msg.textContent='Applied. Fit puts every panel back to automatic.';msg.classList.remove('err');requestRender();
+    status(`Panels: ${winLabels()[0]} ${fmt(w.xlo)} to ${fmt(w.xhi)}; vertical ranges set for ${Object.keys(pw).length} of ${S.tcPanels.length} panels`);return;}
   if(![w.xlo,w.xhi,w.ylo,w.yhi].every(Number.isFinite)){msg.textContent='Fill in all four limits with numbers.';msg.classList.add('err');return;}
   if(!(w.xhi>w.xlo)||!(w.yhi>w.ylo)){msg.textContent='Each max has to be larger than its min.';msg.classList.add('err');return;}
   setWin(w);S.lock[S.view]=true;if(S.view==='pp')S.pp.eqExpand=true;
@@ -6399,7 +6536,7 @@ function grabCycle(cb,k,what,pick){
 }
 function attachPlot(cv){
   let drag=null;
-  cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(S.view==='an')return;{const r=cv.getBoundingClientRect();bifPanelAt(e.clientY-r.top);}if(startObjDrag(e,cv))return;drag={x:e.clientX,y:e.clientY,moved:false,win:{...curWin()},yaw:S.p3.yaw,pitch:S.p3.pitch,pan:{...S.p3.pan},shift:e.shiftKey};cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(S.view==='an')return;{const r=cv.getBoundingClientRect();bifPanelAt(e.clientY-r.top);}if(startObjDrag(e,cv))return;drag={x:e.clientX,y:e.clientY,moved:false,panel:(()=>{const p=tcPanelAt(e.clientY-cv.getBoundingClientRect().top);return p?{...p,win:{...p.win}}:null;})(),win:{...curWin()},yaw:S.p3.yaw,pitch:S.p3.pitch,pan:{...S.p3.pan},shift:e.shiftKey};cv.setPointerCapture(e.pointerId);});
   cv.addEventListener('pointermove',e=>{
     const r=cv.getBoundingClientRect();
     if(objDrag){moveObjDrag(e,r);return;}
@@ -6410,6 +6547,8 @@ function attachPlot(cv){
         if(drag.shift)S.p3.pan={x:drag.pan.x+dx,y:drag.pan.y+dy};
         else{S.p3.yaw=drag.yaw+dx*0.008;S.p3.pitch=Math.max(-1.55,Math.min(1.55,drag.pitch+dy*0.008));}
         requestRender();}
+      else if(drag.moved&&drag.panel){const p=drag.panel,w=drag.win,ux=dx*(w.xhi-w.xlo)/p.fr.W,uy=dy*(p.win.yhi-p.win.ylo)/p.fr.H;
+        setWin({...curWin(),xlo:w.xlo-ux,xhi:w.xhi-ux});S.lock.tc=true;pwinOf(p.spec)[p.vi]={ylo:p.win.ylo+uy,yhi:p.win.yhi+uy};requestRender();}
       else if(drag.moved){const fr=S.lastFrame,w=drag.win,ux=dx*(w.xhi-w.xlo)/fr.W,uy=dy*(w.yhi-w.ylo)/fr.H;setWin({xlo:w.xlo-ux,xhi:w.xhi-ux,ylo:w.ylo+uy,yhi:w.yhi+uy});requestRender();}}
     updateReadout(e.clientX-r.left,e.clientY-r.top);
   });
@@ -6425,6 +6564,11 @@ function attachPlot(cv){
     e.preventDefault();
     if(is3()){S.p3.zoom=Math.max(0.2,Math.min(30,S.p3.zoom*Math.exp(-(e.deltaY||e.deltaX)*0.0015)));recWindow();requestRender();return;}
     {const r=cv.getBoundingClientRect();bifPanelAt(e.clientY-r.top);}
+    {const r=cv.getBoundingClientRect(),p=tcPanelAt(e.clientY-r.top);
+      if(p){const w=curWin(),m=mapper(p.fr,p.win),wx=m.ix(e.clientX-r.left),wy=m.iy(e.clientY-r.top),f=Math.exp((e.deltaY||e.deltaX)*0.0015),zx=!e.altKey,zy=!e.shiftKey||e.altKey;
+        if(zx){setWin({...w,xlo:wx-(wx-w.xlo)*f,xhi:wx+(w.xhi-wx)*f});S.lock.tc=true;}
+        if(zy)pwinOf(p.spec)[p.vi]={ylo:wy-(wy-p.win.ylo)*f,yhi:wy+(p.win.yhi-wy)*f};
+        S.interacting=true;clearTimeout(wt);wt=setTimeout(()=>{S.interacting=false;afterWindowChange();},200);requestRender();return;}}
     const fr=S.lastFrame;if(!fr)return;const r=cv.getBoundingClientRect(),w=curWin(),m=mapper(fr,w);
     const wx=m.ix(e.clientX-r.left),wy=m.iy(e.clientY-r.top),f=Math.exp((e.deltaY||e.deltaX)*0.0015);
     const zx=!e.altKey,zy=!e.shiftKey||e.altKey;
@@ -6725,7 +6869,7 @@ function updateToolbar(){
   const cur=sets.find(x=>x.idx.length===S.tc.stVars.size&&x.idx.every(i=>S.tc.stVars.has(i)));fs.value=cur?cur.key:'c';
   $('#stAxes').hidden=!(inST&&fams.length>0);
   $('#varsLbl').textContent=inST?'Space-time variables':S.phTab?'Variables shown':S.view==='tc'?'Time-course variables':'Time series below the plot';$('#stAll').hidden=$('#stNone').hidden=!inST;
-  if(S._chipMode!==inST){S._chipMode=inST;buildChips();}
+  {const cm=inST+'|'+(v==='tc'&&!!S.tc.panels&&!S.phTab);if(S._chipMode!==cm){S._chipMode=cm;buildChips();}}
   $('#tgSpec').setAttribute('aria-pressed',S.tc.spec);$('#tgLog').setAttribute('aria-pressed',S.tc.log);$('#tgSmooth').setAttribute('aria-pressed',S.tc.smooth);
   $('#tgPts').setAttribute('aria-pressed',S.pp.points);$('#tgEqual').setAttribute('aria-pressed',!!S.pp.equal);$('#tgEqual').hidden=v!=='pp'||cob;$('#tgSpin').setAttribute('aria-pressed',S.p3.spin);$('#tgBVP').hidden=!(S.M&&S.M.nbc>0)||v==='bif'||v==='tp';$('#tgBVP').setAttribute('aria-pressed',!!S.bvp);
 }
@@ -6760,13 +6904,14 @@ function buildChips(){
   const box=$('#varChips');box.replaceChildren();
   const st=S.view==='tc'&&S.tc.st,set=st?S.tc.stVars:S.tc.vars;
   S.M.names.forEach((n,i)=>{
-    const b=el('button',{class:'chip','aria-pressed':set.has(i)?'true':'false'},el('i',{style:`background:var(--${PAL[i%PAL.length]})`}),n);
+    const plain=S.view==='tc'&&!st&&!!S.tc.panels&&!S.phTab;   // in panels the colours stand for trajectories, not variables
+    const b=el('button',{class:'chip','aria-pressed':set.has(i)?'true':'false'},plain?null:el('i',{style:`background:var(--${PAL[i%PAL.length]})`}),n);
     b.addEventListener('click',e=>{
       if(st){ // space-time: any selection, including none; shift-click adds the whole range from the last chip clicked
         if(e.shiftKey&&S.tc.stLast!=null){const lo=Math.min(S.tc.stLast,i),hi=Math.max(S.tc.stLast,i);for(let k=lo;k<=hi;k++)set.add(k);}
         else if(set.has(i))set.delete(i);else set.add(i);
         S.tc.stLast=i;stSelChanged();return;}
-      if(set.has(i)){if(set.size>1)set.delete(i);}else set.add(i);b.setAttribute('aria-pressed',set.has(i));buildChips();if(!$('#stripPop').hidden)buildStripPop();fitTC();requestRender();});
+      if(set.has(i)){if(set.size>1)set.delete(i);}else set.add(i);b.setAttribute('aria-pressed',set.has(i));if(plain&&set.size>PANEL_MAX)status(`${set.size} panels are too small to read: choose at most ${PANEL_MAX} variables`,true);buildChips();if(!$('#stripPop').hidden)buildStripPop();fitTC();requestRender();});
     box.append(b);
   });
 }
@@ -6786,19 +6931,40 @@ function buildStripPop(){
 function stripVarsChanged(){const set=S.tc.vars;buildChips();buildStripPop();fitTC();requestRender();
   if(set.size)rec(`tcvars ${[...set].sort((a,b)=>a-b).map(i=>S.M.names[i]).join(' ')}`,'tcvars');}
 function openStripPop(on){const pop=$('#stripPop');if(!pop)return;if(on)buildStripPop();pop.hidden=!on;$('#stripVarsBtn').setAttribute('aria-expanded',on);}
+// how many variables, and eigenvalues, an equilibrium shows in the list; the rest are shown on a click
+const EQ_SHOW=10;
+// all the values and eigenvalues of equilibrium k, in a window over the page, with Copy CSV
+function showEqAll(e,k){
+  const M=S.M,old=document.getElementById('eqAllPop');if(old)old.remove();
+  const ev=(e.eig||[]).slice().sort((a,b)=>M.discrete?Math.hypot(b.re,b.im)-Math.hypot(a.re,a.im):b.re-a.re||b.im-a.im);
+  const sh=el('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':'Equilibrium',id:'eqAllPop'});
+  const esc=x=>{if(x.key==='Escape'){x.preventDefault();x.stopPropagation();close();}},close=()=>{sh.remove();document.removeEventListener('keydown',esc,true);};
+  const csv=['variable,value',...M.varNames.map((n,i)=>`${n},${csvNum(e.x[i])}`),'',M.discrete?'multiplier_re,multiplier_im':'eigenvalue_re,eigenvalue_im',...ev.map(l=>`${csvNum(l.re)},${csvNum(l.im)}`)].join('\n')+'\n';
+  const tbl=(hd,rows)=>el('table',{class:'sp'},el('tr',null,...hd.map(h=>el('th',{text:h}))),...rows.map(r=>el('tr',null,...r.map(t=>el('td',{text:t})))));
+  const cplx=l=>l.im?`${fmt(l.re,6)} ${l.im<0?'−':'+'} ${fmt(Math.abs(l.im),6)}i`:fmt(l.re,6);
+  sh.append(el('div',{class:'about'},
+    el('div',{class:'row'},el('h3',{text:`${e.label} (${k+1}): all ${M.n} variables`,style:'flex:1;margin:0'}),
+      el('button',{class:'btn',text:'Copy CSV',onclick:()=>copyText(csv,'Equilibrium CSV')}),el('button',{class:'btn',text:'Close',onclick:close})),
+    el('div',{class:'eqall'},
+      tbl(['variable','value'],M.varNames.map((n,i)=>[n,fmt(e.x[i],8)])),
+      tbl(M.discrete?['multiplier μ','|μ|']:['eigenvalue λ'],ev.map(l=>M.discrete?[cplx(l),fmt(Math.hypot(l.re,l.im),6)]:[cplx(l)])))));
+  sh.addEventListener('click',x=>{if(x.target===sh)close();});document.addEventListener('keydown',esc,true);document.body.append(sh);
+}
 function refreshEqList(){
   const box=$('#eqList'),M=S.M;box.replaceChildren();setTimeout(()=>{try{fillConnMenus();}catch(e){}},0);
   $('#eqCount').textContent=S.eqs.length?String(S.eqs.length):'';$('#eqLbl').textContent=M.discrete?'Fixed points':'Equilibria';
   const big=(M.n>EQ_AUTO_MAX||M.nbc>0)&&!M.hasVolt;$('#eqFind').hidden=!big||M.nbc>0;   // a boundary value problem has no equilibria to look for
   if(!S.eqs.length){box.append(el('p',{class:'empty',text:big?(M.nbc>0?'This is a boundary value problem: its solutions are found with Solve BVP above the plot, and continued with Continue BVP in the Bifurcation view, so equilibria are not looked for.':`This system has ${M.n} variables, so equilibria are not searched automatically. Press Find equilibria to search the visible window; it can take a while (about 15 seconds for 400 variables).`):S.M.hasVolt?'Not computed for Volterra equations: their state is the whole history, not a point. Use trajectories or Sweep parameter.':'None found near the current window. Pan or zoom out to search a wider region.'}));refreshBifStart();return;}
   S.eqs.forEach((e,k)=>{
-    const coords=M.varNames.map((n,i)=>`${n} ${fmt(e.x[i],5)}`).join(' · ');
+    // a large system: the first EQ_SHOW variables and eigenvalues; a click on them shows them all in a window
+    const many=M.n>EQ_SHOW,coords=M.varNames.slice(0,EQ_SHOW).map((n,i)=>`${n} ${fmt(e.x[i],5)}`).join(' · ')+(many?` · … (${M.n-EQ_SHOW} more)`:'');
     const evs=[];const seen=new Set();
     for(const l of e.eig){if(l.im<0&&e.eig.some(o=>o.im>0&&Math.abs(o.re-l.re)<1e-12))continue;const key=l.re.toFixed(12)+','+Math.abs(l.im).toFixed(12);if(seen.has(key))continue;seen.add(key);evs.push(l.im?`${fmt(l.re)} ± ${fmt(Math.abs(l.im))}i`:fmt(l.re));}
+    const more=many?{title:'Show all the values and eigenvalues',role:'button',tabindex:'0',onclick:()=>showEqAll(e,k),onkeydown:ev=>{if(ev.key==='Enter')showEqAll(e,k);}}:{};
     const card=el('div',{class:'eq'+(k===S.eqSel?' sel':'')+(e.hidden?' eqhid':'')},
       el('div',{class:'eqtype'},el('span',{class:'mk '+e.kind}),e.label),
-      el('div',{class:'eqx',text:coords}),
-      el('div',{class:'eqev',text:(M.discrete?'μ  ':'λ  ')+evs.join(',  ')}));
+      el('div',{class:'eqx'+(many?' eqmore':''),text:coords,...more}),
+      el('div',{class:'eqev'+(many?' eqmore':''),text:(M.discrete?'μ  ':'λ  ')+evs.slice(0,EQ_SHOW).join(',  ')+(evs.length>EQ_SHOW?`,  … (${evs.length-EQ_SHOW} more)`:''),...(many?{title:more.title,onclick:more.onclick}:{})}));
     const act=el('div',{class:'eqact'});
     act.append(el('button',{class:'btn small',text:'Set as IC',onclick:()=>{S.eqSel=k;S.ic=Float64Array.from(e.x);refreshIC();S.ver++;refreshEqList();requestRender();status('Initial condition set to the equilibrium');}}));
     act.append(el('button',{class:'btn small',text:'Continue from here',onclick:()=>{S.eqSel=k;refreshEqList();setView('bif');S.bif.start=k;$('#bStart').value=String(k);runContinuation();}}));
@@ -6866,12 +7032,12 @@ function refreshSpecial(){
   // the points are grouped under a heading for each value of the second parameter of the pair
   const j2=bifSec(),grouped=j2>=0;if(grouped){const g=sp.map((s,k)=>({s,k,v:bifGroupOf(s)}));g.sort((a,b)=>(a.v-b.v)||a.k-b.k);sp.splice(0,sp.length,...g.map(q=>q.s));}
   $('#spCount').textContent=sp.length?String(sp.length):'';
-  if(!sp.length){box.replaceChildren(el('p',{class:'empty',text:M.discrete?'Folds (LP), period doublings (PD) and Neimark–Sacker points (NS) found during continuation are listed here.':'Folds (LP), Hopf points (HB) and branch points (BP) of equilibria, and folds (LPC), period doublings (PD) and torus points (TR) of periodic orbits, are listed here.'}));return;}
+  if(!sp.length){box.replaceChildren(el('p',{class:'empty',text:M.discrete?'Folds (LP), period doublings (PD) and Neimark–Sacker points (NS) found during continuation are listed here.':'Folds (LP), Hopf points (HB) and branch points (BP) of equilibria, and folds (LPC), period doublings (PD), torus points (TR) and branch points (BPC) of periodic orbits, are listed here.'}));return;}
   const tb=el('table',{class:'sp'});
   tb.append(el('tr',null,el('th',{text:'Pt'}),el('th',{text:M.parNames[S.bif.pi]}),el('th',{text:(S.bif.mode||'var')==='var'?M.varNames[vi]:bifYName()}),el('th',{text:'Period'})));
   tb.firstChild.append(el('th',{text:''}));
   const per=s=>{if(s.conn)return'∞';const N=(s.br&&s.br.period)||1;return s.cyc?fmt(s.T,4):(s.type==='HB'||s.type==='NS')&&s.omega>0?fmt(2*Math.PI/s.omega,4):s.type==='PD'?String(2*N):N>1?String(N):'—';};
-  const NAMES={HB:'Hopf',LP:'fold',BP:'branch-point',PD:'period-doubling',NS:'Neimark–Sacker',LPC:'fold-of-cycles',TR:'torus'};
+  const NAMES={HB:'Hopf',LP:'fold',BP:'branch-point',PD:'period-doubling',NS:'Neimark–Sacker',LPC:'fold-of-cycles',TR:'torus',BPC:'branch-point-of-cycles'};
   const btn=(text,title,fn)=>el('button',{class:'btn small',text,title,onclick:ev=>{ev.stopPropagation();fn();}});
   let lastGrp;
   sp.forEach(s=>{
@@ -6884,6 +7050,8 @@ function refreshSpecial(){
     if(!s.cyc&&!s.bvp&&M.discrete&&s.type==='PD')acts.append(btn('Double','Follow the period-doubled orbits (the next iterate of the map)',()=>runSwitch(s,true)));
     if(!s.cyc&&!s.bvp&&s.type==='HB'&&!M.discrete)acts.append(btn('Cycles','Continue the periodic orbits born at this Hopf point',()=>runPOFromHopf(s)));
     if(s.cyc&&s.type==='PD')acts.append(btn('Double','Switch to the period-doubled branch of orbits',()=>runPODouble(s)));
+    if(s.cyc&&s.type==='BPC')acts.append(btn('Switch','Follow the other family of periodic orbits through this branch point',()=>runPOSwitch(s)));
+    if(s.bvp&&s.type==='BP')acts.append(btn('Switch','Follow the other branch of solutions of the boundary value problem through this branch point',()=>runBvpSwitch(s)));
     if(s.cyc&&s.type!=='OR'&&followSp(s)&&M.parNames.length>1)follow.push(btn('Follow','Continue this bifurcation of cycles in two parameters',()=>runTwoPar(s)));
     if(s.conn){if(M.parNames.length>1)follow.push(btn('Follow',`Follow this ${s.type==='HOM'?'homoclinic':'heteroclinic'} orbit in two parameters (Parameter 2 of the Two-parameter view)`,()=>runTwoPar(s)));
       acts.append(btn('Remove','Take this orbit off the diagram',()=>{S.bif.conns=S.bif.conns.filter(q=>q!==s.conn);refreshSpecial();buildTpControls();requestRender();}));}
@@ -6979,6 +7147,15 @@ function runPOFromOrbit(){
   M.setParam(pi,sts[0].pts[0].p);
   runCycles(sts,`the orbit at ${M.parNames[pi]} = ${fmt(sts[0].pts[0].p,5)}`);
 }
+// Switch at a branch point of periodic orbits: the second family through it, continued in both directions
+function runPOSwitch(sp){
+  bifToGroupOf(sp);
+  if(!poGuard())return;const M=S.M,pi=S.bif.pi,cb=sp.cyc;
+  const k=sp.t<0.5?sp.k:Math.min(sp.k+1,cb.pts.length-1);
+  if(cb.params)cb.params.forEach((v,i)=>{if(i!==pi)M.setParam(i,v);});
+  let sts;try{sts=poSwitch(M,pi,cb.pts,k,cb.xsig,poOptions());}catch(e){status(`Couldn't switch branches at ${sp.label}: ${e.message}`,true);return;}
+  runCycles(sts,sp.label);
+}
 function runPODouble(sp){
   bifToGroupOf(sp);
   if(!poGuard())return;const M=S.M,pi=S.bif.pi,cb=sp.cyc;
@@ -7009,17 +7186,19 @@ function setBvpBusy(on){
   S.bif.busy=on;const b=$('#bBvp');b.textContent=on?'Stop':'Continue BVP';b.classList.toggle('primary',!on);
   $('#bSkip').hidden=!on;$('#bProg').hidden=!on;if(!on)$('#bProg').firstElementChild.style.width='0';$('#bClear').disabled=on;
 }
-async function runBvpCont(){
+// start (from runBvpSwitch): {x, p, dir, from}: begin there instead of at the solution from the initial values, with dir
+// (the unscaled direction of the new branch) to orient the first tangent
+async function runBvpCont(start){
   const M=S.M;if(!M||!M.nbc||S.bif.busy)return;
   if(M.nbc!==M.n){status(`Shooting needs one boundary condition for each variable: ${M.nbc} condition${M.nbc===1?'':'s'}, ${M.n} variable${M.n===1?'':'s'}`,true);return;}
   if(!M.parNames.length){status('This model has no parameter to continue in',true);return;}
   readBifInputs();
-  const pi=S.bif.pi,n=M.n,p0=M.getParam(pi),pmin=S.bif.pmin,pmax=S.bif.pmax,pname=M.parNames[pi];
+  const pi=S.bif.pi,n=M.n,pOrig=M.getParam(pi),p0=start?start.p:pOrig,pmin=S.bif.pmin,pmax=S.bif.pmax,pname=M.parNames[pi];
   const adaptive=S.num.method==='dp45'||S.num.method==='ros23',meth=adaptive?'rk4':S.num.method;
   if(p0<pmin||p0>pmax){status(`${pname} = ${fmt(p0,5)} is outside the range ${fmt(pmin,5)} to ${fmt(pmax,5)}: set the range to include it`,true);return;}
-  const start=shootCore(S.ic,meth);
-  if(!start.ok){status(`No solution to start from at ${pname} = ${fmt(p0,5)} (${start.why}). Turn on Solve BVP and find one first.`,true);return;}
-  const x0=start.x,sx=Float64Array.from(x0,v=>1+Math.abs(v)),sp=1+Math.abs(p0);
+  const sh=start?{ok:true,x:Float64Array.from(start.x)}:shootCore(S.ic,meth);
+  if(!sh.ok){status(`No solution to start from at ${pname} = ${fmt(p0,5)} (${sh.why}). Turn on Solve BVP and find one first.`,true);return;}
+  const x0=sh.x,sx=Float64Array.from(x0,v=>1+Math.abs(v)),sp=1+Math.abs(p0);
   const toX=u=>Float64Array.from({length:n},(_,i)=>u[i]*sx[i]),toP=u=>u[n]*sp;
   const dot=(a,b)=>{let t=0;for(let i=0;i<a.length;i++)t+=a[i]*b[i];return t;},nrm=v=>{let m=0;for(const a of v)m=Math.max(m,Math.abs(a));return m;};
   const Gs=u=>{M.setParam(pi,toP(u));return shootResidual(toX(u),meth);};
@@ -7038,13 +7217,14 @@ async function runBvpCont(){
   const tick=()=>new Promise(r=>setTimeout(r,0)),prog=$('#bProg');
   const u0=Float64Array.from([...Array.from(x0,(v,i)=>v/sx[i]),p0/sp]);
   setBvpBusy(true);S.bif.poStop=false;S.bif.skip=false;
-  const startPt=mkPt(u0),fw=[],bw=[],ff=[],bf=[],bb={pi,pts:[startPt],special:[],params:Array.from(M.P.subarray(0,M.parNames.length))};S.bif.bvps.push(bb);S.bif.stack=true;
+  const startPt=mkPt(u0),fw=[],bw=[],ff=[],bf=[],bb={pi,pts:[startPt],special:[],params:Array.from(M.P.subarray(0,M.parNames.length)),...(start?{from:`from ${start.from}`}:{})};S.bif.bvps.push(bb);S.bif.stack=true;
   const show=()=>{bb.pts=[...bw].reverse().concat([startPt],fw);};
   const nmax=Math.min(S.cont.eqNmax||3000,1000),t0=performance.now();
   const walk=async(dir,out,folds)=>{
     let u=Float64Array.from(u0),G=Gs(u),J=G&&jac(u,G);if(!J)return 'the first Jacobian failed';
-    let tau=tangent(J,Float64Array.from({length:n+1},(_,i)=>i===n?dir:0));if(!tau)return 'no tangent (the Jacobian is singular)';
-    let ds=0.05,last=startPt;const dsmax=0.12,dsmin=1e-7;
+    const init=start&&start.dir?Float64Array.from({length:n+1},(_,i)=>dir*start.dir[i]/(i<n?sx[i]:sp)):Float64Array.from({length:n+1},(_,i)=>i===n?dir:0);
+    let tau=tangent(J,init);if(!tau)return 'no tangent (the Jacobian is singular)';
+    let ds=0.05,last=startPt,dPrev=detM([...J.map(r=>Array.from(r)),Array.from(tau)]);const dsmax=0.12,dsmin=1e-7;
     for(let k=0;k<nmax;k++){
       if(S.bif.poStop)return 'stopped';
       if(S.bif.skip){S.bif.skip=false;return 'skipped';}
@@ -7075,22 +7255,68 @@ async function runBvpCont(){
         const ts=(lo+hi)/2;
         if(!fu){let a=0,b=1;for(let q=0;q<50;q++){const mid=(a+b)/2;if(Math.sign(dH(n,mid))===s0)a=mid;else b=mid;}fu=Float64Array.from({length:n+1},(_,c)=>H(c,(a+b)/2));}
         {const xf=toX(fu),pf=toP(fu);M.setParam(pi,pf);const st=bvpStats(xf,meth);folds.push({type:'LP',p:pf,x:xf,mx:st.mx,mn:st.mn,nr:st.nr,a:last,b:pt,t:ts});}}
+      {const dN=detM([...Jn.map(r=>Array.from(r)),Array.from(tn)]);
+        if(dPrev!==0&&dN!==0&&Math.sign(dN)!==Math.sign(dPrev)&&!(tau[n]*tn[n]<0)){
+          // locate it by regula falsi on the determinant, each trial point corrected onto the curve
+          const at=t=>{const ub=u.map((v,i)=>v+t*(un[i]-v));let tb=tau.map((v,i)=>v+t*(tn[i]-v));const L=Math.sqrt(dot(tb,tb));tb=tb.map(v=>v/L);
+            const c=correct(ub,tb);if(!c)return null;const Gc=Gs(c.u),Jc=Gc&&jac(c.u,Gc),tc=Jc&&tangent(Jc,tb);if(!tc)return null;return{u:c.u,d:detM([...Jc.map(r=>Array.from(r)),Array.from(tc)])};};
+          let ta=0,da=dPrev,tb2=1,db=dN,best=null,t=dPrev/(dPrev-dN);
+          for(let q=0;q<10;q++){const r=at(t);if(!r)break;best=r;if(r.d===0||Math.abs(tb2-ta)<1e-9)break;if(Math.sign(r.d)===Math.sign(da)){ta=t;da=r.d;}else{tb2=t;db=r.d;}t=ta+(tb2-ta)*da/(da-db);if(!(t>ta&&t<tb2))t=(ta+tb2)/2;}
+          const ux=best?best.u:u.map((v,i)=>v+t*(un[i]-v)),xb=toX(ux),pb=toP(ux);M.setParam(pi,pb);const st=bvpStats(xb,meth);
+          folds.push({type:'BP',p:pb,x:xb,mx:st.mx,mn:st.mn,nr:st.nr,a:last,b:pt,t});}
+        dPrev=dN;}
       out.push(pt);last=pt;u=un;tau=tn;
       if(out.length>10){let d2=0,dt=0;for(let k=0;k<=n;k++){const dk=u0[k]-u[k];d2+=dk*dk;dt+=dk*tau[k];}if(Math.sqrt(d2)<1.5*ds&&dt>0)return 'the branch closed up on itself (a loop)';}
       ds=Math.min(dsmax*(1+nrm(un)),ds*(got.it<=3?1.4:got.it>5?0.7:1));
       if(nrm(pt.x)>S.num.bound)return 'the solution grew beyond the bound';
       if(Math.abs(pt.p-pmax)<1e-8*(1+Math.abs(pmax))||Math.abs(pt.p-pmin)<1e-8*(1+Math.abs(pmin)))return 'reached the end of the range';
-      if(k%2===1){show();M.setParam(pi,p0);fitBif();render();prog.firstElementChild.style.width=`${Math.min(100,Math.round(100*(fw.length+bw.length)/nmax))}%`;await tick();}
+      if(k%2===1){show();M.setParam(pi,pOrig);fitBif();render();prog.firstElementChild.style.width=`${Math.min(100,Math.round(100*(fw.length+bw.length)/nmax))}%`;await tick();}
     }
     return 'reached the point limit';
   };
   const r1=await walk(1,fw,ff);const r2=r1==='stopped'||r1.startsWith('the branch closed')?'not run':await walk(-1,bw,bf);
   show();
-  for(const f of [...ff,...bf]){const ia=bb.pts.indexOf(f.a),ib=bb.pts.indexOf(f.b);bb.special.push({type:'LP',p:f.p,x:f.x,mx:f.mx,mn:f.mn,nr:f.nr,k:Math.min(ia,ib),t:ia<ib?f.t:1-f.t});}
+  for(const f of [...ff,...bf]){const ia=bb.pts.indexOf(f.a),ib=bb.pts.indexOf(f.b);bb.special.push({type:f.type||'LP',p:f.p,x:f.x,mx:f.mx,mn:f.mn,nr:f.nr,k:Math.min(ia,ib),t:ia<ib?f.t:1-f.t});}
   bb.special.sort((a,b)=>a.k-b.k);
-  M.setParam(pi,p0);setBvpBusy(false);
+  M.setParam(pi,pOrig);setBvpBusy(false);
   fitBif();refreshSpecial();requestRender();
-  status(`Branch of ${bb.pts.length} points in ${Math.round(performance.now()-t0)} ms · ${bb.special.length} fold${bb.special.length===1?'':'s'}${bb.special.length?' ('+bb.special.map(f=>fmt(f.p,5)).join(', ')+')':''} · forward: ${r1}; backward: ${r2}${adaptive?' · (shooting integrations use Runge–Kutta 4 with step dt)':''}`);
+  status(`Branch of ${bb.pts.length} points in ${Math.round(performance.now()-t0)} ms · ${(q=>q.length?q.join(', '):'no folds or branch points')([['LP','fold'],['BP','branch point']].map(([t,w])=>{const L=bb.special.filter(x=>x.type===t);return L.length?`${L.length} ${w}${L.length===1?'':'s'} (${L.map(x=>fmt(x.p,5)).join(', ')})`:null;}).filter(Boolean))} · forward: ${r1}; backward: ${r2}${adaptive?' · (shooting integrations use Runge–Kutta 4 with step dt)':''}`);
+}
+// Switch at a branch point of a boundary value problem: as for equilibria, along the second null direction of the
+// shooting residual's Jacobian in (initial values, parameter); the new branch is then continued as Continue BVP does
+async function runBvpSwitch(sp){
+  bifToGroupOf(sp);
+  const M=S.M,bb=sp.bvp;if(!M||!M.nbc||S.bif.busy||!bb)return;
+  const pi=bb.pi,n=M.n,pOrig=M.getParam(pi),saved=Float64Array.from(M.P.subarray(0,M.parNames.length));
+  if(bb.params)bb.params.forEach((v,i)=>{if(i!==pi)M.setParam(i,v);});
+  const adaptive=S.num.method==='dp45'||S.num.method==='ros23',meth=adaptive?'rk4':S.num.method;
+  const sx=Float64Array.from(sp.x,v=>1+Math.abs(v)),spp=1+Math.abs(sp.p);
+  const toX=u=>Float64Array.from({length:n},(_,i)=>u[i]*sx[i]),toP=u=>u[n]*spp,sc=(x,p)=>Float64Array.from({length:n+1},(_,i)=>i<n?x[i]/sx[i]:p/spp);
+  const nrm=v=>{let m=0;for(const a of v)m=Math.max(m,Math.abs(a));return m;},dot=(a,b)=>{let t=0;for(let i=0;i<a.length;i++)t+=a[i]*b[i];return t;};
+  const Gs=u=>{M.setParam(pi,toP(u));return shootResidual(toX(u),meth);};
+  const jac=(u,G)=>{const J=[];for(let i=0;i<n;i++)J.push(new Float64Array(n+1));
+    for(let j=0;j<=n;j++){const h=1e-6,up=Float64Array.from(u);up[j]+=h;const Gp=Gs(up);if(!Gp)return null;for(let i=0;i<n;i++)J[i][j]=(Gp[i]-G[i])/h;}return J;};
+  const correct=(upred,tau)=>{let u=Float64Array.from(upred);
+    for(let it=0;it<10;it++){const G=Gs(u);if(!G)return null;if(nrm(G)<1e-8)return u;const J=jac(u,G);if(!J)return null;
+      const A=[...J.map(r=>Array.from(r)),Array.from(tau)],rhs=Float64Array.from([...G.map(v=>-v),-dot(tau,u.map((v,i)=>v-upred[i]))]);
+      const d=gaussSolve(A,rhs);if(!d||nrm(d)>0.6)return null;for(let i=0;i<=n;i++)u[i]+=d[i];}
+    const G=Gs(u);return G&&nrm(G)<1e-8?u:null;};
+  const restore=()=>{saved.forEach((v,i)=>M.setParam(i,v));M.setParam(pi,pOrig);};
+  try{
+    const us=sc(sp.x,sp.p),a=bb.pts[sp.k],b=bb.pts[Math.min(sp.k+1,bb.pts.length-1)]!==a?bb.pts[sp.k+1]:bb.pts[sp.k-1];
+    if(!a||!b){status(`Couldn't switch branches at ${sp.label}: the branch is too short here`,true);return;}
+    let tau=sc(b.x,b.p).map((v,i)=>v-sc(a.x,a.p)[i]);{const L=Math.sqrt(dot(tau,tau));tau=Float64Array.from(tau,v=>v/L);}
+    const G=Gs(us),J=G&&jac(us,G),z=J&&secondNull(J,tau);
+    if(!z){status(`Couldn't switch branches at ${sp.label}: no second direction there`,true);return;}
+    const dOld=u=>{let best=Infinity;for(const q of bb.pts){const w=sc(q.x,q.p);let d=0;for(let i=0;i<=n;i++)d+=(u[i]-w[i])**2;best=Math.min(best,Math.sqrt(d));}return best;};
+    for(const sg of[1,-1])for(const dl of[0.02,0.05,0.01,0.1,0.004]){
+      const up=Float64Array.from(us,(v,i)=>v+sg*dl*z[i]),u1=correct(up,z);if(!u1)continue;
+      if(dOld(u1)<0.3*dl)continue;   // back on the branch we came from
+      const x1=toX(u1),p1=toP(u1),dir=Float64Array.from({length:n+1},(_,i)=>sg*z[i]*(i<n?sx[i]:spp));
+      if(p1<S.bif.pmin||p1>S.bif.pmax)continue;
+      restore();await runBvpCont({x:x1,p:p1,dir,from:sp.label});return;}
+    status(`Couldn't switch branches at ${sp.label}: no second branch was found next to it. Check that the solutions really branch there`,true);
+  }finally{if(!S.bif.busy)restore();}
 }
 /* ---- orbits of maps as fixed points of an iterate, and switching branches at branch points ---- */
 // The p-th iterate of a map as a model whose "right-hand side" is f^p(x) - x, so equilibrium continuation, Newton and the
@@ -7630,31 +7856,57 @@ const dlPromise=(()=>{try{return window.claude&&window.claude.use?window.claude.
 const csvNum=v=>v==null||!Number.isFinite(v)?'':String(+v.toPrecision(12));
 const csvStr=v=>{v=String(v??'');return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
 function fileBase(){return(S.spec.title||$('#exSel').selectedOptions[0]?.textContent||'model').toLowerCase().replace(/\(.*?\)/g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'model';}
-function bifCSV(){
+// full: also the eigenvalues of each equilibrium (the multipliers of a fixed point of a map, the leading characteristic roots
+// of a delay equation) in columns eig1_re, eig1_im, ... at the end of each row. For a periodic orbit those columns hold
+// its Floquet exponents (ln|mu| + i arg mu)/T, the trivial exponent 0 included, and columns mult1_re, mult1_im, ... hold
+// the Floquet multipliers mu in the same order (the trivial multiplier 1 included). Eigenvalues of equilibria are sorted
+// by decreasing real part (multipliers of maps by decreasing modulus), Floquet exponents by decreasing real part. Special
+// points of equilibrium branches get the eigenvalues at the point itself; those of orbit families get the multipliers
+// interpolated between the two neighbouring orbits.
+function bifCSV({full}={}){
   const M=S.M,V=M.varNames,P=M.parNames;
   const head=['curve','kind','label','parameter','value','stability','unstable_dims','period','l1',...V,...V.map(v=>v+'_max'),...V.map(v=>v+'_min')];
-  const rows=[head.join(',')],blank=V.map(()=>'');
+  const rows=[head.join(',')],ext=[null],blank=V.map(()=>'');
+  const put=(cells,e)=>{rows.push(cells.map(csvStr).join(','));ext.push(e||null);};
   const unst=q=>q.stable==null?'':String((q.nur||0)+(q.nuc||0)*(M.discrete?1:2)+(q.nurn||0));
   const stab=q=>q.stable==null?'':q.stable?'stable':'unstable';
   const vec=x=>x?Array.from(x,csvNum):blank;
+  const sortEq=ev=>ev?ev.slice().sort((u,w)=>M.discrete?Math.hypot(w.re,w.im)-Math.hypot(u.re,u.im)||w.im-u.im:w.re-u.re||w.im-u.im):null;
+  const sortMu=ev=>ev?[...ev,{re:1,im:0}].sort((u,w)=>Math.hypot(w.re,w.im)-Math.hypot(u.re,u.im)||w.im-u.im):null;
+  // the eigenvalues at a special point of an equilibrium branch, with the branch's parameters
+  const eqEig=(br,sp)=>{if(!full||!sp.x)return null;const saved=Float64Array.from(M.P.subarray(0,P.length));
+    try{if(br.params)br.params.forEach((v,i)=>M.setParam(i,v));M.setParam(br.pi,sp.p);
+      const lam=M.hasDelay?ddeRoots(M,sp.x):eigvals(Array.from(numJac(M,sp.x),r=>Array.from(r)));return sortEq(M.discrete?lam.map(e=>({re:e.re+1,im:e.im})):lam);}
+    catch(e){return null;}finally{saved.forEach((v,i)=>M.setParam(i,v));}};
   // labels numbered exactly as in the Special points list (branches first, then orbit families)
   const lab=new Map(),cnt={};
   for(const g of[...S.bif.branches,...S.bif.cycles,...S.bif.bvps])for(const t of g.special){cnt[t.type]=(cnt[t.type]||0)+1;lab.set(t,t.type+cnt[t.type]);}
   S.bif.branches.forEach((br,b)=>{const c=`eq${b+1}`;
-    for(const q of br.pts)rows.push([c,M.discrete?'fixed point':'equilibrium','',P[br.pi],csvNum(q.p),stab(q),unst(q),'','',...vec(q.x),...blank,...blank].map(csvStr).join(','));
+    for(const q of br.pts)put([c,M.discrete?'fixed point':'equilibrium','',P[br.pi],csvNum(q.p),stab(q),unst(q),'','',...vec(q.x),...blank,...blank],{eig:sortEq(q.eig)});
     for(const s of br.special)
-      rows.push([c,'special',lab.get(s),P[br.pi],csvNum(s.p),s.type==='HB'&&Number.isFinite(s.l1)?(s.l1>0?'subcritical':'supercritical'):'','',s.omega&&!M.discrete?csvNum(2*Math.PI/Math.abs(s.omega)):'',csvNum(s.l1),...vec(s.x),...blank,...blank].map(csvStr).join(','));});
+      put([c,'special',lab.get(s),P[br.pi],csvNum(s.p),s.type==='HB'&&Number.isFinite(s.l1)?(s.l1>0?'subcritical':'supercritical'):'','',s.omega&&!M.discrete?csvNum(2*Math.PI/Math.abs(s.omega)):'',csvNum(s.l1),...vec(s.x),...blank,...blank],{eig:eqEig(br,s)});});
   S.bif.cycles.forEach((cb,b)=>{const c=`po${b+1}`;
-    for(const q of cb.pts)rows.push([c,'periodic orbit','',P[cb.pi],csvNum(q.p),stab(q),unst(q),csvNum(q.T),'',...vec(q.x),...vec(q.mx),...vec(q.mn)].map(csvStr).join(','));
+    for(const q of cb.pts)put([c,'periodic orbit','',P[cb.pi],csvNum(q.p),stab(q),unst(q),csvNum(q.T),'',...vec(q.x),...vec(q.mx),...vec(q.mn)],{eig:sortMu(q.eig),T:q.T,orbit:true});
     for(const s of cb.special){const a=cb.pts[s.k],z=cb.pts[Math.min(s.k+1,cb.pts.length-1)],li=(u,w)=>Float64Array.from(u,(v,i)=>v+s.t*(w[i]-v));
-      rows.push([c,'special',lab.get(s),P[cb.pi],csvNum(s.p),'','',csvNum(s.T),'',...vec(li(a.x,z.x)),...vec(li(a.mx,z.mx)),...vec(li(a.mn,z.mn))].map(csvStr).join(','));}});
+      const ea=sortMu(a.eig),ez=sortMu(z.eig),em=ea&&ez&&ea.length===ez.length?ea.map((e,i)=>({re:e.re+s.t*(ez[i].re-e.re),im:e.im+s.t*(ez[i].im-e.im)})):null;
+      put([c,'special',lab.get(s),P[cb.pi],csvNum(s.p),'','',csvNum(s.T),'',...vec(li(a.x,z.x)),...vec(li(a.mx,z.mx)),...vec(li(a.mn,z.mn))],{eig:em,T:s.T,orbit:true});}});
   S.bif.bvps.forEach((bb,b)=>{const c=`bvp${b+1}`;
-    for(const q of bb.pts)rows.push([c,'boundary value problem','',P[bb.pi],csvNum(q.p),'','','','',...vec(q.x),...vec(q.mx),...vec(q.mn)].map(csvStr).join(','));
-    for(const s of bb.special)rows.push([c,'special',lab.get(s),P[bb.pi],csvNum(s.p),'','','','',...vec(s.x),...vec(s.mx),...vec(s.mn)].map(csvStr).join(','));});
+    for(const q of bb.pts)put([c,'boundary value problem','',P[bb.pi],csvNum(q.p),'','','','',...vec(q.x),...vec(q.mx),...vec(q.mn)]);
+    for(const s of bb.special)put([c,'special',lab.get(s),P[bb.pi],csvNum(s.p),'','','','',...vec(s.x),...vec(s.mx),...vec(s.mn)]);});
   S.bif.sweeps.forEach((sw,b)=>{const c=`sweep${b+1}`;
-    for(const r of sw.rows)rows.push([c,M.discrete?'orbit diagram':'sweep','',P[sw.pi],csvNum(r.p),'','','','',...blank,...vec(r.max),...vec(r.min),csvNum(r.l2)].map(csvStr).join(','));});
-  // the last column, l2: the L2 norm of the solution, for the sweeps (and blank elsewhere, where the max and min are given)
+    for(const r of sw.rows)put([c,M.discrete?'orbit diagram':'sweep','',P[sw.pi],csvNum(r.p),'','','','',...blank,...vec(r.max),...vec(r.min),csvNum(r.l2)]);});
+  // the l2 column: the L2 norm of the solution, for the sweeps (and blank elsewhere, where the max and min are given)
   if(S.bif.sweeps.length){rows[0]+=',l2';for(let k=1;k<rows.length;k++)if(!/^sweep\d/.test(rows[k]))rows[k]+=',';}
+  if(full){
+    // Floquet exponent of a multiplier: (ln|mu| + i arg mu)/T (blank if mu = 0 or the period is unknown)
+    const fexp=(v,T)=>{const r=Math.hypot(v.re,v.im);return T>0&&r>0?{re:Math.log(r)/T,im:Math.atan2(v.im,v.re)/T}:null;};
+    const K=ext.reduce((m,e)=>Math.max(m,e&&e.eig?e.eig.length:0),0),KF=ext.reduce((m,e)=>Math.max(m,e&&e.orbit&&e.eig?e.eig.length:0),0);
+    const hd=[];for(let i=1;i<=K;i++)hd.push(`eig${i}_re`,`eig${i}_im`);for(let i=1;i<=KF;i++)hd.push(`mult${i}_re`,`mult${i}_im`);
+    if(hd.length){rows[0]+=','+hd.join(',');
+      for(let k=1;k<rows.length;k++){const e=ext[k],cells=[];
+        for(let i=0;i<K;i++){let v=e&&e.eig&&e.eig[i];if(v&&e.orbit)v=fexp(v,e.T);cells.push(v?csvNum(v.re):'',v?csvNum(v.im):'');}
+        for(let i=0;i<KF;i++){const v=e&&e.orbit&&e.eig&&e.eig[i];cells.push(v?csvNum(v.re):'',v?csvNum(v.im):'');}
+        rows[k]+=','+cells.join(',');}}}
   return{text:rows.join('\n')+'\n',n:rows.length-1};
 }
 function tpCSV(){
@@ -7676,7 +7928,7 @@ function tcCSV(){
     for(let k=0;k<tr.t.length;k++){rows.push([j+1,kind,dir,csvNum(tr.t[k]),...tr.cols.map(c=>csvNum(c[k]))].map(csvStr).join(','));n++;}});
   return{text:rows.join('\n')+'\n',n};
 }
-function exportCSV(){
+function exportCSV({full}={}){
   if(!S.M)return;const M=S.M;
   if(S.view==='tc'&&S.tc.h&&S.adj&&S.adj.curves[0]&&S.adj.curves[0].H){
     // the table of the functions, and next to it the first 20 Fourier coefficients of each, for building the functions into a network model
@@ -7686,9 +7938,9 @@ function exportCSV(){
     return;}
   if(S.view==='tc'&&S.tc.adj&&S.adj){if(adjQ().k==='U')deliverFile(adjAllCSV(),`${fileBase()}-orbit.csv`);else deliverFile(adjCSV(),`${fileBase()}-${ADJQFILE[adjQ().k]}.csv`);return;}
   if(S.view==='tc'||S.view==='pp'||S.view==='p3'||S.view==='an'){const r=tcCSV();if(!r.n){status('No trajectories to export yet: integrate one first',true);return;}deliverFile(r.text,`${fileBase()}-${S.view==='tc'?'timecourse':'trajectories'}.csv`);return;}
-  const r=S.view==='tp'?tpCSV():bifCSV();
+  const r=S.view==='tp'?tpCSV():bifCSV({full});
   if(!r.n){status(S.view==='tp'?'No two-parameter curves for this pair of parameters yet':'Nothing to export yet: continue a branch, an orbit family or run a sweep first',true);return;}
-  const name=S.view==='tp'?`${fileBase()}-two-parameter-${M.parNames[S.bif.pi]}-${M.parNames[S.tp.p2i]}.csv`:`${fileBase()}-bifurcation.csv`;
+  const name=S.view==='tp'?`${fileBase()}-two-parameter-${M.parNames[S.bif.pi]}-${M.parNames[S.tp.p2i]}.csv`:`${fileBase()}-bifurcation${full?'-full':''}.csv`;
   deliverFile(r.text,name);
 }
 // the same data as a headerless .dat file: numbers only, one row per point, columns separated by single spaces
@@ -7763,7 +8015,7 @@ function expChoices(){
     :traj?{ok:hasTr,d:'the active trajectory: numbers only, space-separated columns (gnuplot, XPPAUT)'}
     :v==='bif'?{ok:true,d:'one .dat file for each kind of curve: numbers only, no header (gnuplot, XPPAUT)'}
     :{ok:true,d:'the curves: numbers only, no header (gnuplot, XPPAUT)'};
-  const L=[{k:'csv',t:'CSV',...csv},{k:'svg',t:'SVG',ok:true,d:'the figure as a vector drawing, at the size below'},{k:'png',t:'PNG',ok:true,d:'the figure as a picture, at the size below times the PNG scale'},{k:'dat',t:'DAT',...dat}];
+  const L=[{k:'csv',t:'CSV',...csv},...(v==='bif'?[{k:'fullcsv',t:'CSV+',ok:true,d:'full CSV: as CSV, with the eigenvalues of the equilibria, and the Floquet exponents and multipliers of the periodic orbits'}]:[]),{k:'svg',t:'SVG',ok:true,d:'the figure as a vector drawing, at the size'},{k:'png',t:'PNG',ok:true,d:'the figure as a picture, at the size times the PNG scale'},{k:'dat',t:'DAT',...dat}];
   if(v==='an')L.push({k:'anim',t:'GIF',ok:true,d:'the animation as a GIF or a WebM video…'});
   return L;
 }
@@ -7786,7 +8038,7 @@ function openExpPop(on){
     it.addEventListener('click',()=>{read();openExpPop(false);
       if(c.k==='anim'){$('#anExp').hidden=false;return;}
       const fig=c.k==='svg'||c.k==='png',q=s=>/\s/.test(s)?`"${s}"`:s;
-      rec(`export ${c.k}${E.name?' '+q(E.name+'.'+c.k):''}${fig&&E.w&&E.h?` size=${E.w}x${E.h}`:''}${c.k==='png'&&E.scale!==2?` scale=${E.scale}`:''}`);
+      rec(`export ${c.k}${E.name?' '+q(E.name+'.'+(c.k==='fullcsv'?'csv':c.k)):''}${fig&&E.w&&E.h?` size=${E.w}x${E.h}`:''}${c.k==='png'&&E.scale!==2?` scale=${E.scale}`:''}`);
       exportKind(c.k,{name:E.name,w:fig?E.w:null,h:fig?E.h:null,scale:E.scale}).catch(e=>status(e.message||String(e),true));});
     return it;}));
   for(const i of[nm,wI,hI])i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();read();}});
@@ -7842,8 +8094,8 @@ async function exportKind(kind,{name,w,h,scale}={}){
   const own=!SCRIPT.files,sink=own?[]:SCRIPT.files,before=sink.length;
   if(own)SCRIPT.files=sink;
   try{
-    if(kind==='svg')exportSVG({w,h});else if(kind==='png')await exportPNG({w,h,scale});else if(kind==='csv')exportCSV();else if(kind==='dat')await exportDAT();
-    else throw new Error('export svg, png, csv or dat');
+    if(kind==='svg')exportSVG({w,h});else if(kind==='png')await exportPNG({w,h,scale});else if(kind==='csv')exportCSV();else if(kind==='fullcsv'){if(S.view!=='bif')throw new Error('fullcsv is for the bifurcation view: view bif first');exportCSV({full:true});}else if(kind==='dat')await exportDAT();
+    else throw new Error('export svg, png, csv, fullcsv or dat');
     await new Promise(r=>setTimeout(r,0));
   }finally{if(own)SCRIPT.files=null;}
   const got=sink.slice(before);
@@ -8033,7 +8285,10 @@ const CMDS={
   tp3d:{help:'tp3d on|off — two-parameter curves in a 3D box over the third parameter',run:a=>{if(onoff(a[0],S.tp.three)!==S.tp.three)$('#tgTp3').click();}},
   period:{help:'period N [minimal] — for maps, continue orbits of period N (fixed points of the N-th iterate); minimal: only orbits whose least period is N',run:a=>{const n=scrNum(a[0],'N');if(!S.M.discrete)throw new Error('period is for maps');fire('#bPer',n);
     const m=String(a[1]||'').toLowerCase();if(m&&!/^min(imal)?$/.test(m))throw new Error('use period N or period N minimal');$('#bMinPer').checked=!!m;S.bif.minPer=!!m;}},
-  switch:{help:'switch BP1 — follow the other branch through a branch point',run:a=>{const sp=findSpecialLabel(a[0]);if(sp.cyc||sp.type!=='BP')throw new Error(`${sp.label} is not a branch point of equilibria or fixed points`);const n=S.bif.branches.length;runSwitch(sp,false);if(S.bif.branches.length===n)throw new Error($('#status').textContent);}},
+  switch:{help:'switch BP1 — follow the other branch through a branch point: of equilibria or fixed points, or of a boundary value problem (BP), or of periodic orbits (BPC, as switch BPC1)',run:async a=>{const sp=findSpecialLabel(a[0]);if(sp.type!=='BP'&&sp.type!=='BPC')throw new Error(`${sp.label} is not a branch point`);
+    if(sp.cyc){const n=S.bif.cycles.length;runPOSwitch(sp);await waitIdle();if(S.bif.cycles.length===n)throw new Error($('#status').textContent);return;}
+    if(sp.bvp){const n=S.bif.bvps.length;await runBvpSwitch(sp);await waitIdle();if(S.bif.bvps.length===n)throw new Error($('#status').textContent);return;}
+    const n=S.bif.branches.length;runSwitch(sp,false);if(S.bif.branches.length===n)throw new Error($('#status').textContent);}},
   slices:{help:'slices LABEL P3 lo hi n — follow LABEL in two parameters at n values of a third parameter',run:async a=>{if(a.length!==5)throw new Error('give a start point, a parameter and its smallest value, largest value and number of slices');
     const sp=findSpecialLabel(a[0]),st=tpStarts(),k=st.findIndex(q=>q.label.split(' ')[0]===sp.label);if(k<0)throw new Error(`${sp.label} cannot be followed in two parameters`);
     $('#tStart').value=String(k);fire('#tP3',parIndex(a[1]));$('#tMin3').value=scrNum(a[2],'lo');$('#tMax3').value=scrNum(a[3],'hi');$('#tN3').value=scrNum(a[4],'n');
@@ -8080,6 +8335,7 @@ const CMDS={
   bifpar:{help:'bifpar NAME [lo hi] [ds=…] — parameter and range for continuation',run:a=>{const i=parIndex(a[0]);fire('#bPar',i);const rest=a.slice(1).filter(x=>!x.includes('='));if(rest.length===2){fire('#bMin',scrNum(rest[0],'lo'));fire('#bMax',scrNum(rest[1],'hi'));}else if(rest.length)throw new Error('give both ends of the range');for(const[k,v]of kv(a.slice(1).filter(x=>x.includes('=')))){if(k==='ds')fire('#bDs',scrNum(v,'ds'));else if(k==='period')CMDS.period.run([v,S.bif.minPer?'minimal':'']);else throw new Error(`unknown option ${k}`);}}},
   plot:{help:'plot VAR — variable on the bifurcation diagram',run:a=>fire('#bVar',varIndex(a[0]))},
   show:{help:'show hilo|hi-slo-lo|L2|period|frequency — what the bifurcation diagram shows',run:a=>{const m=SHOWS[String(a[0]||'').toLowerCase()];if(!m)throw new Error('show is hilo, hi-slo-lo, L2, period or frequency');if(a[1])$('#bVar').value=varIndex(a[1]);fire('#bShow',m);}},
+  continuebvp:{help:'continuebvp — Continue BVP: follow the solution of the boundary value problem (from the initial values, solved first) in the bifurcation parameter, round folds, marking folds (LP) and branch points (BP)',run:async()=>{if(!S.M.nbc)throw new Error('the equations have no boundary conditions (b lines)');const n=S.bif.bvps.length;await runBvpCont();await waitIdle();if(S.bif.bvps.length===n)throw new Error($('#status').textContent);}},
   continue:{help:'continue [eq K] — continue equilibria from equilibrium K (default: Newton from the initial values)',run:a=>{if(a[0]&&a[0].toLowerCase()==='eq'){const k=scrNum(a[1],'K')-1;if(!S.eqs[k])throw new Error(`there are ${S.eqs.length} equilibria in view`);$('#bStart').value=String(k);}else $('#bStart').value='-1';const n=S.bif.branches.length;runContinuation();if(S.bif.branches.length===n)throw new Error($('#status').textContent);}},
   sweep:{help:'sweep — Sweep parameter: integrate (or iterate) across the parameter range; the diagram shows the maxima and minima, or the L2 norm after show L2',run:async()=>{runSweep();await waitIdle();}},
   cycles:{help:'cycles HB1 — continue the periodic orbits from a Hopf point',run:async a=>{const sp=findSpecialLabel(a[0]);if(sp.type!=='HB')throw new Error(`${sp.label} is not a Hopf point`);const n=S.bif.cycles.length;runPOFromHopf(sp);await waitIdle();if(S.bif.cycles.length===n)throw new Error($('#status').textContent);}},
@@ -8100,8 +8356,8 @@ const CMDS={
     const f=key(w[0]),t=w[1]?key(w[1]):f,cand=[f,t].map(k=>k[0]==='c'?S.bif.connCand[+k.slice(1)]:null).find(Boolean),rv=back||!!(cand&&cand.rev);
     await connFindRun(f,t,rv);}},
   clear:{help:'clear bif|tp — clear the bifurcation or two-parameter diagram',run:a=>{const w=String(a[0]||'').toLowerCase();if(w==='bif')$('#bClear').click();else if(w==='tp')$('#tClear').click();else throw new Error('clear bif or clear tp');}},
-  export:{help:'export svg|png|csv|dat [FILE] [size=WxH] [scale=2] — save the current plot (svg, or png: a picture) or its data (csv, or dat: numbers only); in the phase plane, 3D and time course the data are the trajectories (dat: the active one). FILE names the file (several .dat files: FILE-… each). size sets the figure size in pixels (default: as on screen); scale is the PNG pixels per pixel of the size (1 to 4, default 2)',run:async a=>{const kind=String(a[0]||'').toLowerCase();
-    if(!['svg','png','csv','dat'].includes(kind))throw new Error('export svg, png, csv or dat');
+  export:{help:'export svg|png|csv|fullcsv|dat [FILE] [size=WxH] [scale=2] — save the current plot (svg, or png: a picture) or its data (csv; fullcsv, in the bifurcation view: the csv with the eigenvalues of equilibria and the Floquet exponents and multipliers of orbits; or dat: numbers only); in the phase plane, 3D and time course the data are the trajectories (dat: the active one). FILE names the file (several .dat files: FILE-… each). size sets the figure size in pixels (default: as on screen); scale is the PNG pixels per pixel of the size (1 to 4, default 2)',run:async a=>{const kind=String(a[0]||'').toLowerCase();
+    if(!['svg','png','csv','fullcsv','dat'].includes(kind))throw new Error('export svg, png, csv, fullcsv or dat');
     let name=null,w=null,h=null,scale=2;
     for(const t of a.slice(1)){const m=/^([a-z]+)=(.*)$/i.exec(t);
       if(!m){if(name!==null)throw new Error(`give one file name, not “${name}” and “${t}”`);name=t;continue;}
@@ -8172,6 +8428,10 @@ function scrToDo(text){
 }
 // the commands in an .ode file: lines of the form  #@do command
 const odeScript=txt=>txt.split(/\r?\n/).map(l=>/^\s*#@do\s+(.*)$/i.exec(l)).filter(Boolean).map(m=>m[1]).join('\n');
+const odeScriptBody=t=>`# the script stored in the .ode file (its #@do lines)\napply\n${t}\n`;
+// put the script stored in the equations into the script box and show the Script tab
+function loadOdeScript(t){const ta=$('#scrText');if(SCRIPT.stepper)scrRestart();ta.value=odeScriptBody(t);store.set('xpps-script',ta.value);scrMark(null);$('#scrLog').replaceChildren();setTab('scr');
+  const n=t.split('\n').filter(l=>l.trim()&&!/^\s*#/.test(l)).length;status(`Loaded the script from the .ode file: ${n} command${n===1?'':'s'} after apply. Press Run, or Step through it`);}
 function odeScriptBtn(){const b=document.getElementById('scrOde'),t=document.getElementById('odeText');if(b&&t)b.hidden=!odeScript(t.value).trim();}
 function scrLog(msg,cls){const box=$('#scrLog');const d=el('div',{class:cls||'',text:msg});box.append(d);box.scrollTop=box.scrollHeight;}
 // run one parsed line: true if it worked; errors and the line are written in the log
@@ -8337,6 +8597,8 @@ function scriptWrap(){
   grabBvp=wrapAfter(grabBvp,bb=>recState([bb.pi]));
   {const g=grabCycle;grabCycle=wrapAfter(g,(cb,k,what,pick)=>{if(!pick)recState([cb.pi]);});}
   runSwitch=wrapRec(runSwitch,(sp,dbl)=>{if(S.bif.busy)return;bp();rec(`${dbl?'double':'switch'} ${lab(sp)}`);});
+  runPOSwitch=wrapRec(runPOSwitch,sp=>{if(S.bif.busy)return;bp();rec(`switch ${lab(sp)}`);});
+  runBvpSwitch=wrapRec(runBvpSwitch,sp=>{if(S.bif.busy)return;bp();rec(`switch ${lab(sp)}`);});
   runSlices=wrapRec(runSlices,()=>{if(S.bif.busy)return;const sp=tpStarts()[parseInt($('#tStart').value,10)];if(!sp)return;tpr();rec(`slices ${lab(sp)} ${S.M.parNames[S.tp.p3i]} ${$('#tMin3').value} ${$('#tMax3').value} ${$('#tN3').value}`);});
   findEquilibria=wrapRec(findEquilibria,()=>rec('findeq'));
   fit=wrapRec(fit,()=>rec('fit'));
@@ -8359,9 +8621,12 @@ function popOut(kind){
   document.body.append(sh);document.addEventListener('keydown',key,true);
   (ode?$('#odeText'):$('#scrText')).focus();if(!ode)scrPlaceBar(true);
 }
+function setNumTab(k){S.numTab=k;document.querySelectorAll('.subtabs button[data-ntab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ntab===k));$('#numInt').hidden=k!=='int';$('#numCont').hidden=k!=='cont';}
 function scriptInit(){
   const ta=$('#scrText');ta.value=store.get('xpps-script')||SCRIPT_EXAMPLE;
-  $('#scrPop').addEventListener('click',()=>popOut('scr'));$('#odePop').addEventListener('click',()=>popOut('ode'));
+  $('#scrPop').addEventListener('click',()=>popOut('scr'));
+  // Numerics: Integration and Continuation sub-tabs
+  document.querySelectorAll('.subtabs button[data-ntab]').forEach(b=>b.addEventListener('click',()=>setNumTab(b.dataset.ntab)));$('#odePop').addEventListener('click',()=>popOut('ode'));
   ta.addEventListener('input',()=>store.set('xpps-script',ta.value));
   $('#scrRun').addEventListener('click',()=>runScript(ta.value));
   ta.addEventListener('scroll',()=>scrPlaceBar(false));
@@ -8371,10 +8636,8 @@ function scriptInit(){
   $('#scrRestart').addEventListener('click',scrRestart);
   // Load .ode script: the #@do lines of the equations go into the script box (after apply, which loads the equations)
   $('#scrOde').addEventListener('click',async()=>{const t=odeScript($('#odeText').value);if(!t.trim()){status('The equations have no #@do lines',true);odeScriptBtn();return;}
-    const body=`# the script stored in the .ode file (its #@do lines)\napply\n${t}\n`;
-    if(ta.value.trim()&&ta.value.trim()!==body.trim()&&!(await askConfirm('Load the .ode script','Replace what is in the script box with the script stored in the equations?','Replace')))return;
-    if(SCRIPT.stepper)scrRestart();ta.value=body;store.set('xpps-script',ta.value);scrMark(null);$('#scrLog').replaceChildren();setTab('scr');
-    const n=t.split('\n').filter(l=>l.trim()&&!/^\s*#/.test(l)).length;status(`Loaded the script from the .ode file: ${n} command${n===1?'':'s'} after apply. Press Run, or Step through it`);});
+    if(ta.value.trim()&&ta.value.trim()!==odeScriptBody(t).trim()&&!(await askConfirm('Load the .ode script','Replace what is in the script box with the script stored in the equations?','Replace')))return;
+    loadOdeScript(t);});
   $('#odeText').addEventListener('input',odeScriptBtn);odeScriptBtn();
   // Supported script syntax: every command, from its help text
   $('#scrSyntaxList').replaceChildren(
@@ -8416,7 +8679,6 @@ function scriptInit(){
       status(msg);
     }
   });
-  $('#scrEx').addEventListener('click',()=>{ta.value=SCRIPT_EXAMPLE;store.set('xpps-script',ta.value);});
   $('#scrRestore').addEventListener('click',async()=>{if(ta.value.trim()&&!(await askConfirm('Restore old script','Replace what is in the script box with the old script?','Replace')))return;ta.value=SCRIPT.cleared||'';store.set('xpps-script',ta.value);$('#scrRestore').hidden=true;status('Old script restored');});
   $('#scrInsert').addEventListener('click',()=>{const t=ta.value.trim();if(!t){status('The script is empty',true);return;}
     const body=scrToDo(t);
@@ -8576,8 +8838,8 @@ function init(){
   $('#stAll').addEventListener('click',()=>{S.tc.stVars=new Set(S.M.names.map((_,i)=>i));stSelChanged();});
   $('#stNone').addEventListener('click',()=>{S.tc.stVars=new Set();stSelChanged();});
   $('#tgLog').addEventListener('click',()=>{S.tc.log=!S.tc.log;specChange();});
-  $('#tgPanels').addEventListener('click',()=>{S.tc.panels=!S.tc.panels;updateToolbar();requestRender();
-    status(S.tc.panels?'Panels: one for each variable, with a common time axis; every trajectory, in its own colour':'Panels off: the variables of the active trajectory on one plot');});
+  $('#tgPanels').addEventListener('click',()=>{S.tc.panels=!S.tc.panels;S.lock.tc=false;fitTC(true);updateToolbar();syncWinPop(true);requestRender();
+    status(S.tc.panels?(S.tc.vars.size>PANEL_MAX?`Panels: ${S.tc.vars.size} variables give panels too small to read; choose at most ${PANEL_MAX} in the chips under the plot`:'Panels: one for each variable, with a common time axis; every trajectory, in its own colour. Drag or scroll in a panel to change its own vertical range; Fit makes them automatic again'):'Panels off: the variables of the active trajectory on one plot');});
   $('#tgSmooth').addEventListener('click',()=>{S.tc.smooth=!S.tc.smooth;specChange();});
   const tog=(id,key)=>$(id).addEventListener('click',()=>{S.pp[key]=!S.pp[key];$(id).setAttribute('aria-pressed',S.pp[key]);requestRender();});
   tog('#tgNc','nc');tog('#tgField','field');tog('#tgEq','eq');

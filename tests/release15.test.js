@@ -92,7 +92,7 @@ test('Poincaré map in the page: Numerics settings, the script, the .ode file, W
     assert.equal(P.app('S.num.poi.mode'), 'period');
     P.$('#writeState').click();
     assert.match(P.$('#odeText').value, /@ poimap=period, poivar=y, poipln=0, poisgn=1, poistop=0/);
-    assert.match(P.$('#odeText').value, /# Settings written by XPP Studio v1\.5/);
+    assert.match(P.$('#odeText').value, /# Settings written by XPP Studio v\d+\.\d+/);
     // recorded as one num line
     P.$('#scrText').value = ''; P.$('#scrRec').click(); await new Promise(r => setTimeout(r, 20));
     P.$('#nPoi').value = 'section'; P.$('#nPoi').dispatchEvent(new P.window.Event('change'));
@@ -193,13 +193,13 @@ test('Put in .ode keeps comments and the version; Load script from .ode brings t
     P.$('#scrText').value = '# my figure\nexample fhn\nview pp\n# a grid of runs\ngrid\n';
     P.$('#scrInsert').click();
     const ode = P.$('#odeText').value;
-    assert.match(ode, /#@do # script saved by XPP Studio v1\.5, \d{4}-\d\d-\d\d\n#@do # my figure\n#@do view pp\n#@do # a grid of runs\n#@do grid\n/);
+    assert.match(ode, /#@do # script saved by XPP Studio v\d+\.\d+, \d{4}-\d\d-\d\d\n#@do # my figure\n#@do view pp\n#@do # a grid of runs\n#@do grid\n/);
     assert.doesNotMatch(ode, /#@do example/);
     P.$('#scrOde').click(); await new Promise(r => setTimeout(r, 20));
     const rep = [...P.document.querySelectorAll('#askPop button')].find(b => b.textContent === 'Replace');
     if (rep) { rep.click(); await new Promise(r => setTimeout(r, 20)); }
     const sc = P.$('#scrText').value;
-    assert.match(sc, /^# the script stored in the \.ode file \(its #@do lines\)\napply\n# script saved by XPP Studio v1\.5.*\n# my figure\nview pp\n# a grid of runs\ngrid\n$/);
+    assert.match(sc, /^# the script stored in the \.ode file \(its #@do lines\)\napply\n# script saved by XPP Studio v\d+\.\d+.*\n# my figure\nview pp\n# a grid of runs\ngrid\n$/);
     assert.equal(P.$('#scrOde').textContent, 'Load script from .ode');
     // saved again: one version line, no second header or apply
     P.$('#scrInsert').click();
