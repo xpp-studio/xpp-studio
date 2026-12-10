@@ -496,8 +496,7 @@ table.sp .btn.small{padding:1px 7px;font-size:11px}
       </div>
       <!-- Record comes first in its own row, above the script, so buttons that appear and disappear never move it -->
       <div class="row">
-        <button class="btn small primary" id="scrRec" aria-pressed="false" title="Write what you do in the interface into the script">Record</button>
-        <button class="btn small" id="scrEx" title="Replace the script with the Morris–Lecar example">Example</button>
+        <button class="btn small" id="scrRec" aria-pressed="false" title="Write what you do in the interface into the script">Record</button>
         <button class="btn small" id="scrInsert" title="Store the script in the equations as #@do lines, with its comments (as #@do # …) and a first comment line giving the version of XPP Studio, so the .ode file carries its own figures">Put in .ode</button>
         <button class="btn small" id="scrOde" hidden title="Put the script stored in the equations (its #@do lines, comments included) into the script box, ready to Run or Step">Load script from .ode</button>
         <button class="btn small" id="scrRestore" hidden title="Put back the script that was cleared when the model changed">Restore old script</button>
@@ -3446,15 +3445,15 @@ function showMsgs(list){const m=$('#msgs');m.replaceChildren(...list.map(([c,t])
 // capitalisation are reported, since they were probably meant to be different.
 // A question in the page itself. The browser's confirm() is not used: where XPP Studio is shown inside another page (a
 // preview, an embedded frame) the browser may block it silently, and then the button would seem to do nothing.
-function askConfirm(title,text,okLabel){
+function askConfirm(title,text,okLabel,cancelLabel,okDefault){
   return new Promise(res=>{
     const sh=el('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':title,id:'askPop'});
     const done=v=>{sh.remove();document.removeEventListener('keydown',key,true);res(v);};
     const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false);}};
-    const no=el('button',{class:'btn',text:'Cancel',onclick:()=>done(false)}),yes=el('button',{class:'btn primary',text:okLabel||'OK',onclick:()=>done(true)});
+    const no=el('button',{class:'btn',text:cancelLabel||'Cancel',onclick:()=>done(false)}),yes=el('button',{class:'btn primary',text:okLabel||'OK',onclick:()=>done(true)});
     sh.append(el('div',{class:'about'},el('h3',{text:title}),el('p',{text}),el('div',{class:'row'},el('span',{style:'flex:1'}),no,yes)));
     sh.addEventListener('click',e=>{if(e.target===sh)done(false);});document.addEventListener('keydown',key,true);
-    document.body.append(sh);no.focus();
+    document.body.append(sh);(okDefault?yes:no).focus();
   });
 }
 // Reset all: forget everything this page has stored in the browser (equations, script, table files, display choices) and
@@ -3484,18 +3483,18 @@ function askKeepScript(oldTitle,newTitle,own){
   const done=v=>{sh.remove();keepSheet=null;document.removeEventListener('keydown',key,true);
     if(v==='keep'){status('Script kept: it was written for '+oldTitle+', so check that its commands suit '+newTitle);return;}
     SCRIPT.cleared=ta.value;$('#scrRestore').hidden=false;
-    if(v==='own'){ta.value=`# the script stored in the .ode file (its #@do lines)\napply\n${own}\n`;status('Script replaced by the one stored in the equations; Restore old script brings the old one back');}
+    if(v==='own'){loadOdeScript(own);$('#scrRestore').hidden=false;status('Script replaced by the one stored in the equations; Restore old script brings the old one back');return;}
     else{ta.value='';status('Script cleared; Restore old script in the Script tab brings it back');}
     store.set('xpps-script',ta.value);SCRIPT.stepper=null;$('#scrRestart').hidden=true;scrMark(null);};
   const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done('keep');}};
-  const keep=el('button',{class:'btn primary',text:'Keep the script',onclick:()=>done('keep')});
+  const keep=el('button',{class:own?'btn':'btn primary',text:'Keep the script',onclick:()=>done('keep')});
+  const load=own?el('button',{class:'btn primary',text:'Load script from .ode',onclick:()=>done('own')}):null;
   sh.append(el('div',{class:'about'},el('h3',{text:'A different model: keep the script?'}),
     el('p',{text:`The Script tab holds a script that was written for ${oldTitle}. Its commands may not suit ${newTitle}.${own?' The new equations carry a script of their own (#@do lines).':''}`}),
     el('div',{class:'row'},el('span',{style:'flex:1'}),
-      ...(own?[el('button',{class:'btn',text:'Load script from .ode',onclick:()=>done('own')})]:[]),
-      el('button',{class:'btn',text:'Clear it',onclick:()=>done('clear')}),keep)));
+      el('button',{class:'btn',text:'Clear it',onclick:()=>done('clear')}),keep,load)));
   sh.addEventListener('click',e=>{if(e.target===sh)done('keep');});document.addEventListener('keydown',key,true);
-  document.body.append(sh);keep.focus();
+  document.body.append(sh);(load||keep).focus();
 }
 function caseClashes(text){
   const seen=new Map();
@@ -3585,8 +3584,14 @@ function loadModel(text,{fromUser}={}){
   $('#modelTitle').textContent=spec.title||'';
   { // a script belongs to a model: clear it when a different model is loaded (not while recording or running a script)
     const sig=(spec.title||'')+'|'+M.varNames.join(',');
-    if(S.modelSig&&S.modelSig!==sig&&!SCRIPT.running&&!SCRIPT.rec){const ta=$('#scrText');
-      if(ta&&ta.value.trim()){const oldTitle=S.modelTitle||'the previous model',own=odeScript(text).trim();setTimeout(()=>askKeepScript(oldTitle,spec.title||'this model',own),0);}}
+    // and when the loaded equations bring a script (#@do lines) not seen before, offer it, Load being the default
+    const own=odeScript(text).trim(),fresh=S.modelSig!=null&&own&&own!==S.odeSeen,ta=$('#scrText'),cur=ta?ta.value.trim():'';
+    if(S.modelSig!=null&&!SCRIPT.running&&!SCRIPT.rec&&ta&&!(own&&cur===odeScriptBody(own).trim())){
+      if(S.modelSig!==sig&&cur){const oldTitle=S.modelTitle||'the previous model';setTimeout(()=>askKeepScript(oldTitle,spec.title||'this model',own),0);}
+      else if(fresh)setTimeout(async()=>{if(SCRIPT.running||SCRIPT.rec)return;const has=$('#scrText').value.trim();
+        if(await askConfirm('This .ode file contains a script',`The equations of ${spec.title||'this model'} carry a script (#@do lines). Load it into the Script tab${has?', in place of the script there now':''}?`,'Load script','Not now',true)){
+          if(has){SCRIPT.cleared=$('#scrText').value;}loadOdeScript(own);if(has)$('#scrRestore').hidden=false;}},0);}
+    S.odeSeen=own;
     S.modelSig=sig;S.modelTitle=spec.title||'';
   }
   anModelLoaded(text,(spec.title||'')+'|'+M.varNames.join(','),msgs);odeScriptBtn();
@@ -8423,6 +8428,10 @@ function scrToDo(text){
 }
 // the commands in an .ode file: lines of the form  #@do command
 const odeScript=txt=>txt.split(/\r?\n/).map(l=>/^\s*#@do\s+(.*)$/i.exec(l)).filter(Boolean).map(m=>m[1]).join('\n');
+const odeScriptBody=t=>`# the script stored in the .ode file (its #@do lines)\napply\n${t}\n`;
+// put the script stored in the equations into the script box and show the Script tab
+function loadOdeScript(t){const ta=$('#scrText');if(SCRIPT.stepper)scrRestart();ta.value=odeScriptBody(t);store.set('xpps-script',ta.value);scrMark(null);$('#scrLog').replaceChildren();setTab('scr');
+  const n=t.split('\n').filter(l=>l.trim()&&!/^\s*#/.test(l)).length;status(`Loaded the script from the .ode file: ${n} command${n===1?'':'s'} after apply. Press Run, or Step through it`);}
 function odeScriptBtn(){const b=document.getElementById('scrOde'),t=document.getElementById('odeText');if(b&&t)b.hidden=!odeScript(t.value).trim();}
 function scrLog(msg,cls){const box=$('#scrLog');const d=el('div',{class:cls||'',text:msg});box.append(d);box.scrollTop=box.scrollHeight;}
 // run one parsed line: true if it worked; errors and the line are written in the log
@@ -8627,10 +8636,8 @@ function scriptInit(){
   $('#scrRestart').addEventListener('click',scrRestart);
   // Load .ode script: the #@do lines of the equations go into the script box (after apply, which loads the equations)
   $('#scrOde').addEventListener('click',async()=>{const t=odeScript($('#odeText').value);if(!t.trim()){status('The equations have no #@do lines',true);odeScriptBtn();return;}
-    const body=`# the script stored in the .ode file (its #@do lines)\napply\n${t}\n`;
-    if(ta.value.trim()&&ta.value.trim()!==body.trim()&&!(await askConfirm('Load the .ode script','Replace what is in the script box with the script stored in the equations?','Replace')))return;
-    if(SCRIPT.stepper)scrRestart();ta.value=body;store.set('xpps-script',ta.value);scrMark(null);$('#scrLog').replaceChildren();setTab('scr');
-    const n=t.split('\n').filter(l=>l.trim()&&!/^\s*#/.test(l)).length;status(`Loaded the script from the .ode file: ${n} command${n===1?'':'s'} after apply. Press Run, or Step through it`);});
+    if(ta.value.trim()&&ta.value.trim()!==odeScriptBody(t).trim()&&!(await askConfirm('Load the .ode script','Replace what is in the script box with the script stored in the equations?','Replace')))return;
+    loadOdeScript(t);});
   $('#odeText').addEventListener('input',odeScriptBtn);odeScriptBtn();
   // Supported script syntax: every command, from its help text
   $('#scrSyntaxList').replaceChildren(
@@ -8672,7 +8679,6 @@ function scriptInit(){
       status(msg);
     }
   });
-  $('#scrEx').addEventListener('click',()=>{ta.value=SCRIPT_EXAMPLE;store.set('xpps-script',ta.value);});
   $('#scrRestore').addEventListener('click',async()=>{if(ta.value.trim()&&!(await askConfirm('Restore old script','Replace what is in the script box with the old script?','Replace')))return;ta.value=SCRIPT.cleared||'';store.set('xpps-script',ta.value);$('#scrRestore').hidden=true;status('Old script restored');});
   $('#scrInsert').addEventListener('click',()=>{const t=ta.value.trim();if(!t){status('The script is empty',true);return;}
     const body=scrToDo(t);

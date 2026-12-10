@@ -153,7 +153,8 @@ test('interface: Numerics sub-tabs, button colours, large equilibria shown in fu
     assert.equal(blue('#applyBtn'), false);
     assert.equal(blue('#bRun'), false);
     assert.equal(blue('#scrStep1'), true);
-    assert.equal(blue('#scrRec'), true);
+    assert.equal(blue('#scrRec'), false);
+    assert.equal(P.$('#scrEx'), null, 'no Example button in the Script tab');
     // a chain of 20 cells: the first 10 variables in the list, all of them in a window on a click
     await P.run('example chain\nfindeq');
     const card = P.$('#eqList .eq .eqx');
@@ -201,6 +202,36 @@ test('time-course panels: own vertical ranges, set in the Window dialog, kept, a
     // the chips get their colours back without panels
     P.$('#tgPanels').click();
     assert.ok(P.document.querySelectorAll('#varChips .chip i').length > 0);
+    assert.deepEqual(P.errors, []);
+  } finally { P.close(); }
+});
+
+test('an .ode file carrying a script: loading it offers the script, Load script being the default', async () => {
+  const P = await openPage();
+  const wait = () => new Promise(r => setTimeout(r, 30));
+  try {
+    const ode = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'examples', 'morris-lecar-figures.ode'), 'utf8');
+    P.$('#scrText').value = '';
+    P.$('#odeText').value = ode; P.$('#applyBtn').click(); await wait(); await wait();
+    const pop = P.$('#askPop');
+    assert.ok(pop, 'the question appears');
+    assert.equal(P.document.activeElement.textContent, 'Load script', 'Load script is the default');
+    P.document.activeElement.click(); await wait();
+    assert.match(P.$('#scrText').value, /^# the script stored in the \.ode file[^\n]*\napply\npar i=60/);
+    // applying the same equations again does not ask again
+    P.$('#applyBtn').click(); await wait(); await wait();
+    assert.equal(P.$('#askPop'), null, 'no second question');
+    // Not now leaves the script box alone
+    P.$('#scrText').value = '';
+    P.$('#odeText').value = ode.replace('par i=60', 'par i=70'); P.$('#applyBtn').click(); await wait(); await wait();
+    assert.ok(P.$('#askPop'), 'a changed script is offered');
+    [...P.$('#askPop').querySelectorAll('button')].find(b => b.textContent === 'Not now').click(); await wait();
+    assert.equal(P.$('#scrText').value, '');
+    // a different model while a script is in the box: the keep question has Load script from .ode as its default
+    P.$('#scrText').value = 'view pp\n';
+    P.app("loadModel(EXAMPLES.find(e=>e.id==='fhn').text)"); await wait();
+    P.$('#odeText').value = ode; P.$('#applyBtn').click(); await wait(); await wait();
+    assert.equal(P.document.activeElement.textContent, 'Load script from .ode');
     assert.deepEqual(P.errors, []);
   } finally { P.close(); }
 });
